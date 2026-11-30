@@ -1548,7 +1548,7 @@
       "description": "",
       "nutrition": "",
       "onOffer": true,
-      "offerPercent": 20,
+      "offerPercent": 35,
       "stockIncoming": false,
       "trending": false
     },
@@ -1575,7 +1575,7 @@
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 20
+      "offerPercent": 35
     },
     {
       "id": 15,
@@ -1598,7 +1598,7 @@
       "description": "",
       "nutrition": "",
       "onOffer": true,
-      "offerPercent": 20,
+      "offerPercent": 35,
       "stockIncoming": false,
       "trending": false
     },
@@ -1623,7 +1623,7 @@
       "description": "",
       "nutrition": "",
       "onOffer": true,
-      "offerPercent": 20,
+      "offerPercent": 35,
       "stockIncoming": false,
       "trending": false
     },

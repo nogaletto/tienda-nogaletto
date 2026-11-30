@@ -168,7 +168,9 @@
       "stock": [],
       "stockIncoming": true,
       "description": "",
-      "nutrition": ""
+      "nutrition": "",
+      "onOffer": true,
+      "offerPercent": 20
     },
     {
       "id": 68,

@@ -216,8 +216,9 @@
       "visible": true,
       "stock": [
         {
-          "qty": 0,
-          "unit": "kg"
+          "qty": 100,
+          "unit": "un",
+          "label": "unidades"
         }
       ],
       "stockIncoming": false,

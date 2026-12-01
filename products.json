@@ -594,10 +594,6 @@
       "visible": true,
       "stock": [
         {
-          "qty": 0,
-          "unit": "kg"
-        },
-        {
           "qty": 3,
           "unit": "un",
           "label": "unidades"
@@ -607,7 +603,7 @@
       "description": "",
       "nutrition": "",
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 25
     },
     {
       "id": 44,

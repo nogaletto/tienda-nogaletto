@@ -227,7 +227,7 @@
       "stockIncoming": false,
       "description": "",
       "nutrition": "",
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 15
     },
     {

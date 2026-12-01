@@ -219,7 +219,7 @@
       "visible": true,
       "stock": [
         {
-          "qty": 100,
+          "qty": 10,
           "unit": "un",
           "label": "unidades"
         }

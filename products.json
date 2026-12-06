@@ -325,19 +325,22 @@
       "prices": {
         "200g": null,
         "500g": null,
-        "1kg": 20000
+        "1kg": 0,
+        "150 Kg": 2655000
       },
-      "basePricePerKg": 20000,
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
-          "qty": 2000,
+          "qty": 300,
           "unit": "kg"
         }
       ],
       "stockIncoming": false,
       "description": "",
-      "nutrition": ""
+      "nutrition": "",
+      "onOffer": false,
+      "offerPercent": 1
     },
     {
       "id": 60,
@@ -367,7 +370,7 @@
       "description": "",
       "nutrition": "",
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 20
     },
     {
       "id": 31,

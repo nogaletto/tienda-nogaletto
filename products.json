@@ -442,7 +442,7 @@
         "250g": 10500,
         "5kg": 150000
       },
-      "visible": true,
+      "visible": false,
       "stock": [
         {
           "qty": 2,

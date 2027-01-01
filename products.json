@@ -3,86 +3,8 @@
     {
       "id": "frutos",
       "name": "Frutos secos",
-      "emoji": "🌰"
-    },
-    {
-      "id": "frutas",
-      "name": "Frutas deshidratadas",
-      "emoji": "🍇"
-    },
-    {
-      "id": "semillas",
-      "name": "Semillas y legumbres",
-      "emoji": "🌱"
-    },
-    {
-      "id": "aceites-y-coco",
-      "name": "Aceites y Coco",
-      "emoji": "🏷️"
-    },
-    {
-      "id": "yerbas",
-      "name": "Yerbas",
-      "emoji": "🏷️"
-    },
-    {
-      "id": "vitaminas-y-suplementos",
-      "name": "Vitaminas y Suplementos",
-      "emoji": "🏷️"
-    },
-    {
-      "id": "reposteria",
-      "name": "Reposteria",
-      "emoji": "🏷️"
-    },
-    {
-      "id": "confitados",
-      "name": "Confitados",
-      "emoji": "🏷️",
-      "sizeTemplate": [
-        {
-          "label": "25g",
-          "ratio": 0.025,
-          "markup": 1.35
-        },
-        {
-          "label": "50g",
-          "ratio": 0.05,
-          "markup": 1.25
-        },
-        {
-          "label": "100g",
-          "ratio": 0.1,
-          "markup": 1.15
-        }
-      ]
-    },
-    {
-      "id": "hierbas-y-especias",
-      "name": "Hierbas y Especias",
-      "emoji": "🏷️",
-      "sizeTemplate": [
-        {
-          "label": "25g",
-          "ratio": 0.025,
-          "markup": 1.35
-        },
-        {
-          "label": "50g",
-          "ratio": 0.05,
-          "markup": 1.25
-        },
-        {
-          "label": "100g",
-          "ratio": 0.1,
-          "markup": 1.15
-        }
-      ]
-    },
-    {
-      "id": "endulzantes-naturales",
-      "name": "Endulzantes Naturales",
-      "emoji": "🏷️",
+      "emoji": "🌰",
+      "seoIndex": true,
       "sizeTemplate": [
         {
           "label": "200g",
@@ -96,15 +18,39 @@
         },
         {
           "label": "1kg",
-          "ratio": 1,
-          "markup": 1
+          "ratio": 1.0,
+          "markup": 1.0
+        }
+      ]
+    },
+    {
+      "id": "frutas",
+      "name": "Frutas deshidratadas",
+      "emoji": "🍇",
+      "seoIndex": true,
+      "sizeTemplate": [
+        {
+          "label": "200g",
+          "ratio": 0.2,
+          "markup": 1.15
+        },
+        {
+          "label": "500g",
+          "ratio": 0.5,
+          "markup": 1.05
+        },
+        {
+          "label": "1kg",
+          "ratio": 1.0,
+          "markup": 1.0
         }
       ]
     },
     {
       "id": "mayorista",
       "name": "Mayorista",
-      "emoji": "🏷️",
+      "emoji": "📦",
+      "seoIndex": true,
       "sizeTemplate": [
         {
           "label": "200g",
@@ -118,8 +64,192 @@
         },
         {
           "label": "1kg",
-          "ratio": 1,
-          "markup": 1
+          "ratio": 1.0,
+          "markup": 1.0
+        }
+      ]
+    },
+    {
+      "id": "aceites-y-coco",
+      "name": "Aceites y Coco",
+      "emoji": "🥥",
+      "seoIndex": true,
+      "sizeTemplate": [
+        {
+          "label": "200g",
+          "ratio": 0.2,
+          "markup": 1.15
+        },
+        {
+          "label": "500g",
+          "ratio": 0.5,
+          "markup": 1.05
+        },
+        {
+          "label": "1kg",
+          "ratio": 1.0,
+          "markup": 1.0
+        }
+      ]
+    },
+    {
+      "id": "endulzantes-naturales",
+      "name": "Endulzantes Naturales",
+      "emoji": "🍯",
+      "seoIndex": true,
+      "sizeTemplate": [
+        {
+          "label": "200g",
+          "ratio": 0.2,
+          "markup": 1.15
+        },
+        {
+          "label": "500g",
+          "ratio": 0.5,
+          "markup": 1.05
+        },
+        {
+          "label": "1kg",
+          "ratio": 1.0,
+          "markup": 1.0
+        }
+      ]
+    },
+    {
+      "id": "yerbas",
+      "name": "Yerbas",
+      "emoji": "🧉",
+      "seoIndex": true,
+      "sizeTemplate": [
+        {
+          "label": "200g",
+          "ratio": 0.2,
+          "markup": 1.15
+        },
+        {
+          "label": "500g",
+          "ratio": 0.5,
+          "markup": 1.05
+        },
+        {
+          "label": "1kg",
+          "ratio": 1.0,
+          "markup": 1.0
+        }
+      ]
+    },
+    {
+      "id": "vitaminas-y-suplementos",
+      "name": "Vitaminas y Suplementos",
+      "emoji": "💊",
+      "seoIndex": true,
+      "sizeTemplate": [
+        {
+          "label": "200g",
+          "ratio": 0.2,
+          "markup": 1.15
+        },
+        {
+          "label": "500g",
+          "ratio": 0.5,
+          "markup": 1.05
+        },
+        {
+          "label": "1kg",
+          "ratio": 1.0,
+          "markup": 1.0
+        }
+      ]
+    },
+    {
+      "id": "reposteria",
+      "name": "Repostería",
+      "emoji": "🧁",
+      "seoIndex": true,
+      "sizeTemplate": [
+        {
+          "label": "200g",
+          "ratio": 0.2,
+          "markup": 1.15
+        },
+        {
+          "label": "500g",
+          "ratio": 0.5,
+          "markup": 1.05
+        },
+        {
+          "label": "1kg",
+          "ratio": 1.0,
+          "markup": 1.0
+        }
+      ]
+    },
+    {
+      "id": "confitados",
+      "name": "Confitados",
+      "emoji": "🍬",
+      "seoIndex": true,
+      "sizeTemplate": [
+        {
+          "label": "25g",
+          "ratio": 0.025,
+          "markup": 1.35
+        },
+        {
+          "label": "50g",
+          "ratio": 0.05,
+          "markup": 1.25
+        },
+        {
+          "label": "100g",
+          "ratio": 0.1,
+          "markup": 1.15
+        }
+      ]
+    },
+    {
+      "id": "semillas",
+      "name": "Semillas y legumbres",
+      "emoji": "🌱",
+      "seoIndex": false,
+      "sizeTemplate": [
+        {
+          "label": "200g",
+          "ratio": 0.2,
+          "markup": 1.15
+        },
+        {
+          "label": "500g",
+          "ratio": 0.5,
+          "markup": 1.05
+        },
+        {
+          "label": "1kg",
+          "ratio": 1.0,
+          "markup": 1.0
+        }
+      ]
+    },
+    {
+      "id": "hierbas-y-especias",
+      "name": "Hierbas y Especias",
+      "emoji": "🌿",
+      "seoIndex": false,
+      "sizeTemplate": [
+        {
+          "label": "25g",
+          "ratio": 0.025,
+          "markup": 1.35
+        },
+        {
+          "label": "50g",
+          "ratio": 0.05,
+          "markup": 1.25
+        },
+        {
+          "label": "100g",
+          "ratio": 0.1,
+          "markup": 1.15
         }
       ]
     }
@@ -127,8 +257,9 @@
   "products": [
     {
       "id": 66,
-      "name": "Aceite de coco el cosaco 200cc",
-      "emoji": "🌰",
+      "slug": "aceite-de-coco-neutro-el-cosaco-200cc",
+      "name": "Aceite de Coco Neutro El Cosaco 200 cc",
+      "emoji": "🥥",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_621206-MLA119460092157_102026-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_621206-MLA119460092157_102026-F.webp",
@@ -146,23 +277,34 @@
         {
           "qty": 20,
           "unit": "un",
-          "label": "Unidades"
+          "label": "unidades"
         }
       ],
       "stockIncoming": false,
-      "description": "Neutro.",
-      "nutrition": ""
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Aceite de coco neutro sin sabor ni aroma a coco, ideal para cocinar, saltear y hornear a altas temperaturas sin alterar el sabor de tus comidas.",
+      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g (grasas saturadas de cadena media) · Carbohidratos 0 g · Proteínas 0 g · Sodio 0 mg."
     },
     {
       "id": 28,
-      "name": "Aceite de coco frasco 360cc",
-      "emoji": "🌰",
+      "slug": "aceite-de-coco-virgen-neutro-360cc",
+      "name": "Aceite de Coco Virgen Neutro 360 cc",
+      "emoji": "🥥",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_687963-MLA99843473641_112025-F.webp",
+      "images": [
+        "https://http2.mlstatic.com/D_NQ_NP_2X_687963-MLA99843473641_112025-F.webp",
+        "https://http2.mlstatic.com/D_NQ_NP_2X_686680-MLA107598260098_032026-F.webp",
+        "https://http2.mlstatic.com/D_NQ_NP_2X_985749-MLA109738082841_032026-F.webp"
+      ],
       "cat": "aceites-y-coco",
       "prices": {
-        "1 frasco 360cc": 7500,
-        "pack x6": 36000
+        "1 Frasco 360cc": 7500,
+        "Pack x6": 36000
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -171,20 +313,19 @@
           "label": "frasco 360cc"
         }
       ],
-      "description": "Virgen Neutro x 360cc.",
-      "nutrition": "",
-      "images": [
-        "https://http2.mlstatic.com/D_NQ_NP_2X_687963-MLA99843473641_112025-F.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_2X_686680-MLA107598260098_032026-F.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_2X_985749-MLA109738082841_032026-F.webp"
-      ],
       "stockIncoming": false,
-      "trending": false
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Aceite de coco virgen neutro en frasco de vidrio de 360 cc. Excelente estabilidad térmica para cocina diaria, salteados y repostería.",
+      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g · Carbohidratos 0 g · Proteínas 0 g · Libre de grasas trans y sodio."
     },
     {
       "id": 70,
-      "name": "Aceite de coco Neutro Entrenuts",
-      "emoji": "🥜",
+      "slug": "aceite-de-coco-neutro-entrenuts",
+      "name": "Aceite de Coco Neutro Entrenuts",
+      "emoji": "🥥",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_711195-MLA97556712655_112025-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_711195-MLA97556712655_112025-F.webp",
@@ -198,17 +339,23 @@
       "stock": [
         {
           "qty": 0,
-          "unit": "kg"
+          "unit": "un",
+          "label": "frascos"
         }
       ],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": ""
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Aceite de coco neutro Entrenuts, sin sabor invasivo. Apto para cocina salada, dulce y alimentación cetogénica o sin aceites refinados.",
+      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g · Carbohidratos 0 g · Proteínas 0 g · Sodio 0 mg."
     },
     {
       "id": 69,
-      "name": "Aceite de Coco Virgen Entre nuts",
-      "emoji": "🥜",
+      "slug": "aceite-de-coco-virgen-entrenuts-360cc",
+      "name": "Aceite de Coco Virgen Entrenuts 360 cc",
+      "emoji": "🥥",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_840950-MLA109024060377_032026-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_840950-MLA109024060377_032026-F.webp",
@@ -223,21 +370,30 @@
       "visible": true,
       "stock": [],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": "",
+      "trending": false,
       "onOffer": true,
-      "offerPercent": 20
+      "offerPercent": 20,
+      "mlUrl": "",
+      "description": "Aceite de coco virgen prensado en frío Entrenuts (360 cc), con aroma y sabor natural a coco. Ideal para café, licuados, panqueques y repostería.",
+      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g (rico en ácido láurico) · Carbohidratos 0 g · Proteínas 0 g · Sodio 0 mg."
     },
     {
       "id": 30,
-      "name": "Almendra Carmel raspada con partida",
+      "slug": "almendra-carmel-partida",
+      "name": "Almendra Carmel Partida",
       "emoji": "🌰",
       "img": "https://lbs1.odoo.com/web/image/product.product/1785/image_1024/Almendra%20Carmel%2025-27%20-%2010kg?unique=efc6bc1",
+      "images": [
+        "https://lbs1.odoo.com/web/image/product.product/1785/image_1024/Almendra%20Carmel%2025-27%20-%2010kg?unique=efc6bc1",
+        "",
+        ""
+      ],
       "cat": "frutos",
       "prices": {
         "500g": 12800,
         "1kg": 24000
       },
+      "basePricePerKg": 24000,
       "visible": false,
       "stock": [
         {
@@ -245,16 +401,17 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
-      "basePricePerKg": 24000,
+      "stockIncoming": false,
+      "trending": false,
       "onOffer": false,
       "offerPercent": 10,
-      "stockIncoming": false,
-      "trending": false
+      "mlUrl": "",
+      "description": "Almendras variedad Carmel raspadas y partidas, opción rendidora ideal para preparar leche de almendras, harinas caseras, granolas y repostería.",
+      "nutrition": "Cada 100 g: 579 kcal · Proteínas 21 g · Grasas saludables 50 g · Fibra 12,5 g · Rico en vitamina E, calcio y magnesio."
     },
     {
       "id": 56,
+      "slug": "almendra-guara-natural",
       "name": "Almendra Guara Natural",
       "emoji": "🥜",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1791433905/almendra_guara_cuenco_rhaiiw.jpg",
@@ -268,7 +425,7 @@
         "200g": null,
         "500g": null,
         "1kg": 0,
-        "150 Kg": 2655000
+        "150kg": 2655000
       },
       "basePricePerKg": null,
       "visible": false,
@@ -279,14 +436,17 @@
         }
       ],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": "",
+      "trending": false,
       "onOffer": false,
-      "offerPercent": 1
+      "offerPercent": 1,
+      "mlUrl": "",
+      "description": "Almendra variedad Guara natural sin sal, de grano grueso, dulce y textura crocante. Ideal para consumo directo, bebidas vegetales o compra por volumen.",
+      "nutrition": "Cada 100 g: 579 kcal · Proteínas 21 g · Grasas saludables 50 g · Fibra 12,5 g · Fuente natural de vitamina E, calcio y magnesio."
     },
     {
       "id": 60,
-      "name": "Almendra Guara Tost c/ Sal",
+      "slug": "almendra-guara-tostada-con-sal",
+      "name": "Almendra Guara Tostada con Sal",
       "emoji": "🥜",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1791377711/Almendra_Guara_m5fldf.jpg",
       "images": [
@@ -309,21 +469,30 @@
         }
       ],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": "",
+      "trending": false,
       "onOffer": false,
-      "offerPercent": 20
+      "offerPercent": 20,
+      "mlUrl": "",
+      "description": "Almendras variedad Guara tostadas en su punto justo con un toque de sal. Snack crocante, saciante y sin aceites agregados.",
+      "nutrition": "Cada 100 g: 598 kcal · Proteínas 21 g · Grasas saludables 52 g · Fibra 11 g · Aporta vitamina E, magnesio y calcio."
     },
     {
       "id": 31,
+      "slug": "almendra-non-pareil-chile",
       "name": "Almendra Non Pareil Chile",
       "emoji": "🌰",
       "img": "https://lbs1.odoo.com/web/image/product.product/745/image_1024/Almendra%20Non%20Pareil%20Chile%2025-27%20-%2010kg?unique=a67f0e6",
+      "images": [
+        "https://lbs1.odoo.com/web/image/product.product/745/image_1024/Almendra%20Non%20Pareil%20Chile%2025-27%20-%2010kg?unique=a67f0e6",
+        "",
+        ""
+      ],
       "cat": "frutos",
       "prices": {
         "500g": 13850,
         "1kg": 26000
       },
+      "basePricePerKg": 26000,
       "visible": false,
       "stock": [
         {
@@ -331,24 +500,32 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
+      "stockIncoming": false,
+      "trending": false,
       "onOffer": false,
       "offerPercent": 10,
-      "stockIncoming": false,
-      "trending": false
+      "mlUrl": "",
+      "description": "Almendra Non Pareil entera calibre 25-27, piel fina y sabor delicado. Calidad exportación, ideal para snacks, mix de frutos secos y repostería fina.",
+      "nutrition": "Cada 100 g: 579 kcal · Proteínas 21 g · Grasas saludables 50 g · Fibra 12,5 g · Rico en vitamina E, calcio y potasio."
     },
     {
       "id": 5,
-      "name": "Arveja partida",
+      "slug": "arveja-partida",
+      "name": "Arveja Partida",
       "emoji": "🟢",
       "img": "https://lbs1.odoo.com/web/image/product.product/2179/image_1024/Arvejas%20verde%20partida%20-%2025kg?unique=51c0015",
+      "images": [
+        "https://lbs1.odoo.com/web/image/product.product/2179/image_1024/Arvejas%20verde%20partida%20-%2025kg?unique=51c0015",
+        "",
+        ""
+      ],
       "cat": "semillas",
       "prices": {
         "200g": 1140,
         "500g": 2460,
         "1kg": 4300
       },
+      "basePricePerKg": 4300,
       "visible": false,
       "stock": [
         {
@@ -356,20 +533,18 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
-      "images": [
-        "https://lbs1.odoo.com/web/image/product.product/2179/image_1024/Arvejas%20verde%20partida%20-%2025kg?unique=51c0015",
-        "",
-        ""
-      ],
-      "basePricePerKg": 4300,
       "stockIncoming": false,
-      "trending": false
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Arvejas verdes partidas secas, de cocción rápida. Ideales para sopas, purés, guisos, hamburguesas vegetales y panes sin gluten.",
+      "nutrition": "Cada 100 g en seco: 341 kcal · Proteínas 24,5 g · Carbohidratos 60 g · Fibra 25 g · Grasas 1,2 g · Fuente de hierro y folato."
     },
     {
       "id": 49,
-      "name": "Avelllanas Calibre Grande",
+      "slug": "avellanas-calibre-grande",
+      "name": "Avellanas Calibre Grande",
       "emoji": "🌰",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_836566-MLA108761782383_032026-F.webp",
       "images": [
@@ -379,11 +554,12 @@
       ],
       "cat": "frutos",
       "prices": {
-        "1kg": 37500,
-        "500g": 18580,
         "250g": 10500,
+        "500g": 18580,
+        "1kg": 37500,
         "5kg": 150000
       },
+      "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
@@ -391,17 +567,19 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Avellanas peladas de calibre grande, origen Alto Valle de Río Negro y Neuquén. Sabor intenso y fresco, ideales para consumir solas, en pastelería o cremas caseras.",
+      "nutrition": "Cada 100 g: 628 kcal · Proteínas 15 g · Grasas monoinsaturadas 61 g · Fibra 9,7 g · Alto contenido de vitamina E, cobre y manganeso."
     },
     {
       "id": 48,
+      "slug": "bicarbonato-de-sodio",
       "name": "Bicarbonato de Sodio",
-      "emoji": "🥜",
+      "emoji": "🧁",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_747155-MLA99418142544_112025-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_747155-MLA99418142544_112025-F.webp",
@@ -410,10 +588,11 @@
       ],
       "cat": "reposteria",
       "prices": {
-        "250gr": 3000,
-        "100gr": 1900,
+        "100g": 1900,
+        "250g": 3000,
         "1kg": 6000
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -422,17 +601,19 @@
           "label": "paquete 150g"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Bicarbonato de sodio de grado alimenticio, puro y fino. Ideal como leudante en panadería sin levadura, repostería y remojo de legumbres.",
+      "nutrition": "Cada 100 g: 0 kcal · Carbohidratos 0 g · Grasas 0 g · Proteínas 0 g · Sodio 27,4 g (bicarbonato de sodio 100 % puro)."
     },
     {
       "id": 62,
-      "name": "Calendula en Flor",
-      "emoji": "🥜",
+      "slug": "calendula-en-flor",
+      "name": "Caléndula en Flor",
+      "emoji": "🌼",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_969687-MLA44539434732_012021-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_969687-MLA44539434732_012021-F.webp",
@@ -453,19 +634,22 @@
         {
           "qty": 5,
           "unit": "un",
-          "label": ""
+          "label": "paquetes"
         }
       ],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": "",
+      "trending": false,
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Flores enteras de caléndula desecadas, seleccionadas por color y aroma. Ideales para infusiones, blends de té, mate o preparaciones herbales.",
+      "nutrition": "Infusión herbal libre de calorías y cafeína · Aporta flavonoides y carotenoides naturales."
     },
     {
       "id": 41,
+      "slug": "canela-en-rama",
       "name": "Canela en Rama",
-      "emoji": "🥜",
+      "emoji": "🌿",
       "img": "https://lbs1.odoo.com/web/image/product.product/2125/image_1024/Canela%20Rama%20-%201kg?unique=2edc24d",
       "images": [
         "https://lbs1.odoo.com/web/image/product.product/2125/image_1024/Canela%20Rama%20-%201kg?unique=2edc24d",
@@ -477,26 +661,34 @@
         "50g": 4500,
         "100g": 7500
       },
+      "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
           "qty": 1,
           "unit": "un",
-          "label": ""
+          "label": "paquete"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Ramas de canela aromáticas enteras. Perfectas para infusionar en la pava del mate, té, café, compotas y repostería casera.",
+      "nutrition": "Cada 100 g: 247 kcal · Fibra 53 g · Calcio 1002 mg · Rico en antioxidantes naturales (polifenoles)."
     },
     {
       "id": 33,
-      "name": "Castaña de Caju Tostada Salada W4 Brasil",
+      "slug": "castana-de-caju-tostada-salada-w4",
+      "name": "Castaña de Cajú Tostada y Salada W4 Brasil",
       "emoji": "🌰",
       "img": "https://lbs1.odoo.com/web/image/product.product/2059/image_1024/Casta%C3%B1a%20de%20Caj%C3%BA%20Brasil%20W3%20Tostada%20y%20Salada%20-%2022%2C680kg?unique=0151a62",
+      "images": [
+        "https://lbs1.odoo.com/web/image/product.product/2059/image_1024/Casta%C3%B1a%20de%20Caj%C3%BA%20Brasil%20W3%20Tostada%20y%20Salada%20-%2022%2C680kg?unique=0151a62",
+        "",
+        ""
+      ],
       "cat": "frutos",
       "prices": {
         "100g": 2380,
@@ -504,6 +696,7 @@
         "500g": 10180,
         "1kg": 19000
       },
+      "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
@@ -511,20 +704,19 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
-      "images": [
-        "https://lbs1.odoo.com/web/image/product.product/2059/image_1024/Casta%C3%B1a%20de%20Caj%C3%BA%20Brasil%20W3%20Tostada%20y%20Salada%20-%2022%2C680kg?unique=0151a62",
-        "",
-        ""
-      ],
       "stockIncoming": false,
-      "trending": false
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Castañas de cajú enteras W4 de Brasil, tostadas y con sal suave. Textura cremosa y crocante, ideales como snack o picada.",
+      "nutrition": "Cada 100 g: 574 kcal · Proteínas 15 g · Grasas saludables 46 g · Carbohidratos 32 g · Rico en magnesio, cobre y zinc."
     },
     {
       "id": 59,
+      "slug": "citrato-de-magnesio",
       "name": "Citrato de Magnesio",
-      "emoji": "🥜",
+      "emoji": "💊",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_789167-MLA100093946083_122025-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_789167-MLA100093946083_122025-F.webp",
@@ -545,15 +737,18 @@
         }
       ],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": "",
+      "trending": false,
       "onOffer": true,
-      "offerPercent": 25
+      "offerPercent": 25,
+      "mlUrl": "",
+      "description": "Citrato de magnesio en polvo de alta biodisponibilidad, fácil disolución en agua o jugos. Ideal para complementar la hidratación y recuperación diaria.",
+      "nutrition": "Suplemento mineral en polvo sin azúcares agregados · Aporta magnesio elemental de alta absorción (consultar ingesta diaria recomendada)."
     },
     {
       "id": 44,
+      "slug": "clavo-de-olor",
       "name": "Clavo de Olor",
-      "emoji": "🥜",
+      "emoji": "🌿",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_606171-MLA51430427379_092022-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_606171-MLA51430427379_092022-F.webp",
@@ -562,9 +757,10 @@
       ],
       "cat": "hierbas-y-especias",
       "prices": {
-        "50gr": 4550,
-        "100gr": 8000
+        "50g": 4550,
+        "100g": 8000
       },
+      "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
@@ -573,27 +769,33 @@
           "label": "paquete 50g"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Clavo de olor entero seleccionado, de aroma intenso y larga conservación. Ideal para infusiones, tés especiados, compotas y cocina tradicional.",
+      "nutrition": "Cada 100 g: 274 kcal · Fibra 34 g · Rico en manganeso y eugenol (antioxidante natural)."
     },
     {
       "id": 27,
-      "name": "Coco rallado High Fat",
-      "emoji": "🥜",
+      "slug": "coco-rallado-high-fat",
+      "name": "Coco Rallado High Fat",
+      "emoji": "🥥",
       "img": "https://lbs1.odoo.com/web/image/product.product/851/image_1024/Coco%20Rallado%20High%20Fat%20-%2025kg?unique=b9f27c7",
+      "images": [
+        "https://lbs1.odoo.com/web/image/product.product/851/image_1024/Coco%20Rallado%20High%20Fat%20-%2025kg?unique=b9f27c7",
+        "",
+        ""
+      ],
       "cat": "aceites-y-coco",
       "prices": {
-        "100g": null,
-        "200g": null,
         "500g": 8080,
         "1kg": 15000,
-        "3kg": 40500,
-        "2kg": 28000
+        "2kg": 28000,
+        "3kg": 40500
       },
+      "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
@@ -601,17 +803,19 @@
           "unit": "kg"
         }
       ],
-      "description": "Coco Rallado consulte precio por mayor",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Coco rallado High Fat (alto tenor graso, sin desgrasado), mucho más húmedo y aromático. Sin azúcar agregada; ideal para repostería, alfajores y leche de coco.",
+      "nutrition": "Cada 100 g: 660 kcal · Grasas totales 64 g · Fibra 16 g · Proteínas 6,9 g · Carbohidratos netos 7,4 g."
     },
     {
       "id": 53,
-      "name": "Curcuma",
-      "emoji": "🥜",
+      "slug": "curcuma-molida",
+      "name": "Cúrcuma Molida",
+      "emoji": "🌿",
       "img": "https://lbs1.odoo.com/web/image/product.product/1368/image_1024/C%C3%BArcuma%20-%205kg%20?unique=fdb6c19",
       "images": [
         "https://lbs1.odoo.com/web/image/product.product/1368/image_1024/C%C3%BArcuma%20-%205kg%20?unique=fdb6c19",
@@ -622,6 +826,7 @@
       "prices": {
         "150g": 3500
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -630,28 +835,30 @@
           "label": "paquete 150g"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 15
+      "offerPercent": 15,
+      "mlUrl": "",
+      "description": "Cúrcuma molida pura de color dorado intenso. Perfecta para arroces, salteados, sopas, aderezos y leche dorada.",
+      "nutrition": "Cada 100 g: 312 kcal · Fibra 22,7 g · Proteínas 9,7 g · Fuente natural de curcumina, hierro y potasio."
     },
     {
       "id": 46,
-      "name": "Curcuma en Polvo",
-      "emoji": "🥜",
+      "slug": "curcuma-en-polvo",
+      "name": "Cúrcuma en Polvo",
+      "emoji": "🌿",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_674325-MLA46032229440_052021-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_674325-MLA46032229440_052021-F.webp",
         "",
         ""
       ],
-      "cat": "frutos",
+      "cat": "hierbas-y-especias",
       "prices": {
-        "100g": null,
         "150g": 4000
       },
+      "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
@@ -659,25 +866,32 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
+      "stockIncoming": false,
+      "trending": false,
       "onOffer": false,
       "offerPercent": 10,
-      "stockIncoming": false,
-      "trending": false
+      "mlUrl": "",
+      "description": "Cúrcuma en polvo pura sin colorantes ni aditivos, ideal para condimentar comidas e infusiones.",
+      "nutrition": "Cada 100 g: 312 kcal · Fibra 22,7 g · Proteínas 9,7 g · Fuente natural de curcumina y hierro."
     },
     {
       "id": 6,
+      "slug": "garbanzo",
       "name": "Garbanzo",
       "emoji": "🟡",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316617/Garbanzo_zrhmzj.jpg",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316617/Garbanzo_zrhmzj.jpg",
+        "",
+        ""
+      ],
       "cat": "semillas",
       "prices": {
-        "200g": null,
         "500g": 2930,
         "1kg": 5200,
         "2kg": 10000
       },
+      "basePricePerKg": 5200,
       "visible": true,
       "stock": [
         {
@@ -685,26 +899,30 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
-      "basePricePerKg": 5200,
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 50
+      "offerPercent": 50,
+      "mlUrl": "",
+      "description": "Garbanzos seleccionados de grano parejo. Ideales para hummus casero, falafel, guisos, ensaladas y snacks crocantes al horno.",
+      "nutrition": "Cada 100 g en seco: 364 kcal · Proteínas 19 g · Carbohidratos 61 g · Fibra 17 g · Grasas 6 g · Rico en hierro, folato y magnesio."
     },
     {
       "id": 8,
-      "name": "Girasol pelado",
+      "slug": "girasol-pelado",
+      "name": "Semillas de Girasol Pelado",
       "emoji": "🌻",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782266078/Semillas_de_girasol_total_con_cuchara_de_madera_zeqogb.png",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782266078/Semillas_de_girasol_total_con_cuchara_de_madera_zeqogb.png",
+        "",
+        ""
+      ],
       "cat": "semillas",
       "prices": {
-        "200g": null,
-        "500g": null,
-        "1kg": null,
         "Pote 200g": 2500
       },
+      "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
@@ -712,52 +930,62 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
-      "trending": false
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Semillas de girasol peladas listas para sumar a ensaladas, panificados, granolas o tostar como snack saludable.",
+      "nutrition": "Cada 100 g: 584 kcal · Proteínas 21 g · Grasas saludables 51 g · Fibra 8,6 g · Excelente fuente de vitamina E y selenio."
     },
     {
       "id": 26,
-      "name": "Hibiscus en Flor (Flor de jamaica)",
-      "emoji": "🥜",
+      "slug": "hibiscus-en-flor",
+      "name": "Hibiscus en Flor (Flor de Jamaica)",
+      "emoji": "🌺",
       "img": "https://lbs1.odoo.com/web/image/product.product/1085/image_1024/Flor%20de%20Hibiscus%20-%205kg?unique=81dd19e",
+      "images": [
+        "https://lbs1.odoo.com/web/image/product.product/1085/image_1024/Flor%20de%20Hibiscus%20-%205kg?unique=81dd19e",
+        "",
+        ""
+      ],
       "cat": "hierbas-y-especias",
       "prices": {
-        "100g": 2500,
-        "200g": null,
-        "500g": null,
-        "1kg": null
+        "100g": 2500
       },
+      "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
           "qty": 3,
           "unit": "un",
-          "label": "Paquetes"
+          "label": "paquetes"
         }
       ],
-      "description": "",
-      "nutrition": "",
+      "stockIncoming": false,
+      "trending": false,
       "onOffer": false,
       "offerPercent": 10,
-      "stockIncoming": false,
-      "trending": false
+      "mlUrl": "",
+      "description": "Pétalos enteros de hibiscus desecados para preparar agua de Jamaica fría, tés frutales o infusiones refrescantes de nota cítrica.",
+      "nutrition": "Infusión natural sin cafeína ni azúcares agregados · Rica en antocianinas y antioxidantes."
     },
     {
       "id": 45,
+      "slug": "hibiscus-flor-de-jamaica",
       "name": "Hibiscus Flor de Jamaica",
-      "emoji": "🥜",
+      "emoji": "🌺",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_868264-MLA103369094678_012026-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_868264-MLA103369094678_012026-F.webp",
         "https://http2.mlstatic.com/D_NQ_NP_2X_947982-MLA105989011817_012026-F.webp",
         ""
       ],
-      "cat": "frutos",
+      "cat": "hierbas-y-especias",
       "prices": {
-        "100gr": 6400
+        "100g": 6400
       },
+      "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
@@ -765,23 +993,32 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
-      "trending": false
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Flor de Jamaica (hibiscus) seleccionada para infusiones frías o calientes, de color rubí intenso y sabor refrescante.",
+      "nutrition": "Infusión natural sin cafeína · Aporta antioxidantes y vitamina C."
     },
     {
       "id": 9,
-      "name": "Lenteja nacional",
+      "slug": "lenteja-nacional",
+      "name": "Lenteja Nacional",
       "emoji": "🟠",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782261573/Lentejas_Nacionales_cuenco_de_madera_desde_arriba_vyydsg.png",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782261573/Lentejas_Nacionales_cuenco_de_madera_desde_arriba_vyydsg.png",
+        "",
+        ""
+      ],
       "cat": "semillas",
       "prices": {
-        "200g": null,
         "500g": 2910,
         "1kg": 4513,
         "2kg": 8700
       },
+      "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
@@ -789,16 +1026,25 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
-      "trending": false
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Lentejas nacionales de excelente cocción y sabor tradicional. Ideales para guisos, ensaladas tibias y medallones vegetales.",
+      "nutrition": "Cada 100 g en seco: 352 kcal · Proteínas 25 g · Carbohidratos 63 g · Fibra 11 g · Grasas 1,1 g · Rico en hierro y ácido fólico."
     },
     {
       "id": 10,
-      "name": "Lino marrón",
+      "slug": "lino-marron",
+      "name": "Lino Marrón",
       "emoji": "🌾",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316600/semillas-de-lino-kan-1200x630_abc_xjivky.jpg",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316600/semillas-de-lino-kan-1200x630_abc_xjivky.jpg",
+        "",
+        ""
+      ],
       "cat": "semillas",
       "prices": {
         "200g": 1420,
@@ -806,6 +1052,7 @@
         "1kg": 5500,
         "2kg": 10000
       },
+      "basePricePerKg": 5500,
       "visible": true,
       "stock": [
         {
@@ -813,19 +1060,25 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
-      "basePricePerKg": 5500,
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 20
+      "offerPercent": 20,
+      "mlUrl": "",
+      "description": "Semillas de lino marrón enteras, ideales para moler al momento, preparar panes sin gluten, galletas de semillas o sumar a yogures y licuados.",
+      "nutrition": "Cada 100 g: 534 kcal · Proteínas 18 g · Grasas saludables 42 g (alto en omega-3 vegetal) · Fibra 27 g · Carbohidratos netos 1,6 g."
     },
     {
       "id": 11,
-      "name": "Maní  pelado natural",
+      "slug": "mani-pelado-natural",
+      "name": "Maní Pelado Natural",
       "emoji": "🥜",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782264444/Mani_tostado_y_salado_en_cuenco_run8ts.png",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782264444/Mani_tostado_y_salado_en_cuenco_run8ts.png",
+        "",
+        ""
+      ],
       "cat": "semillas",
       "prices": {
         "200g": 1300,
@@ -834,6 +1087,7 @@
         "2kg": 9000,
         "3kg": 12000
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -841,18 +1095,25 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 50
+      "offerPercent": 50,
+      "mlUrl": "",
+      "description": "Maní pelado natural sin sal ni aceite agregado. Ideal para hacer pasta de maní casera, tostar a gusto, sumar a mixes o repostería.",
+      "nutrition": "Cada 100 g: 567 kcal · Proteínas 25,8 g · Grasas saludables 49 g · Fibra 8,5 g · Fuente de niacina, magnesio y vitamina E."
     },
     {
       "id": 12,
-      "name": "Maní tostado pelado y salado",
+      "slug": "mani-tostado-pelado-y-salado",
+      "name": "Maní Tostado Pelado y Salado",
       "emoji": "🥜",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782264444/Mani_tostado_y_salado_en_cuenco_run8ts.png",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782264444/Mani_tostado_y_salado_en_cuenco_run8ts.png",
+        "",
+        ""
+      ],
       "cat": "semillas",
       "prices": {
         "200g": 1190,
@@ -861,6 +1122,7 @@
         "2kg": 8500,
         "3kg": 16000
       },
+      "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
@@ -868,17 +1130,19 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
+      "stockIncoming": false,
+      "trending": false,
       "onOffer": false,
       "offerPercent": 10,
-      "stockIncoming": false,
-      "trending": false
+      "mlUrl": "",
+      "description": "Maní tostado pelado con el punto justo de sal, bien crocante. Clásico infaltable para picadas y snacks energéticos.",
+      "nutrition": "Cada 100 g: 585 kcal · Proteínas 24 g · Grasas 50 g · Fibra 8 g · Rico en proteínas vegetales y magnesio."
     },
     {
       "id": 67,
-      "name": "Miel Beepure 500g",
-      "emoji": "🌰",
+      "slug": "miel-beepure-500g",
+      "name": "Miel Beepure 500 g",
+      "emoji": "🍯",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_845532-MLA99898864867_112025-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_845532-MLA99898864867_112025-F.webp",
@@ -888,7 +1152,7 @@
       "cat": "endulzantes-naturales",
       "prices": {
         "1 Frasco 500g": 8725,
-        "10 frascos": 55000
+        "10 Frascos": 55000
       },
       "basePricePerKg": null,
       "visible": true,
@@ -900,24 +1164,27 @@
         }
       ],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": "",
+      "trending": false,
       "onOffer": false,
-      "offerPercent": 15
+      "offerPercent": 15,
+      "mlUrl": "",
+      "description": "Miel pura de abejas Beepure en frasco de vidrio de 500 g. Sin aditivos ni jarabes, de sabor suave y floral para desayunos, infusiones y cocina.",
+      "nutrition": "Cada 100 g: 304 kcal · Carbohidratos 82 g (azúcares naturales) · Grasas 0 g · Sodio 4 mg · Miel 100 % pura."
     },
     {
       "id": 55,
-      "name": "Miel cruda entera",
-      "emoji": "🌰",
+      "slug": "miel-cruda-entera",
+      "name": "Miel Cruda Entera",
+      "emoji": "🍯",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_764801-MLA110505322791_042026-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_764801-MLA110505322791_042026-F.webp",
         "https://http2.mlstatic.com/D_NQ_NP_2X_601014-MLA110510701679_042026-F.webp",
         "https://http2.mlstatic.com/D_NQ_NP_2X_762617-MLA110506217599_042026-F.webp"
       ],
-      "cat": "frutos",
+      "cat": "endulzantes-naturales",
       "prices": {
-        "470gr": 24600
+        "470g": 24600
       },
       "basePricePerKg": null,
       "visible": false,
@@ -925,17 +1192,22 @@
         {
           "qty": 1,
           "unit": "un",
-          "label": "Caja"
+          "label": "caja"
         }
       ],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": ""
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Miel cruda entera sin pasteurizar ni filtrar industrialmente, conservando intactas sus enzimas, polen y perfil aromático natural.",
+      "nutrition": "Cada 100 g: 304 kcal · Carbohidratos 82 g · Grasas 0 g · Conserva enzimas naturales y antioxidantes propios de la colmena."
     },
     {
       "id": 58,
-      "name": "Nuez Chandler Mariposa  Light Premium",
-      "emoji": "🥜",
+      "slug": "nuez-chandler-mariposa-light-premium",
+      "name": "Nuez Chandler Mariposa Light Premium",
+      "emoji": "🌰",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1791434524/nuez_chandler_arriba_ype7b8.jpg",
       "images": [
         "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1791434524/nuez_chandler_arriba_ype7b8.jpg",
@@ -959,13 +1231,18 @@
         }
       ],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": ""
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Nueces Chandler mariposa claras y enteras, de sabor suave sin amargor. Calidad premium tanto para consumo minorista como en cajas mayoristas.",
+      "nutrition": "Cada 100 g: 654 kcal · Proteínas 15 g · Grasas saludables 65 g (alta fuente de omega-3 ALA) · Fibra 6,7 g · Aporta magnesio y fósforo."
     },
     {
       "id": 50,
+      "slug": "nuez-chandler-mariposa-extra-light-2026",
       "name": "Nuez Chandler Mariposa Extra Light 2026 Premium",
-      "emoji": "🥜",
+      "emoji": "🌰",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_725102-MLA112268125395_052026-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_725102-MLA112268125395_052026-F.webp",
@@ -974,9 +1251,10 @@
       ],
       "cat": "frutos",
       "prices": {
-        "1kg": 25000,
-        "500g": 13330
+        "500g": 13330,
+        "1kg": 25000
       },
+      "basePricePerKg": 25000,
       "visible": false,
       "stock": [
         {
@@ -984,24 +1262,31 @@
           "unit": "kg"
         }
       ],
-      "description": "Pelada y seleccionada a mano",
-      "nutrition": "",
+      "stockIncoming": false,
+      "trending": false,
       "onOffer": false,
       "offerPercent": 10,
-      "basePricePerKg": 25000,
-      "stockIncoming": false,
-      "trending": false
+      "mlUrl": "",
+      "description": "Nuez Chandler cosecha 2026 Extra Light, pelada y seleccionada a mano en mitades mariposa limpias y claras. Sabor fresco y mantecoso.",
+      "nutrition": "Cada 100 g: 654 kcal · Proteínas 15 g · Grasas saludables 65 g (rico en omega-3) · Fibra 6,7 g · Fuente de antioxidantes y cobre."
     },
     {
       "id": 32,
+      "slug": "nuez-chandler-semipartida-light",
       "name": "Nuez Chandler Semipartida Light",
-      "emoji": "🥜",
+      "emoji": "🌰",
       "img": "https://lbs1.odoo.com/web/image/product.product/942/image_1024/Nuez%20Mariposa%20Extra%20Light%20-%2010kg?unique=f4f465a",
+      "images": [
+        "https://lbs1.odoo.com/web/image/product.product/942/image_1024/Nuez%20Mariposa%20Extra%20Light%20-%2010kg?unique=f4f465a",
+        "",
+        ""
+      ],
       "cat": "frutos",
       "prices": {
         "500g": 9130,
         "1kg": 17000
       },
+      "basePricePerKg": 17000,
       "visible": false,
       "stock": [
         {
@@ -1009,16 +1294,19 @@
           "unit": "kg"
         }
       ],
-      "description": "Pelada a maquina",
-      "nutrition": "Fuente de omega 3",
-      "basePricePerKg": 17000,
       "stockIncoming": false,
-      "trending": false
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Nuez Chandler clara pelada a máquina en cuartos y mitades. Excelente relación precio-calidad para consumo diario, panadería, budines y granolas.",
+      "nutrition": "Cada 100 g: 654 kcal · Proteínas 15 g · Grasas saludables 65 g (excelente fuente de omega-3) · Fibra 6,7 g."
     },
     {
       "id": 64,
-      "name": "Nuez Pecan Natural",
-      "emoji": "🥜",
+      "slug": "nuez-pecan-natural",
+      "name": "Nuez Pecán Natural",
+      "emoji": "🌰",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_743867-MLA114249304806_082026-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_743867-MLA114249304806_082026-F.webp",
@@ -1040,15 +1328,18 @@
         }
       ],
       "stockIncoming": false,
-      "description": "vence noviembre",
-      "nutrition": "",
+      "trending": false,
       "onOffer": true,
-      "offerPercent": 25
+      "offerPercent": 25,
+      "mlUrl": "",
+      "description": "Nuez pecán pelada natural, de sabor delicado y ligeramente dulce. Ideal para comer sola, en ensaladas o pastelería. (Lote con vencimiento noviembre).",
+      "nutrition": "Cada 100 g: 691 kcal · Proteínas 9,2 g · Grasas saludables 72 g (mayormente monoinsaturadas) · Fibra 9,6 g · Rico en zinc, manganeso y antioxidantes."
     },
     {
       "id": 65,
-      "name": "Nuez pecan Tost con sal",
-      "emoji": "🥜",
+      "slug": "nuez-pecan-tostada-con-sal",
+      "name": "Nuez Pecán Tostada con Sal",
+      "emoji": "🌰",
       "img": "https://m.media-amazon.com/images/I/81E2mMomezL._SX679_.jpg",
       "images": [
         "https://m.media-amazon.com/images/I/81E2mMomezL._SX679_.jpg",
@@ -1057,10 +1348,10 @@
       ],
       "cat": "frutos",
       "prices": {
+        "80g": 3500,
         "200g": 7050,
         "500g": 15950,
-        "1kg": 30000,
-        "80g": 3500
+        "1kg": 30000
       },
       "basePricePerKg": 30000,
       "visible": false,
@@ -1071,22 +1362,31 @@
         }
       ],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": "",
+      "trending": false,
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Nuez pecán suavemente tostada con un toque de sal que realza su dulzor natural y la deja súper crocante. Ideal para picadas gourmet o snack.",
+      "nutrition": "Cada 100 g: 710 kcal · Proteínas 9,5 g · Grasas saludables 74 g · Fibra 9,4 g · Alto en vitamina E, zinc y antioxidantes."
     },
     {
       "id": 21,
-      "name": "Nuez Pecan Tostada",
+      "slug": "nuez-pecan-tostada",
+      "name": "Nuez Pecán Tostada",
       "emoji": "🌰",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316243/mesa-de-trabajo-4-bd321fca8a518e6f3717339361203494-1024-1024_kku9mn.webp",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316243/mesa-de-trabajo-4-bd321fca8a518e6f3717339361203494-1024-1024_kku9mn.webp",
+        "",
+        ""
+      ],
       "cat": "frutos",
       "prices": {
         "200g": 6590,
         "500g": 14900,
         "1kg": 28000
       },
+      "basePricePerKg": 28000,
       "visible": false,
       "stock": [
         {
@@ -1094,19 +1394,25 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
-      "basePricePerKg": 28000,
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Nuez pecán tostada sin sal ni aceites agregados. Tueste parejo que intensifica su aroma mantecoso y textura crocante.",
+      "nutrition": "Cada 100 g: 710 kcal · Proteínas 9,5 g · Grasas saludables 74 g · Fibra 9,4 g · Rico en grasas monoinsaturadas y polifenoles."
     },
     {
       "id": 29,
-      "name": "Oregano",
-      "emoji": "🥜",
+      "slug": "oregano",
+      "name": "Orégano",
+      "emoji": "🌿",
       "img": "https://lbs1.odoo.com/web/image/product.product/1372/image_1024/Or%C3%A9gano-%205kg?unique=9bb4bbe",
+      "images": [
+        "https://lbs1.odoo.com/web/image/product.product/1372/image_1024/Or%C3%A9gano-%205kg?unique=9bb4bbe",
+        "",
+        ""
+      ],
       "cat": "hierbas-y-especias",
       "prices": {
         "100g": 1300,
@@ -1114,6 +1420,7 @@
         "500g": 5450,
         "1kg": 10000
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -1121,18 +1428,25 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 20
+      "offerPercent": 20,
+      "mlUrl": "",
+      "description": "Orégano seco aromático de hoja seleccionada, limpio y con gran rendimiento para pizzas, salsas, carnes, ensaladas e infusiones.",
+      "nutrition": "Cada 100 g: 265 kcal · Fibra 42,5 g · Rico en calcio, hierro, vitamina K y antioxidantes naturales."
     },
     {
       "id": 1,
-      "name": "Pasas de uva Jumbo grande",
+      "slug": "pasas-de-uva-jumbo-grande",
+      "name": "Pasas de Uva Jumbo Grande",
       "emoji": "🍇",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319776/Pasa_de_uva_Jumbo_hdq3bz.jpg",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319776/Pasa_de_uva_Jumbo_hdq3bz.jpg",
+        "",
+        ""
+      ],
       "cat": "frutas",
       "prices": {
         "100g": 1050,
@@ -1141,6 +1455,7 @@
         "1kg": 7000,
         "2kg": 9500
       },
+      "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
@@ -1148,22 +1463,32 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
-      "trending": false
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Pasas de uva negras sin semilla calibre Jumbo grande, tiernas y carnosas. Energía natural sin azúcar agregada para snacks, panificados y mixes.",
+      "nutrition": "Cada 100 g: 299 kcal · Carbohidratos 79 g (azúcares naturales de la fruta) · Fibra 3,7 g · Proteínas 3,1 g · Rico en potasio y hierro."
     },
     {
       "id": 2,
-      "name": "Pasas de uva Jumbo mediana",
+      "slug": "pasas-de-uva-jumbo-mediana",
+      "name": "Pasas de Uva Jumbo Mediana",
       "emoji": "🍇",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319783/Pasa_de_uva_Ruvia_bnm3ys.jpg",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319783/Pasa_de_uva_Ruvia_bnm3ys.jpg",
+        "",
+        ""
+      ],
       "cat": "frutas",
       "prices": {
         "200g": 1760,
         "500g": 3880,
         "1kg": 7000
       },
+      "basePricePerKg": 7000,
       "visible": true,
       "stock": [
         {
@@ -1171,25 +1496,32 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
-      "basePricePerKg": 7000,
       "onOffer": true,
-      "offerPercent": 50
+      "offerPercent": 50,
+      "mlUrl": "",
+      "description": "Pasas de uva sin semilla calibre mediano, suaves y dulces. Ideales para acompañar frutos secos, granolas, budines y empanadas.",
+      "nutrition": "Cada 100 g: 299 kcal · Carbohidratos 79 g · Fibra 3,7 g · Proteínas 3,1 g · Grasas 0,5 g · Aporta potasio y antioxidantes."
     },
     {
       "id": 3,
-      "name": "Pasas de uva ULT Flame",
+      "slug": "pasas-de-uva-ult-flame",
+      "name": "Pasas de Uva ULT Flame",
       "emoji": "🍇",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319776/pasa_de_uva_flame_hje9xb.webp",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319776/pasa_de_uva_flame_hje9xb.webp",
+        "",
+        ""
+      ],
       "cat": "frutas",
       "prices": {
         "200g": 1870,
         "500g": 4140,
         "1kg": 7500
       },
+      "basePricePerKg": 7500,
       "visible": true,
       "stock": [
         {
@@ -1197,18 +1529,19 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
-      "basePricePerKg": 7500,
       "onOffer": true,
-      "offerPercent": 50
+      "offerPercent": 50,
+      "mlUrl": "",
+      "description": "Pasas de uva variedad Flame sin semilla, de grano parejo y dulzor equilibrado. Excelente rendimiento en mixes energéticos, avena y repostería.",
+      "nutrition": "Cada 100 g: 299 kcal · Carbohidratos 79 g · Fibra 3,7 g · Proteínas 3,1 g · Libre de grasas saturadas y colesterol."
     },
     {
       "id": 38,
-      "name": "Pimenton Dulce",
-      "emoji": "🥜",
+      "slug": "pimenton-dulce",
+      "name": "Pimentón Dulce",
+      "emoji": "🌶️",
       "img": "https://lbs1.odoo.com/web/image/product.product/1371/image_1024/Piment%C3%B3n%20Dulce%20-%205kg?unique=6b801e6",
       "images": [
         "https://lbs1.odoo.com/web/image/product.product/1371/image_1024/Piment%C3%B3n%20Dulce%20-%205kg?unique=6b801e6",
@@ -1217,8 +1550,9 @@
       ],
       "cat": "hierbas-y-especias",
       "prices": {
-        "150gr": 4200
+        "150g": 4200
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -1227,17 +1561,19 @@
           "label": "paquete 150g"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 35
+      "offerPercent": 35,
+      "mlUrl": "",
+      "description": "Pimentón dulce seleccionado, de color rojo intenso y sabor suave. Infaltable en empanadas, guisos, papas, salsas y adobos.",
+      "nutrition": "Cada 100 g: 282 kcal · Fibra 34,9 g · Proteínas 14 g · Alto en vitamina A, vitamina E y carotenoides."
     },
     {
       "id": 34,
+      "slug": "pimienta-blanca-molida",
       "name": "Pimienta Blanca Molida",
-      "emoji": "🌰",
+      "emoji": "🌿",
       "img": "https://lbs1.odoo.com/web/image/product.product/1326/image_1024/Pimienta%20Molida%20Blanca%20-%2030kg?unique=7bc7987",
       "images": [
         "https://lbs1.odoo.com/web/image/product.product/1326/image_1024/Pimienta%20Molida%20Blanca%20-%2030kg?unique=7bc7987",
@@ -1246,8 +1582,9 @@
       ],
       "cat": "hierbas-y-especias",
       "prices": {
-        "150gr": 4300
+        "150g": 4300
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -1256,42 +1593,19 @@
           "label": "paquete 150g"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 20
+      "offerPercent": 20,
+      "mlUrl": "",
+      "description": "Pimienta blanca molida fina, de aroma delicado y picor limpio. Ideal para salsas blancas, purés, pescados, cremas y carnes.",
+      "nutrition": "Cada 100 g: 296 kcal · Fibra 26 g · Proteínas 10,4 g · Aporta manganeso y hierro."
     },
     {
       "id": 23,
-      "name": "Pistachio c/Cáscara Natural",
+      "slug": "pistacho-con-cascara-natural",
+      "name": "Pistacho con Cáscara Natural",
       "emoji": "💚",
-      "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781320042/PISTACHO_CON_CASCARA_nqsfrn.webp",
-      "cat": "frutos",
-      "prices": {
-        "200g": 7050,
-        "500g": 15950,
-        "1kg": 36800
-      },
-      "visible": false,
-      "stock": [
-        {
-          "qty": 40,
-          "unit": "kg"
-        }
-      ],
-      "description": "",
-      "nutrition": "",
-      "stockIncoming": false,
-      "trending": false,
-      "onOffer": true,
-      "offerPercent": 10
-    },
-    {
-      "id": 51,
-      "name": "Pistachio c/cascara tostado sin sal",
-      "emoji": "🥜",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781320042/PISTACHO_CON_CASCARA_nqsfrn.webp",
       "images": [
         "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781320042/PISTACHO_CON_CASCARA_nqsfrn.webp",
@@ -1300,10 +1614,44 @@
       ],
       "cat": "frutos",
       "prices": {
-        "1kg": 40000,
-        "200g": 9350,
-        "500g": 21200
+        "200g": 7050,
+        "500g": 15950,
+        "1kg": 36800
       },
+      "basePricePerKg": null,
+      "visible": false,
+      "stock": [
+        {
+          "qty": 40,
+          "unit": "kg"
+        }
+      ],
+      "stockIncoming": false,
+      "trending": false,
+      "onOffer": true,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Pistachos con cáscara naturales sin sal ni tostado, origen La Rioja. Grano verde vibrante y fresco, ideal para comer natural o tostar a tu gusto.",
+      "nutrition": "Cada 100 g (pulpa): 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Rico en potasio, vitamina B6 y luteína."
+    },
+    {
+      "id": 51,
+      "slug": "pistacho-con-cascara-tostado-sin-sal",
+      "name": "Pistacho con Cáscara Tostado sin Sal",
+      "emoji": "💚",
+      "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781320042/PISTACHO_CON_CASCARA_nqsfrn.webp",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781320042/PISTACHO_CON_CASCARA_nqsfrn.webp",
+        "",
+        ""
+      ],
+      "cat": "frutos",
+      "prices": {
+        "200g": 9350,
+        "500g": 21200,
+        "1kg": 40000
+      },
+      "basePricePerKg": 40000,
       "visible": true,
       "stock": [
         {
@@ -1311,25 +1659,32 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
-      "trending": false,
-      "basePricePerKg": 40000,
+      "trending": true,
       "onOffer": true,
-      "offerPercent": 45
+      "offerPercent": 45,
+      "mlUrl": "",
+      "description": "Pistachos con cáscara abiertos y tostados sin sal, origen La Rioja. Sabor puro y textura bien crocante para quienes buscan un snack sin sodio agregado.",
+      "nutrition": "Cada 100 g (pulpa): 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Bajo en sodio, rico en potasio y vitamina B6."
     },
     {
       "id": 25,
-      "name": "Pistachio c/Cascara Tostado y Salado",
+      "slug": "pistacho-con-cascara-tostado-y-salado",
+      "name": "Pistacho con Cáscara Tostado y Salado",
       "emoji": "💚",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781320042/PISTACHO_CON_CASCARA_nqsfrn.webp",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781320042/PISTACHO_CON_CASCARA_nqsfrn.webp",
+        "",
+        ""
+      ],
       "cat": "frutos",
       "prices": {
         "200g": 9810,
         "500g": 22250,
         "1kg": 42000
       },
+      "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
@@ -1337,17 +1692,19 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": false,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Pistachos con cáscara de La Rioja, tostados y suavemente salados. Abiertos y crocantes, el snack estrella para picadas y meriendas.",
+      "nutrition": "Cada 100 g (pulpa): 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Fuente de potasio, fósforo y vitamina B6."
     },
     {
       "id": 61,
-      "name": "Pistachio s/casc partido en mitades",
-      "emoji": "🌰",
+      "slug": "pistacho-pelado-partido-en-mitades",
+      "name": "Pistacho Pelado Partido en Mitades",
+      "emoji": "💚",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_996423-MLA120078295613_102026-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_996423-MLA120078295613_102026-F.webp",
@@ -1356,9 +1713,9 @@
       ],
       "cat": "frutos",
       "prices": {
-        "1kg": 60000,
         "200g": 13950,
-        "500g": 31700
+        "500g": 31700,
+        "1kg": 60000
       },
       "basePricePerKg": 60000,
       "visible": true,
@@ -1369,23 +1726,32 @@
         }
       ],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": "",
+      "trending": true,
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Pulpa de pistacho pelado partido en mitades, origen La Rioja. 100 % aprovechable sin cáscara: ideal para pastas de pistacho, heladería, chocolate Dubái y pastelería.",
+      "nutrition": "Cada 100 g: 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Rico en potasio, vitamina B6 y antioxidantes."
     },
     {
       "id": 24,
-      "name": "Pistachio s/Cascara  Natural Pepas",
-      "emoji": "🌰",
+      "slug": "pistacho-pelado-natural-entero",
+      "name": "Pistacho Pelado Natural Entero",
+      "emoji": "💚",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_958160-MLA118421414392_102026-F.webp",
+      "images": [
+        "https://http2.mlstatic.com/D_NQ_NP_2X_958160-MLA118421414392_102026-F.webp",
+        "https://http2.mlstatic.com/D_NQ_NP_2X_998369-MLA118422034098_102026-F.webp",
+        ""
+      ],
       "cat": "frutos",
       "prices": {
         "200g": 15100,
         "500g": 34330,
         "1kg": 65000,
-        "2Kg": 140000
+        "2kg": 140000
       },
+      "basePricePerKg": 65000,
       "visible": true,
       "stock": [
         {
@@ -1393,23 +1759,19 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
-      "trending": false,
-      "basePricePerKg": 65000,
-      "images": [
-        "https://http2.mlstatic.com/D_NQ_NP_2X_958160-MLA118421414392_102026-F.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_2X_998369-MLA118422034098_102026-F.webp",
-        ""
-      ],
-      "onOffer": false,
-      "offerPercent": 10
+      "trending": true,
+      "onOffer": true,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Pepas enteras de pistacho pelado natural sin sal, origen La Rioja. Grano seleccionado, limpio y listo para consumo directo, repostería o cremas artesanales.",
+      "nutrition": "Cada 100 g: 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Fuente natural de potasio, magnesio y vitamina B6."
     },
     {
       "id": 42,
-      "name": "Pistachio s/CascaraTostado y Salado",
-      "emoji": "🌰",
+      "slug": "pistacho-pelado-tostado-y-salado",
+      "name": "Pistacho Pelado Tostado y Salado",
+      "emoji": "💚",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316938/Pistachio_Pelado_ix0gt2.jpg",
       "images": [
         "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316938/Pistachio_Pelado_ix0gt2.jpg",
@@ -1418,10 +1780,11 @@
       ],
       "cat": "frutos",
       "prices": {
-        "1kg": 85000,
         "200g": 19700,
-        "500g": 44830
+        "500g": 44830,
+        "1kg": 85000
       },
+      "basePricePerKg": 85000,
       "visible": true,
       "stock": [
         {
@@ -1429,18 +1792,19 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
-      "basePricePerKg": 85000,
-      "onOffer": false,
-      "offerPercent": 10
+      "onOffer": true,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Pistacho pelado de La Rioja, tostado y con el punto exacto de sal. Listo para disfrutar sin desperdicio de cáscara, ideal para picadas y snacks premium.",
+      "nutrition": "Cada 100 g: 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Rico en potasio y vitamina B6."
     },
     {
       "id": 68,
-      "name": "Pistacho pelado partido",
-      "emoji": "🌰",
+      "slug": "pistacho-pelado-partido-mayorista",
+      "name": "Pistacho Pelado Partido — Mayorista",
+      "emoji": "📦",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_996423-MLA120078295613_102026-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_996423-MLA120078295613_102026-F.webp",
@@ -1449,8 +1813,8 @@
       ],
       "cat": "mayorista",
       "prices": {
-        "5Kg": 250000,
-        "10Kg": 450000,
+        "5kg": 250000,
+        "10kg": 450000,
         "15kg": 630000
       },
       "basePricePerKg": null,
@@ -1462,13 +1826,18 @@
         }
       ],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": ""
+      "trending": true,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Pistacho pelado partido origen La Rioja en lotes mayoristas de 5 kg, 10 kg y 15 kg. Ideal para dietéticas, heladerías, chocolaterías y elaboradores de pasta de pistacho.",
+      "nutrition": "Cada 100 g: 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Producto 100 % natural sin sal ni conservantes."
     },
     {
       "id": 52,
-      "name": "Pistacho s/Cascara Tostado sin sal",
-      "emoji": "🌰",
+      "slug": "pistacho-pelado-tostado-sin-sal",
+      "name": "Pistacho Pelado Tostado sin Sal",
+      "emoji": "💚",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316938/Pistachio_Pelado_ix0gt2.jpg",
       "images": [
         "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316938/Pistachio_Pelado_ix0gt2.jpg",
@@ -1477,10 +1846,11 @@
       ],
       "cat": "frutos",
       "prices": {
-        "1kg": 80000,
         "200g": 18550,
-        "500g": 42200
+        "500g": 42200,
+        "1kg": 80000
       },
+      "basePricePerKg": 80000,
       "visible": true,
       "stock": [
         {
@@ -1488,18 +1858,19 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
-      "basePricePerKg": 80000,
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Pistacho pelado de La Rioja tostado sin sal ni aceites agregados. Aroma intenso y crocante, listo para comer directo o usar en cocina y pastelería.",
+      "nutrition": "Cada 100 g: 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Sin sodio agregado, rico en potasio y antioxidantes."
     },
     {
       "id": 54,
-      "name": "Polvo de hornear Mayana",
-      "emoji": "🥜",
+      "slug": "polvo-de-hornear-mayana",
+      "name": "Polvo de Hornear Mayana",
+      "emoji": "🧁",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_749131-MLA112454303505_052026-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_749131-MLA112454303505_052026-F.webp",
@@ -1508,8 +1879,7 @@
       ],
       "cat": "reposteria",
       "prices": {
-        "1kg": null,
-        "150G": 3000,
+        "150g": 3000,
         "250g": 4000
       },
       "basePricePerKg": null,
@@ -1521,24 +1891,32 @@
           "label": "paquetes"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Polvo de hornear Mayana libre de aluminio, ideal para budines, tortas, panqueques y panes caseros sin levadura.",
+      "nutrition": "Leudante químico de doble acción para repostería · Sin aluminio agregado."
     },
     {
       "id": 13,
-      "name": "Poroto alubia",
+      "slug": "poroto-alubia",
+      "name": "Poroto Alubia",
       "emoji": "⚪",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319776/poroto-alubia1-665bb8987eb310b3ce15822293977835-1024-1024_pww65b.jpg",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319776/poroto-alubia1-665bb8987eb310b3ce15822293977835-1024-1024_pww65b.jpg",
+        "",
+        ""
+      ],
       "cat": "semillas",
       "prices": {
         "200g": 1370,
         "500g": 2650,
         "1kg": 4000
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -1546,24 +1924,32 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
+      "stockIncoming": false,
+      "trending": false,
       "onOffer": true,
       "offerPercent": 35,
-      "stockIncoming": false,
-      "trending": false
+      "mlUrl": "",
+      "description": "Porotos alubia blancos de grano grande y textura cremosa una vez cocidos. Ideales para locro, cazuelas, ensaladas y untables.",
+      "nutrition": "Cada 100 g en seco: 333 kcal · Proteínas 23 g · Carbohidratos 60 g · Fibra 15 g · Grasas 0,8 g · Rico en hierro y potasio."
     },
     {
       "id": 14,
-      "name": "Poroto colorado dark",
+      "slug": "poroto-colorado-dark",
+      "name": "Poroto Colorado Dark",
       "emoji": "🔴",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782266110/Poroto_colorado_Dark_total_con_cuchara_de_madera_ygerdt.png",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782266110/Poroto_colorado_Dark_total_con_cuchara_de_madera_ygerdt.png",
+        "",
+        ""
+      ],
       "cat": "semillas",
       "prices": {
         "200g": 2010,
         "500g": 4120,
         "1kg": 6800
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -1571,24 +1957,32 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 35
+      "offerPercent": 35,
+      "mlUrl": "",
+      "description": "Poroto colorado Dark Kidney de piel firme y sabor intenso. Excelente para chili, guisos, burritos y ensaladas proteicas.",
+      "nutrition": "Cada 100 g en seco: 337 kcal · Proteínas 22,5 g · Carbohidratos 61 g · Fibra 15,2 g · Grasas 1,1 g · Fuente de hierro y folato."
     },
     {
       "id": 15,
-      "name": "Poroto mung",
+      "slug": "poroto-mung",
+      "name": "Poroto Mung",
       "emoji": "🟢",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782267025/Poroto_mung_rl8r06.png",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782267025/Poroto_mung_rl8r06.png",
+        "",
+        ""
+      ],
       "cat": "semillas",
       "prices": {
         "200g": 1370,
         "500g": 2650,
         "1kg": 4000
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -1596,24 +1990,32 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
+      "stockIncoming": false,
+      "trending": false,
       "onOffer": true,
       "offerPercent": 35,
-      "stockIncoming": false,
-      "trending": false
+      "mlUrl": "",
+      "description": "Porotos mung verdes de fácil digestión y cocción rápida. Aptos tanto para cocinar como para germinar brotes frescos en casa.",
+      "nutrition": "Cada 100 g en seco: 347 kcal · Proteínas 24 g · Carbohidratos 63 g · Fibra 16 g · Grasas 1,2 g · Rico en folato, magnesio y potasio."
     },
     {
       "id": 16,
-      "name": "Poroto negro",
+      "slug": "poroto-negro",
+      "name": "Poroto Negro",
       "emoji": "⚫",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319892/Poroto_Negro_r2yett.webp",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319892/Poroto_Negro_r2yett.webp",
+        "",
+        ""
+      ],
       "cat": "semillas",
       "prices": {
         "200g": 1440,
         "500g": 2810,
         "1kg": 4300
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -1621,24 +2023,32 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
+      "stockIncoming": false,
+      "trending": false,
       "onOffer": true,
       "offerPercent": 35,
-      "stockIncoming": false,
-      "trending": false
+      "mlUrl": "",
+      "description": "Porotos negros seleccionados de grano parejo. Ideales para feijoada, tacos, hamburguesas vegetales, sopas y bowls nutritivos.",
+      "nutrition": "Cada 100 g en seco: 341 kcal · Proteínas 21,6 g · Carbohidratos 62 g · Fibra 15,5 g · Grasas 1,4 g · Rico en antioxidantes y hierro."
     },
     {
       "id": 17,
-      "name": "Quinoa blanca real lavada",
+      "slug": "quinoa-blanca-real-lavada",
+      "name": "Quinoa Blanca Real Lavada",
       "emoji": "🌿",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782266580/Quina_blanca_real_total_con_cuchara_de_madera_xbkpwr.png",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782266580/Quina_blanca_real_total_con_cuchara_de_madera_xbkpwr.png",
+        "",
+        ""
+      ],
       "cat": "semillas",
       "prices": {
         "200g": 3330,
         "500g": 7110,
         "1kg": 12500
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -1646,17 +2056,19 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 25
+      "offerPercent": 25,
+      "mlUrl": "",
+      "description": "Quinoa blanca real lavada (sin saponina), lista para enjuagar y hervir en 15 minutos. Grano grande, esponjoso y naturalmente libre de gluten.",
+      "nutrition": "Cada 100 g en seco: 368 kcal · Proteínas completas 14 g (todos los aminoácidos esenciales) · Carbohidratos 64 g · Fibra 7 g · Grasas 6 g."
     },
     {
       "id": 47,
-      "name": "Romero en hojas Premium",
-      "emoji": "🌰",
+      "slug": "romero-en-hojas-premium",
+      "name": "Romero en Hojas Premium",
+      "emoji": "🌿",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_622958-MLA109083593353_032026-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_622958-MLA109083593353_032026-F.webp",
@@ -1665,9 +2077,10 @@
       ],
       "cat": "hierbas-y-especias",
       "prices": {
-        "100gr": 4000,
+        "100g": 4000,
         "200g": 7500
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -1676,17 +2089,19 @@
           "label": "paquete 100g"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Hojas enteras de romero desecado de aroma fresco e intenso. Ideal para carnes al horno, focaccias, papas, aceites saborizados e infusiones.",
+      "nutrition": "Cada 100 g: 331 kcal · Fibra 42,6 g · Rico en calcio, hierro y compuestos antioxidantes naturales."
     },
     {
       "id": 57,
-      "name": "Semillas de girasol confitadas",
-      "emoji": "🥜",
+      "slug": "semillas-de-girasol-confitadas-120g",
+      "name": "Semillas de Girasol Confitadas (120 g)",
+      "emoji": "🍬",
       "img": "",
       "images": [
         "",
@@ -1706,15 +2121,18 @@
         }
       ],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": "",
+      "trending": false,
       "onOffer": false,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Semillas de girasol peladas recubiertas con confitado crocante de colores. Snack dulce ideal para decorar tortas, yogures o disfrutar solo.",
+      "nutrition": "Cada 100 g aprox.: 510 kcal · Carbohidratos 48 g · Grasas 29 g · Proteínas 11 g."
     },
     {
       "id": 63,
-      "name": "Semillas de girasol Confitadas",
-      "emoji": "🥜",
+      "slug": "semillas-de-girasol-confitadas",
+      "name": "Semillas de Girasol Confitadas",
+      "emoji": "🍬",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1790866696/IMG_20261001_112541_f0utyj.jpg",
       "images": [
         "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1790866696/IMG_20261001_112541_f0utyj.jpg",
@@ -1735,14 +2153,24 @@
         }
       ],
       "stockIncoming": false,
-      "description": "",
-      "nutrition": ""
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Semillas de girasol peladas bañadas en chocolate y confitado crocante. Ideales para meriendas dulces y toppings de postres.",
+      "nutrition": "Cada 100 g aprox.: 510 kcal · Carbohidratos 48 g · Grasas 29 g · Proteínas 11 g."
     },
     {
       "id": 19,
-      "name": "Sesamo negro Paraguay",
+      "slug": "sesamo-negro-paraguay",
+      "name": "Sésamo Negro Paraguay",
       "emoji": "🖤",
       "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782265982/Sesamo_negro_total_con_cuchara_de_madera_dxgtba.png",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782265982/Sesamo_negro_total_con_cuchara_de_madera_dxgtba.png",
+        "",
+        ""
+      ],
       "cat": "semillas",
       "prices": {
         "200g": 2910,
@@ -1751,6 +2179,7 @@
         "2kg": 20000,
         "3kg": 25000
       },
+      "basePricePerKg": 12000,
       "visible": true,
       "stock": [
         {
@@ -1758,17 +2187,18 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
-      "basePricePerKg": 12000,
       "onOffer": true,
-      "offerPercent": 30
+      "offerPercent": 30,
+      "mlUrl": "",
+      "description": "Semillas de sésamo negro integral de Paraguay, de sabor tostado más profundo que el blanco. Excelente para panificados, sushi, ensaladas y tahini.",
+      "nutrition": "Cada 100 g: 573 kcal · Proteínas 18 g · Grasas saludables 50 g · Fibra 12 g · Altísimo contenido de calcio (975 mg), hierro y magnesio."
     },
     {
       "id": 4,
-      "name": "Tomate Deshidratado Mendoza 1era Calidad",
+      "slug": "tomate-deshidratado-mendoza",
+      "name": "Tomate Deshidratado Mendoza 1ra Calidad",
       "emoji": "🍅",
       "img": "https://lbs1.odoo.com/web/image/product.product/2231/image_1024/Tomate%20Mendoza%201ra%20-%205kg?unique=d42b2f2",
       "images": [
@@ -1778,11 +2208,10 @@
       ],
       "cat": "frutas",
       "prices": {
-        "200g": null,
-        "500g": 10440,
-        "1kg": null,
-        "250g": 6000
+        "250g": 6000,
+        "500g": 10440
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -1790,17 +2219,19 @@
           "unit": "kg"
         }
       ],
-      "description": "",
-      "nutrition": "",
       "stockIncoming": false,
       "trending": false,
       "onOffer": true,
-      "offerPercent": 10
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Tomates secos deshidratados al sol en Mendoza, primera calidad. Sabor concentrado ideal para hidratar en aceite de oliva, pizzas, pastas, tartas y picadas.",
+      "nutrition": "Cada 100 g: 258 kcal · Proteínas 14 g · Fibra 12,3 g · Carbohidratos 55 g · Grasas 3 g · Altísimo aporte de licopeno y potasio."
     },
     {
       "id": 43,
-      "name": "Vitamina C en polvo",
-      "emoji": "🌰",
+      "slug": "vitamina-c-en-polvo",
+      "name": "Vitamina C en Polvo",
+      "emoji": "💊",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_666970-MLA99501140694_112025-F.webp",
       "images": [
         "https://http2.mlstatic.com/D_NQ_NP_2X_666970-MLA99501140694_112025-F.webp",
@@ -1809,27 +2240,30 @@
       ],
       "cat": "vitaminas-y-suplementos",
       "prices": {
-        "100gr": 4500
+        "100g": 4500
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
           "qty": 7,
           "unit": "un",
-          "label": "paquete 150g"
+          "label": "paquete 100g"
         }
       ],
-      "description": "",
-      "nutrition": "",
+      "stockIncoming": false,
+      "trending": false,
       "onOffer": true,
       "offerPercent": 20,
-      "stockIncoming": false,
-      "trending": false
+      "mlUrl": "",
+      "description": "Vitamina C pura en polvo (ácido ascórbico), sin saborizantes ni rellenos. Fácil de dosificar en agua, licuados o jugos.",
+      "nutrition": "Ácido ascórbico 100 % puro · Antioxidante esencial que colabora con el sistema inmune y la síntesis de colágeno."
     },
     {
       "id": 39,
-      "name": "Yerba Organica Roapipó Suave 500gr",
-      "emoji": "🥜",
+      "slug": "yerba-organica-roapipo-suave-500g",
+      "name": "Yerba Orgánica Roapipó Suave 500 g",
+      "emoji": "🧉",
       "img": "https://lbs1.odoo.com/web/image/product.product/1455/image_1024/Yerba%20ROAPIPO%20Suave%20500gr%20-%2012%20Unidades?unique=0c989d4",
       "images": [
         "https://lbs1.odoo.com/web/image/product.product/1455/image_1024/Yerba%20ROAPIPO%20Suave%20500gr%20-%2012%20Unidades?unique=0c989d4",
@@ -1838,8 +2272,9 @@
       ],
       "cat": "yerbas",
       "prices": {
-        "500gr": 5100
+        "500g": 5100
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -1848,17 +2283,19 @@
           "label": "paquete 500g"
         }
       ],
-      "description": "",
-      "nutrition": "",
+      "stockIncoming": false,
+      "trending": false,
       "onOffer": true,
       "offerPercent": 15,
-      "stockIncoming": false,
-      "trending": false
+      "mlUrl": "",
+      "description": "Yerba mate orgánica certificada Roapipó versión Suave (500 g), con estacionamiento natural y sabor rendidor sin acidez. Libre de agroquímicos.",
+      "nutrition": "Yerba mate elaborada con palo 100 % orgánica · Libre de gluten (Sin TACC) · Fuente natural de polifenoles y mateína."
     },
     {
       "id": 36,
-      "name": "Yerba Organica Roapipó Tradicional 500gr",
-      "emoji": "🥜",
+      "slug": "yerba-organica-roapipo-tradicional-500g",
+      "name": "Yerba Orgánica Roapipó Tradicional 500 g",
+      "emoji": "🧉",
       "img": "https://lbs1.odoo.com/web/image/product.product/1767/image_1024/Yerba%20ROAPIPO%20Tradicional%20500gr%20-%2012%20Unidades%20?unique=ec15f3d",
       "images": [
         "https://lbs1.odoo.com/web/image/product.product/1767/image_1024/Yerba%20ROAPIPO%20Tradicional%20500gr%20-%2012%20Unidades%20?unique=ec15f3d",
@@ -1867,8 +2304,9 @@
       ],
       "cat": "yerbas",
       "prices": {
-        "500gr": 5100
+        "500g": 5100
       },
+      "basePricePerKg": null,
       "visible": true,
       "stock": [
         {
@@ -1877,16 +2315,23 @@
           "label": "paquete 500g"
         }
       ],
-      "description": "",
-      "nutrition": "",
+      "stockIncoming": false,
+      "trending": false,
       "onOffer": true,
       "offerPercent": 15,
-      "stockIncoming": false,
-      "trending": false
+      "mlUrl": "",
+      "description": "Yerba mate orgánica certificada Roapipó Tradicional (500 g), de cuerpo equilibrado, aroma fresco y estacionamiento natural sin químicos.",
+      "nutrition": "Yerba mate elaborada con palo 100 % orgánica · Libre de gluten (Sin TACC) · Rica en antioxidantes naturales."
     }
   ],
   "config": {
     "freeShippingThreshold": 25000,
+    "belowFreeShippingText": "Envío a coordinar por WhatsApp según zona.",
+    "pickupEnabled": true,
+    "pickupLabel": "Retiro gratis en Barrio Limay",
+    "pickupNote": "Retiro sin cargo en Barrio Limay (Neuquén Capital, cerca del Paseo de la Costa). Coordinamos horario por WhatsApp.",
+    "wholesaleShippingText": "Pedidos mayoristas: envío por transporte o expreso a coordinar por WhatsApp.",
+    "storeLocation": "Neuquén Capital, Argentina",
     "transferAlias": "nogaletto",
     "lowStockThresholdKg": 1,
     "lowStockThresholdUn": 3

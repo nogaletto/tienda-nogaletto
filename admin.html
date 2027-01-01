@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>Nogaletto — Panel Admin Estratégico</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght=700;900&family=DM+Sans:wght=300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --sand: #F5EDD8;
@@ -27,7 +28,7 @@
   header h1 { font-family:'Playfair Display',serif; color:var(--amber2); font-size:1.4rem; }
   header p { color:var(--sand2); font-size:0.8rem; margin-top:4px; }
 
-  .container { max-width:1400px; margin:0 auto; padding:20px; }
+  .container { max-width:1460px; margin:0 auto; padding:20px; }
 
   .alert {
     background:#fff3cd; border:1.5px solid var(--amber); border-radius:10px;
@@ -36,7 +37,7 @@
   
   .github-panel {
     background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px;
-    padding: 12px; margin-bottom: 20px; display: flex; flex-direction: column; gap: 10px;
+    padding: 12px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px;
   }
   .github-panel summary { font-weight: bold; font-size: 0.85rem; cursor: pointer; color: var(--bark2); }
   .github-grid { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 5px; }
@@ -44,18 +45,20 @@
 
   .config-panel {
     background:#e0f2fe; border:1.5px solid #0284c7; color:#0369a1; border-radius:10px;
-    padding:16px; margin-bottom:20px;
+    padding:16px; margin-bottom:16px;
   }
   .config-panel h3 { font-size: 0.95rem; margin-bottom: 10px; font-family:'Playfair Display',serif; color: var(--bark); }
-  .config-grid { display: flex; gap: 15px; flex-wrap: wrap; }
+  .config-grid { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
   .config-group { display: flex; flex-direction: column; gap: 4px; }
-  .config-group label { font-size: 0.75rem; font-weight: bold; color: var(--bark2); }
-  .config-input { width: 90px; padding: 6px; border: 1.5px solid #0284c7; border-radius: 6px; font-family: 'DM Sans', sans-serif; text-align: center; font-weight: bold; }
+  .config-group label { font-size: 0.74rem; font-weight: bold; color: var(--bark2); }
+  .config-input { width: 110px; padding: 6px 8px; border: 1.5px solid #0284c7; border-radius: 6px; font-family: 'DM Sans', sans-serif; font-weight: 600; background: #fff; color: var(--bark); }
+  .config-input.wide { width: 250px; font-weight: 400; text-align: left; }
+  .config-input.xwide { width: 340px; font-weight: 400; text-align: left; }
 
-  .toolbar { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; align-items:center; }
+  .toolbar { display:flex; gap:10px; margin-bottom:14px; flex-wrap:wrap; align-items:center; }
   .btn {
     background:var(--bark); color:var(--amber2); border:none; border-radius:8px;
-    padding:10px 18px; font-family:'DM Sans',sans-serif; font-weight:500; font-size:0.85rem;
+    padding:10px 16px; font-family:'DM Sans',sans-serif; font-weight:500; font-size:0.84rem;
     cursor:pointer; transition:background .2s;
   }
   .btn:hover { background:var(--bark2); }
@@ -72,56 +75,84 @@
 
   .search {
     width:100%; padding:10px 14px; border:1.5px solid var(--sand2); border-radius:10px;
-    font-size:0.9rem; margin-bottom:16px; background:#fff;
+    font-size:0.9rem; margin-bottom:14px; background:#fff;
   }
 
   .category-creator { display:flex; gap:8px; align-items:center; margin-left:auto; }
   .category-input { padding:8px 10px; border-radius:8px; border:1.5px solid var(--sand2); background:#fff; }
 
+  .cat-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #fff;
+    border: 1.5px solid var(--sand2);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 12.5px;
+  }
+  .cat-seo-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    background: var(--sand);
+    padding: 2px 6px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: var(--bark2);
+  }
+  .cat-seo-label.off { background: #f3f4f6; color: #888; text-decoration: line-through; }
+
   table { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 12px rgba(59,42,26,0.06); }
-  th { background:var(--sand); text-align:left; padding:10px 12px; font-size:0.75rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--bark2); }
-  td { padding:10px 12px; border-bottom:1px solid var(--sand); font-size:0.85rem; vertical-align:middle; }
-  tr.hidden-row { opacity:0.6; }
+  th { background:var(--sand); text-align:left; padding:10px 10px; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--bark2); }
+  td { padding:10px 10px; border-bottom:1px solid var(--sand); font-size:0.83rem; vertical-align:top; }
+  tr.hidden-row { opacity:0.58; }
   tr:hover { background:#fffdf8; }
 
   .prices-cell { display:flex; gap:6px; flex-wrap:wrap; }
   .price-group { display:flex; flex-direction:column; align-items:center; gap:2px; }
-  .price-group label { font-size:0.62rem; color:#888; text-transform:uppercase; letter-spacing:0.5px; font-weight:bold; }
+  .price-group label { font-size:0.62rem; color:#888; text-transform:uppercase; letter-spacing:0.4px; font-weight:bold; }
 
   .price-input {
     width:68px; padding:5px 6px; border:1.5px solid var(--sand2); border-radius:6px; font-size:0.78rem;
     font-family:'DM Sans',sans-serif; text-align:center;
   }
   .price-input.kg-master { border-color:var(--amber); background-color:#fffbeb; font-weight:bold; color:var(--bark); }
-  .price-input:disabled { background:#f3f4f6; color:#9ca3af; cursor:not-allowed; border-color:#e5e7eb; }
   .price-input:focus { border-color:var(--amber); outline:none; box-shadow: 0 0 0 2px rgba(212,133,10,0.2); }
 
-  .toggle { position:relative; display:inline-block; width:44px; height:24px; cursor:pointer; }
+  .toggle { position:relative; display:inline-block; width:42px; height:22px; cursor:pointer; }
   .toggle input { opacity:0; width:0; height:0; }
   .slider { position:absolute; inset:0; background:#ccc; border-radius:24px; transition:.2s; }
-  .slider:before { content:''; position:absolute; height:18px; width:18px; left:3px; bottom:3px; background:#fff; border-radius:50%; transition:.2s; }
+  .slider:before { content:''; position:absolute; height:16px; width:16px; left:3px; bottom:3px; background:#fff; border-radius:50%; transition:.2s; }
   input:checked + .slider { background:var(--green); }
   input:checked + .slider:before { transform:translateX(20px); }
-
-  .stock-badge { display:inline-block; padding:6px 10px; border-radius:8px; font-size:0.78rem; font-weight:700; cursor:pointer; width:110px; text-align:center; }
-  .stock-ok { background:#e3f2e1; color:var(--green); }
-  .stock-low { background:#fff4e0; color:#d9850a; }
-  .stock-out { background:#fbe3e1; color:var(--red); }
-  .stock-incoming { background:#e3ecfb; color:#2a5db0; }
 
   .code-output { background:var(--bark); color:#f0e8d8; padding:16px; border-radius:10px; font-family:monospace; font-size:0.75rem; white-space:pre-wrap; word-break:break-all; max-height:300px; overflow-y:auto; margin-top:10px; display:none; }
   .code-output.visible { display:block; }
   .code-output.whatsapp-style { background:#075E54; color:#fff; font-family: 'DM Sans', sans-serif; font-size: 0.85rem; }
 
-  .copy-msg { color:var(--green); font-size:0.85rem; margin-top:8px; display:none; font-weight: bold; text-align: center; padding: 10px; background: #e8f5e9; border-radius: 8px; }
+  .copy-msg { color:var(--green); font-size:0.85rem; margin:8px 0; display:none; font-weight: bold; text-align: center; padding: 10px; background: #e8f5e9; border-radius: 8px; }
   .copy-msg.visible { display:block; }
 
-  .small-input { padding:6px 8px; border-radius:6px; border:1.5px solid var(--sand2); width:100%; font-family:'DM Sans',sans-serif; }
+  .small-input { padding:5px 7px; border-radius:6px; border:1.5px solid var(--sand2); width:100%; font-family:'DM Sans',sans-serif; font-size:0.8rem; }
   .product-name-input { font-weight: bold; color: var(--bark2); }
-  .emoji-input { width: 45px; text-align: center; font-size: 1.1rem; }
+  .emoji-input { width: 40px; text-align: center; font-size: 1rem; flex-shrink: 0; }
+  .slug-row { display: flex; gap: 4px; align-items: center; margin-top: 4px; }
+  .slug-input { font-family: monospace; font-size: 0.72rem; color: #555; background: #faf8f4; }
+  .copy-link-btn {
+    border: 1px solid var(--sand2);
+    background: var(--sand);
+    border-radius: 6px;
+    padding: 4px 7px;
+    cursor: pointer;
+    font-size: 0.78rem;
+    flex-shrink: 0;
+  }
+  .copy-link-btn:hover { background: var(--sand2); }
 
   .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .table-scroll table { min-width: 1000px; }
+  .table-scroll table { min-width: 1180px; }
 
   @media (max-width: 1000px) {
     .container { padding:12px; }
@@ -134,7 +165,7 @@
 <header>
   <div>
     <h1>🌰 Nogaletto — Panel Admin</h1>
-    <p>Gestión de stock, catálogo y fijación estratégica de precios</p>
+    <p>Gestión de catálogo, precios, envíos, Mercado Libre Full y páginas SEO automáticas</p>
   </div>
 </header>
 
@@ -147,47 +178,74 @@
       <input type="text" id="ghUser" class="github-input" placeholder="Tu Usuario de GitHub">
       <input type="text" id="ghRepo" class="github-input" placeholder="Nombre del Repositorio">
     </div>
-    <small style="color:#64748b;">* Estos datos se guardan de forma segura únicamente en tu navegador actual.</small>
+    <small style="color:#64748b;">* Estos datos se guardan únicamente en tu navegador actual.</small>
   </details>
 
   <div class="alert">
-    🔄 <strong>¡Automatización Activa!</strong> Al modificar el valor de 1kg, el sistema calcula de forma inteligente los fraccionamientos sumando el costo base de envase configurado abajo.
+    🔄 <strong>Automatización Activa:</strong> Al tocar <em>"Guardar Cambios en la Web"</em>, GitHub actualiza tu tienda, regenera todas las fichas de producto <code>/p/.../</code> y actualiza <code>sitemap.xml</code> automáticamente en ~1 minuto.
   </div>
 
   <div class="config-panel">
-    <h3>📦 Configuración del Costo de Envase/Packaging (Modificable)</h3>
+    <h3>📦 Costos de Envase/Packaging (para cálculo automático desde Precio base $/Kg)</h3>
     <div class="config-grid" id="pkgConfigGrid"></div>
   </div>
 
   <div class="config-panel">
-    <h3>🚚 Configuración General de la Tienda</h3>
+    <h3>🚚 Configuración General de la Tienda (Envíos, Retiro, Ubicación y Mayorista)</h3>
     <div class="config-grid">
       <div class="config-group">
-        <label>Envío gratis a partir de ($)</label>
+        <label>Envío gratis desde ($ · 0 = desactivado)</label>
         <input type="number" id="cfgFreeShipping" class="config-input">
       </div>
       <div class="config-group">
-        <label>Alias para transferencia</label>
-        <input type="text" id="cfgAlias" class="config-input">
+        <label>Texto debajo del mínimo de envío</label>
+        <input type="text" id="cfgBelowShipping" class="config-input wide" placeholder="Envío a coordinar por WhatsApp según zona">
       </div>
       <div class="config-group">
-        <label>"Últimas unidades" cuando quedan menos de (kg)</label>
-        <input type="number" step="0.1" id="cfgLowStockKg" class="config-input">
+        <label>Texto envío Mayorista</label>
+        <input type="text" id="cfgWholesaleShipping" class="config-input wide" placeholder="Envío por transporte o expreso a coordinar">
       </div>
       <div class="config-group">
-        <label>"Últimas unidades" cuando quedan menos de (unidades)</label>
-        <input type="number" id="cfgLowStockUn" class="config-input">
+        <label>Ubicación (encabezado + SEO)</label>
+        <input type="text" id="cfgLocation" class="config-input wide" placeholder="Neuquén Capital, Argentina">
+      </div>
+      <div class="config-group">
+        <label>Alias transferencia</label>
+        <input type="text" id="cfgAlias" class="config-input" style="width:140px;">
+      </div>
+      <div class="config-group">
+        <label>Stock bajo (kg)</label>
+        <input type="number" step="0.1" id="cfgLowStockKg" class="config-input" style="width:80px;">
+      </div>
+      <div class="config-group">
+        <label>Stock bajo (un.)</label>
+        <input type="number" id="cfgLowStockUn" class="config-input" style="width:80px;">
+      </div>
+    </div>
+    <div class="config-grid" style="margin-top:12px; padding-top:10px; border-top:1px dashed #7dd3fc;">
+      <div class="config-group">
+        <label style="display:flex; align-items:center; gap:6px; cursor:pointer;">
+          <input type="checkbox" id="cfgPickupEnabled"> Activar retiro en persona
+        </label>
+      </div>
+      <div class="config-group">
+        <label>Texto corto de retiro (barra superior)</label>
+        <input type="text" id="cfgPickupLabel" class="config-input wide" placeholder="Retiro gratis en Barrio Limay">
+      </div>
+      <div class="config-group">
+        <label>Aclaración completa de retiro (en carrito)</label>
+        <input type="text" id="cfgPickupNote" class="config-input xwide" placeholder="Retiro sin cargo en Barrio Limay...">
       </div>
     </div>
   </div>
 
-  <input class="search" id="search" placeholder="🔍 Buscar producto por nombre o descripción..." onkeyup="renderTable()">
+  <input class="search" id="search" placeholder="🔍 Buscar producto por nombre, slug o descripción..." onkeyup="renderTable()">
 
   <div class="toolbar">
     <button class="btn cloud-save" onclick="saveDirectToGitHub()">🚀 Guardar Cambios en la Web</button>
-    <button class="btn" onclick="generateCode()">📋 Ver código generado</button>
-    <button class="btn whatsapp" onclick="generateWhatsAppList()">📱 Generar Lista WhatsApp</button>
-    <button class="btn" style="background:#b45309; color:#fff; font-weight:bold;" onclick="printPriceListPDF()">🖨️ Lista de Precios PDF</button>
+    <button class="btn" onclick="generateCode()">📋 Ver JSON generado</button>
+    <button class="btn whatsapp" onclick="generateWhatsAppList()">📱 Lista WhatsApp</button>
+    <button class="btn" style="background:#b45309; color:#fff; font-weight:bold;" onclick="printPriceListPDF()">🖨️ Lista PDF</button>
     <select id="sortSelect" class="btn secondary" onchange="sortProducts(this.value)" style="cursor:pointer;">
       <option value="">🔤 Ordenar...</option>
       <option value="name-asc">Nombre (A-Z)</option>
@@ -205,7 +263,10 @@
     </div>
   </div>
 
-  <div class="category-manager" id="categoryManager" style="display:flex; flex-wrap:wrap; gap:8px; margin:10px 0;"></div>
+  <div style="font-size:0.78rem; color:#555; margin-bottom:6px;">
+    <strong>Categorías y SEO en Google:</strong> destildá <em>SEO</em> en categorías que estés liquidando (ej. legumbres o condimentos) para que Google indexe solo tu catálogo principal.
+  </div>
+  <div class="category-manager" id="categoryManager" style="display:flex; flex-wrap:wrap; gap:8px; margin:0 0 12px 0;"></div>
 
   <div class="copy-msg" id="globalMsg"></div>
 
@@ -213,16 +274,16 @@
   <table>
     <thead>
       <tr>
-        <th style="width: 22%;">Producto / Emoji</th>
-        <th style="width: 11%;">Categoría</th>
+        <th style="width: 20%;">Producto / URL (Slug)</th>
+        <th style="width: 10%;">Categoría</th>
         <th style="width: 6%;">Visible</th>
         <th style="width: 10%;">Stock</th>
-        <th style="width: 8%;">Oferta del día</th>
-        <th style="width: 22%;">Precios por presentación (Editar 1kg)</th>
-        <th style="width: 9%;">Imagen (URL)</th>
-        <th style="width: 9%;">Descripción</th>
-        <th style="width: 9%;">Nutrición</th>
-        <th style="width: 6%;">Acción</th>
+        <th style="width: 7%;">Oferta</th>
+        <th style="width: 21%;">Precios por presentación</th>
+        <th style="width: 11%;">Fotos + Link ML Full</th>
+        <th style="width: 8%;">Descripción</th>
+        <th style="width: 7%;">Nutrición</th>
+        <th style="width: 4%;">Acc.</th>
       </tr>
     </thead>
     <tbody id="tableBody"></tbody>
@@ -235,11 +296,13 @@
 </div>
 
 <script>
-let CAT_NAMES = {}; // se reconstruye dinámicamente desde `categories` (ver rebuildCatNames)
+const SITE_ORIGIN = "https://nogaletto.ar";
+let CAT_NAMES = {};
 function rebuildCatNames() {
   CAT_NAMES = {};
   categories.forEach(c => { CAT_NAMES[c.id] = c.name; });
 }
+
 const STANDARD_TEMPLATE = [
   { label: "200g", ratio: 0.2, markup: 1.15 },
   { label: "500g", ratio: 0.5, markup: 1.05 },
@@ -251,28 +314,35 @@ const SPICE_TEMPLATE = [
   { label: "100g", ratio: 0.10, markup: 1.15 }
 ];
 const DEFAULT_CATEGORIES = [
-  { id: "frutos", name: "Frutos secos", emoji: "🌰", sizeTemplate: STANDARD_TEMPLATE },
-  { id: "frutas", name: "Frutas deshidratadas", emoji: "🍇", sizeTemplate: STANDARD_TEMPLATE },
-  { id: "semillas", name: "Semillas y legumbres", emoji: "🌱", sizeTemplate: STANDARD_TEMPLATE }
+  { id: "frutos", name: "Frutos secos", emoji: "🌰", seoIndex: true, sizeTemplate: STANDARD_TEMPLATE },
+  { id: "frutas", name: "Frutas deshidratadas", emoji: "🍇", seoIndex: true, sizeTemplate: STANDARD_TEMPLATE },
+  { id: "mayorista", name: "Mayorista", emoji: "📦", seoIndex: true, sizeTemplate: STANDARD_TEMPLATE },
+  { id: "semillas", name: "Semillas y legumbres", emoji: "🌱", seoIndex: false, sizeTemplate: STANDARD_TEMPLATE }
 ];
 
-const DEFAULT_PRODUCTS = [{"id":20,"name":"Almendra Non Pareil (Cal. Exportación)","emoji":"🤍","img":"https://images.unsplash.com/photo-1508061253366-f7da158b6d46?w=400&q=80&fit=crop","cat":"frutos","prices":{"200g":6200,"500g":13680,"1kg":25000},"visible":false,"stock":"ok","description":"","nutrition":""},{"id":5,"name":"Arveja partida","emoji":"🟢","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782261005/Arveja_partida_en_cuenco_hd0zsl.png","cat":"semillas","prices":{"200g":1440,"500g":2810,"1kg":4300},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":6,"name":"Garbanzo","emoji":"🟡","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316617/Garbanzo_zrhmzj.jpg","cat":"semillas","prices":{"200g":1650,"500g":3280,"1kg":5200},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":7,"name":"Garbanzo 8mm","emoji":"🟡","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316617/Garbanzo_zrhmzj.jpg","cat":"semillas","prices":{"200g":1030,"500g":1860,"1kg":2500},"visible":false,"stock":"ok","description":"","nutrition":""},{"id":8,"name":"Girasol pelado","emoji":"🌻","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782266078/Semillas_de_girasol_total_con_cuchara_de_madera_zeqogb.png","cat":"semillas","prices":{"200g":2060,"500g":4230,"1kg":7000},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":9,"name":"Lenteja nacional","emoji":"🟠","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782261573/Lentejas_Nacionales_cuenco_de_madera_desde_arriba_vyydsg.png","cat":"semillas","prices":{"200g":1440,"500g":2910,"1kg":4500},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":10,"name":"Lino marrón","emoji":"🌾","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316600/semillas-de-lino-kan-1200x630_abc_xjivky.jpg","cat":"semillas","prices":{"200g":1370,"500g":2650,"1kg":4000},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":11,"name":"Maní tostado pelado natural","emoji":"🥜","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782264444/Mani_tostado_y_salado_en_cuenco_run8ts.png","cat":"semillas","prices":{"200g":1370,"500g":2650,"1kg":4000},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":12,"name":"Maní tostado pelado y salado","emoji":"🥜","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782264444/Mani_tostado_y_salado_en_cuenco_run8ts.png","cat":"semillas","prices":{"200g":1370,"500g":2650,"1kg":4000},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":21,"name":"Nuez Pecan premium (Cal. Exportación)","emoji":"🌰","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316243/mesa-de-trabajo-4-bd321fca8a518e6f3717339361203494-1024-1024_kku9mn.webp","cat":"frutos","prices":{"200g":7030,"500g":15570,"1kg":28600},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":1,"name":"Pasas de uva Jumbo grande","emoji":"🍇","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319776/Pasa_de_uva_Jumbo_hdq3bz.jpg","cat":"frutas","prices":{"100g":1050,"200g":1600,"500g":3180,"1kg":5000},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":2,"name":"Pasas de uva Jumbo mediana","emoji":"🍇","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319783/Pasa_de_uva_Ruvia_bnm3ys.jpg","cat":"frutas","prices":{"100g":1050,"200g":1600,"500g":3180,"1kg":5000},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":3,"name":"Pasas de uva ULT Flame","emoji":"🍇","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319776/pasa_de_uva_flame_hje9xb.webp","cat":"frutas","prices":{"100g":990,"200g":1490,"500g":2910,"1kg":4500},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":22,"name":"Piñones Araucanos Naturales","emoji":"🌲","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782265032/efd111c3-4eeb-44bc-a7be-8ff159b3cfa1.png","cat":"frutos","prices":{"100g":1710,"200g":2870,"500g":6060,"1kg":10500},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":23,"name":"Pistacho Natural c/Cáscara sin sal","emoji":"💚","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781320042/PISTACHO_CON_CASCARA_nqsfrn.webp","cat":"frutos","prices":{"200g":8500,"500g":18930,"1kg":35000},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":24,"name":"Pistacho Pelado Pulpa natural","emoji":"💚","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316938/Pistachio_Pelado_ix0gt2.jpg","cat":"frutos","prices":{"200g":14250,"500g":32050,"1kg":60000},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":25,"name":"Pistacho Tostado y Salado c/Cáscara","emoji":"💚","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781320042/PISTACHO_CON_CASCARA_nqsfrn.webp","cat":"frutos","prices":{"200g":8730,"500g":19450,"1kg":36000},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":13,"name":"Poroto alubia","emoji":"⚪","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319776/poroto-alubia1-665bb8987eb310b3ce15822293977835-1024-1024_pww65b.jpg","cat":"semillas","prices":{"200g":1370,"500g":2650,"1kg":4000},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":14,"name":"Poroto colorado dark","emoji":"🔴","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782266110/Poroto_colorado_Dark_total_con_cuchara_de_madera_ygerdt.png","cat":"semillas","prices":{"200g":2010,"500g":4120,"1kg":6800},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":15,"name":"Poroto mung","emoji":"🟢","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782267025/Poroto_mung_rl8r06.png","cat":"semillas","prices":{"200g":1370,"500g":2650,"1kg":4000},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":16,"name":"Poroto negro","emoji":"⚫","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781319892/Poroto_Negro_r2yett.webp","cat":"semillas","prices":{"200g":1440,"500g":2810,"1kg":4300},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":17,"name":"Quinoa blanca real lavada","emoji":"🌿","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782266580/Quina_blanca_real_total_con_cuchara_de_madera_xbkpwr.png","cat":"semillas","prices":{"200g":3330,"500g":7110,"1kg":12500},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":18,"name":"Sésamo integral","emoji":"🌾","img":"https://images.unsplash.com/photo-1612257416648-8c4bb7e35cd4?w=400&q=80&fit=crop","cat":"semillas","prices":{"200g":1370,"500g":2650,"1kg":4000},"visible":false,"stock":"ok","description":"","nutrition":""},{"id":19,"name":"Sésamo negro Paraguay","emoji":"🖤","img":"https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782265982/Sesamo_negro_total_con_cuchara_de_madera_dxgtba.png","cat":"semillas","prices":{"200g":1830,"500g":3700,"1kg":6000},"visible":true,"stock":"ok","description":"","nutrition":""},{"id":4,"name":"Tomate seco premium","emoji":"🍅","img":"https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&q=80&fit=crop","cat":"frutas","prices":{"100g":1950,"200g":3330,"500g":7110,"1kg":12500},"visible":false,"stock":"ok","description":"","nutrition":""}];
+let state = [];
+let siteConfig = {
+  freeShippingThreshold: 25000,
+  belowFreeShippingText: "Envío a coordinar por WhatsApp según zona.",
+  pickupEnabled: true,
+  pickupLabel: "Retiro gratis en Barrio Limay",
+  pickupNote: "Retiro sin cargo en Barrio Limay (Neuquén Capital, cerca del Paseo de la Costa). Coordinamos horario por WhatsApp.",
+  wholesaleShippingText: "Pedidos mayoristas: envío por transporte o expreso a coordinar por WhatsApp.",
+  storeLocation: "Neuquén Capital, Argentina",
+  lowStockThresholdKg: 1,
+  lowStockThresholdUn: 3,
+  transferAlias: "nogaletto"
+};
+let categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
+let pkgCosts = loadPkgCosts();
 
-// --- FUNCIONES ESENCIALES DE PERSISTENCIA ---
-// El catálogo real (productos Y categorías) vive en products.json dentro del repo (NO en localStorage).
-// localStorage se usa solo como borrador de seguridad por si cerrás la pestaña sin publicar.
 function saveDraftLocal() {
   try {
     localStorage.setItem('nogaletto_admin_draft', JSON.stringify({ state, categories, siteConfig, savedAt: Date.now() }));
-  } catch (e) { /* si falla, no es crítico */ }
+  } catch (e) {}
 }
-function saveState() {
-  saveDraftLocal();
-}
-function saveCategories() {
-  rebuildCatNames();
-  saveDraftLocal();
-}
+function saveState() { saveDraftLocal(); }
+function saveCategories() { rebuildCatNames(); saveDraftLocal(); }
 function loadPkgCosts() {
   const saved = localStorage.getItem('nogaletto_pkg_costs');
   return saved ? JSON.parse(saved) : { "100g": 100, "200g": 150, "500g": 200 };
@@ -281,28 +351,40 @@ function savePkgCosts() {
   localStorage.setItem('nogaletto_pkg_costs', JSON.stringify(pkgCosts));
 }
 
-let state = [];
-let siteConfig = {
-  freeShippingThreshold: 7500,
-  lowStockThresholdKg: 1,
-  lowStockThresholdUn: 3,
-  transferAlias: "nogaletto"
-};
-let categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
-let pkgCosts = loadPkgCosts();
+function slugify(str) {
+  return String(str || '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
+function makeUniqueSlug(baseStr, ignoreId = null) {
+  const base = slugify(baseStr) || 'producto';
+  let candidate = base;
+  let counter = 2;
+  while (state.some(p => p.id !== ignoreId && p.slug === candidate)) {
+    candidate = `${base}-${counter++}`;
+  }
+  return candidate;
+}
+
+function ensureProductSlugs() {
+  state.forEach(p => {
+    if (!p.slug) p.slug = makeUniqueSlug(p.name, p.id);
+    if (p.mlUrl === undefined) p.mlUrl = '';
+  });
+}
 
 async function loadProductsFromRepo() {
   try {
-    const res = await fetch('/products.json?t=' + Date.now()); // ?t= evita caché vieja
+    const res = await fetch('/products.json?t=' + Date.now());
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const remote = await res.json();
 
-    // Compatibilidad: products.json puede ser el formato viejo (array plano) o el nuevo ({categories, products})
     const remoteProducts = Array.isArray(remote) ? remote : (remote.products || []);
     const remoteCategories = Array.isArray(remote) ? DEFAULT_CATEGORIES : (remote.categories || DEFAULT_CATEGORIES);
-    const remoteConfig = Array.isArray(remote) ? siteConfig : (remote.config || siteConfig);
+    const remoteConfig = Array.isArray(remote) ? siteConfig : { ...siteConfig, ...(remote.config || {}) };
 
-    // Si hay un borrador local sin publicar, ofrecer recuperarlo en vez del catálogo publicado
     const draftRaw = localStorage.getItem('nogaletto_admin_draft');
     if (draftRaw) {
       const draft = JSON.parse(draftRaw);
@@ -311,7 +393,8 @@ async function loadProductsFromRepo() {
       if (usarBorrador) {
         state = draft.state;
         categories = draft.categories || DEFAULT_CATEGORIES;
-        siteConfig = draft.siteConfig || siteConfig;
+        siteConfig = { ...siteConfig, ...(draft.siteConfig || {}) };
+        ensureProductSlugs();
         rebuildCatNames();
         initPkgInputs();
         initSiteConfigInputs();
@@ -323,49 +406,48 @@ async function loadProductsFromRepo() {
     state = remoteProducts;
     categories = remoteCategories;
     siteConfig = remoteConfig;
+    ensureProductSlugs();
     rebuildCatNames();
     initPkgInputs();
     initSiteConfigInputs();
     renderTable();
   } catch (err) {
     console.error('Error cargando products.json:', err);
-    showGlobalMessage('❌ No se pudo cargar products.json. Si abriste este archivo con doble clic (file://), el navegador bloquea esta carga por seguridad. Abrí el admin desde https://nogaletto.ar/admin.', true);
-    state = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
-    categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
-    rebuildCatNames();
-    initPkgInputs();
-    initSiteConfigInputs();
-    renderTable();
+    showGlobalMessage('❌ No se pudo cargar products.json. Abrí el admin desde https://nogaletto.ar/admin.html (no con doble clic local).', true);
   }
 }
 
 function getTemplateLabels() {
   const set = new Set();
-  categories.forEach(c => (c.sizeTemplate || []).forEach(t => { if (t.ratio < 1) set.add(t.label); })); // el de ratio 1 (ej 1kg) es la base, no lleva envase propio
+  categories.forEach(c => (c.sizeTemplate || []).forEach(t => { if (t.ratio < 1) set.add(t.label); }));
   return [...set];
 }
 
 function initSiteConfigInputs() {
-  document.getElementById('cfgFreeShipping').value = siteConfig.freeShippingThreshold || 0;
-  document.getElementById('cfgAlias').value = siteConfig.transferAlias || '';
-  document.getElementById('cfgLowStockKg').value = siteConfig.lowStockThresholdKg ?? 1;
-  document.getElementById('cfgLowStockUn').value = siteConfig.lowStockThresholdUn ?? 3;
-  document.getElementById('cfgFreeShipping').onchange = function() {
-    siteConfig.freeShippingThreshold = Number(this.value) || 0;
-    saveState();
+  const bind = (id, key, type = 'text') => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (type === 'checkbox') {
+      el.checked = siteConfig[key] !== false;
+      el.onchange = () => { siteConfig[key] = el.checked; saveState(); };
+    } else if (type === 'number') {
+      el.value = siteConfig[key] ?? 0;
+      el.onchange = () => { siteConfig[key] = Number(el.value) || 0; saveState(); };
+    } else {
+      el.value = siteConfig[key] || '';
+      el.onchange = () => { siteConfig[key] = el.value.trim(); saveState(); };
+    }
   };
-  document.getElementById('cfgAlias').onchange = function() {
-    siteConfig.transferAlias = this.value.trim();
-    saveState();
-  };
-  document.getElementById('cfgLowStockKg').onchange = function() {
-    siteConfig.lowStockThresholdKg = Number(this.value) || 0;
-    saveState();
-  };
-  document.getElementById('cfgLowStockUn').onchange = function() {
-    siteConfig.lowStockThresholdUn = Number(this.value) || 0;
-    saveState();
-  };
+  bind('cfgFreeShipping', 'freeShippingThreshold', 'number');
+  bind('cfgBelowShipping', 'belowFreeShippingText', 'text');
+  bind('cfgWholesaleShipping', 'wholesaleShippingText', 'text');
+  bind('cfgLocation', 'storeLocation', 'text');
+  bind('cfgAlias', 'transferAlias', 'text');
+  bind('cfgLowStockKg', 'lowStockThresholdKg', 'number');
+  bind('cfgLowStockUn', 'lowStockThresholdUn', 'number');
+  bind('cfgPickupEnabled', 'pickupEnabled', 'checkbox');
+  bind('cfgPickupLabel', 'pickupLabel', 'text');
+  bind('cfgPickupNote', 'pickupNote', 'text');
 }
 
 function initPkgInputs() {
@@ -391,7 +473,6 @@ function initGitHubInputs() {
   document.getElementById('ghToken').value = localStorage.getItem('ng_gh_token') || '';
   document.getElementById('ghUser').value = localStorage.getItem('ng_gh_user') || '';
   document.getElementById('ghRepo').value = localStorage.getItem('ng_gh_repo') || '';
-
   ['ghToken', 'ghUser', 'ghRepo'].forEach(id => {
     document.getElementById(id).onchange = function() {
       const key = id === 'ghToken' ? 'ng_gh_token' : (id === 'ghUser' ? 'ng_gh_user' : 'ng_gh_repo');
@@ -403,33 +484,60 @@ function initGitHubInputs() {
 function addProduct() {
   const newId = state.length > 0 ? Math.max(...state.map(p => p.id)) + 1 : 1;
   const newP = {
-    id: newId, name: "Nuevo Producto", emoji: "🥜", img: "", images: ["", "", ""], cat: (categories[0] && categories[0].id) || "frutos",
-    prices: {}, basePricePerKg: null, visible: true, stock: [{ qty: 0, unit: 'kg' }], stockIncoming: false, description: "", nutrition: ""
+    id: newId,
+    slug: makeUniqueSlug(`nuevo-producto-${newId}`),
+    name: "Nuevo Producto",
+    emoji: "🌰",
+    img: "",
+    images: ["", "", ""],
+    cat: (categories[0] && categories[0].id) || "frutos",
+    prices: {},
+    basePricePerKg: null,
+    visible: true,
+    stock: [{ qty: 0, unit: 'kg' }],
+    stockIncoming: false,
+    trending: false,
+    onOffer: false,
+    offerPercent: 10,
+    mlUrl: "",
+    description: "",
+    nutrition: ""
   };
-  state.unshift(newP); saveState(); renderTable();
+  state.unshift(newP);
+  saveState();
+  renderTable();
 }
 
 function deleteProduct(id) {
   const target = state.find(p => p.id === id); if (!target) return;
-  if (!confirm(`¿Eliminar "${target.name}"?`)) return;
-  state = state.filter(p => p.id !== id); saveState(); renderTable();
+  if (!confirm(`¿Eliminar "${target.name}"? (Tip: si ya tenía link compartido, conviene destildar "Visible" en lugar de borrarlo para no romper la URL)`)) return;
+  state = state.filter(p => p.id !== id);
+  saveState();
+  renderTable();
 }
 
-function slugify(str) {
-  return str.toLowerCase()
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // saca tildes
-    .replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+function toggleCategorySeo(id) {
+  const cat = categories.find(c => c.id === id);
+  if (!cat) return;
+  cat.seoIndex = cat.seoIndex === false ? true : false;
+  saveCategories();
+  renderCategoryManager();
 }
 
 function renderCategoryManager() {
   const box = document.getElementById('categoryManager');
   if (!box) return;
-  box.innerHTML = categories.map(c => `
-    <span style="display:inline-flex; align-items:center; gap:6px; background:#eee; border-radius:16px; padding:4px 10px; font-size:13px;">
-      ${c.emoji || '🏷️'} ${c.name}
+  box.innerHTML = categories.map(c => {
+    const seoOn = c.seoIndex !== false;
+    return `
+    <span class="cat-chip">
+      ${escapeHtml(c.emoji || '🏷️')} <strong>${escapeHtml(c.name)}</strong>
+      <label class="cat-seo-label ${seoOn ? '' : 'off'}" title="Indexar esta categoría en Google y sitemap.xml">
+        <input type="checkbox" ${seoOn ? 'checked' : ''} onchange="toggleCategorySeo('${c.id}')"> SEO
+      </label>
       <button onclick="deleteCategory('${c.id}')" style="border:none; background:none; cursor:pointer; color:#C0392B; font-weight:bold;" title="Eliminar categoría">✕</button>
-    </span>
-  `).join('');
+    </span>`;
+  }).join('');
 }
 
 function deleteCategory(id) {
@@ -438,7 +546,7 @@ function deleteCategory(id) {
   if (categories.length <= 1) { alert('No podés eliminar la última categoría que queda.'); return; }
   const productsInCat = state.filter(p => p.cat === id);
   let msg = `¿Eliminar la categoría "${cat.name}"?`;
-  if (productsInCat.length > 0) msg += `\n\n${productsInCat.length} producto(s) usan esta categoría y se moverán a la primera categoría disponible.`;
+  if (productsInCat.length > 0) msg += `\n\n${productsInCat.length} producto(s) se moverán a la primera categoría disponible.`;
   if (!confirm(msg)) return;
   categories = categories.filter(c => c.id !== id);
   const fallbackCat = categories[0].id;
@@ -449,19 +557,19 @@ function deleteCategory(id) {
   showGlobalMessage(`✅ Categoría "${cat.name}" eliminada. No olvides "Guardar Cambios en la Web".`);
 }
 
-function createCategory(){
+function createCategory() {
   const input = document.getElementById('newCategory');
   const name = input.value.trim();
   if (!name) return;
   const id = slugify(name);
   if (!id || categories.some(c => c.id === id)) { alert('Esa categoría ya existe o el nombre no es válido.'); return; }
-  const chico = confirm(`¿Qué fraccionamiento usa "${name}"?\n\nAceptar = presentaciones chicas (25g / 50g / 100g) — para especias, hierbas, etc.\nCancelar = presentaciones estándar (200g / 500g / 1kg) — para frutos secos, semillas, etc.`);
-  categories.push({ id, name, emoji: '🏷️', sizeTemplate: chico ? SPICE_TEMPLATE : STANDARD_TEMPLATE });
+  const chico = confirm(`¿Qué fraccionamiento usa "${name}"?\n\nAceptar = presentaciones chicas (25g / 50g / 100g)\nCancelar = presentaciones estándar (200g / 500g / 1kg)`);
+  categories.push({ id, name, emoji: '🏷️', seoIndex: true, sizeTemplate: chico ? SPICE_TEMPLATE : STANDARD_TEMPLATE });
   saveCategories();
   initPkgInputs();
   input.value = '';
   renderTable();
-  showGlobalMessage(`✅ Categoría "${name}" creada. No olvides "Guardar Cambios en la Web" para que aparezca en la tienda.`);
+  showGlobalMessage(`✅ Categoría "${name}" creada. No olvides "Guardar Cambios en la Web".`);
 }
 
 function getTemplateForProduct(product) {
@@ -484,17 +592,13 @@ function autoCalculateRow(product, basePrice) {
 function updateBasePrice(id, value) {
   const p = state.find(p => p.id === id); if (!p) return;
   const val = Number(value) || 0;
-  if (val > 0) {
-    autoCalculateRow(p, val);
-  } else {
-    p.basePricePerKg = null;
-    saveState();
-  }
+  if (val > 0) autoCalculateRow(p, val);
+  else { p.basePricePerKg = null; saveState(); }
   renderTable();
 }
 
 function autoRecalculateAll() {
-  state.forEach(p => { if (p.basePricePerKg && p.basePricePerKg > 0) { autoCalculateRow(p, p.basePricePerKg); } });
+  state.forEach(p => { if (p.basePricePerKg && p.basePricePerKg > 0) autoCalculateRow(p, p.basePricePerKg); });
 }
 
 function sortProducts(criterion) {
@@ -507,7 +611,7 @@ function sortProducts(criterion) {
   saveState();
   renderTable();
   document.getElementById('sortSelect').value = '';
-  showGlobalMessage('✅ Orden actualizado. Recordá tocar "Guardar Cambios en la Web" para que se vea también en la tienda.');
+  showGlobalMessage('✅ Orden actualizado. Recordá tocar "Guardar Cambios en la Web".');
 }
 
 function escapeHtml(str) {
@@ -520,13 +624,28 @@ function escapeHtml(str) {
     .replaceAll("'", '&#39;');
 }
 
+function copyProductUrl(id) {
+  const p = state.find(x => x.id === id);
+  if (!p) return;
+  const url = `${SITE_ORIGIN}/p/${p.slug}/`;
+  navigator.clipboard.writeText(url).then(() => {
+    showGlobalMessage(`🔗 Link copiado: ${url}`);
+  }).catch(() => alert(url));
+}
+
 function renderTable() {
   renderCategoryManager();
   const filter = document.getElementById('search').value.toLowerCase();
-  const tbody = document.getElementById('tableBody'); tbody.innerHTML = '';
+  const tbody = document.getElementById('tableBody');
+  tbody.innerHTML = '';
 
   state.forEach((p) => {
-    if (filter && !(p.name.toLowerCase().includes(filter) || (p.description && p.description.toLowerCase().includes(filter)))) return;
+    if (filter && !(
+      p.name.toLowerCase().includes(filter) ||
+      (p.slug && p.slug.toLowerCase().includes(filter)) ||
+      (p.description && p.description.toLowerCase().includes(filter))
+    )) return;
+
     const tr = document.createElement('tr');
     if (!p.visible) tr.className = 'hidden-row';
 
@@ -535,7 +654,7 @@ function renderTable() {
 
     const baseHtml = `
       <div class="price-group">
-        <label>Precio base $/Kg ⭐</label>
+        <label>Base $/Kg ⭐</label>
         <input class="price-input kg-master" type="number" value="${p.basePricePerKg || ''}" onchange="updateBasePrice(${p.id}, this.value)">
       </div>`;
 
@@ -548,47 +667,53 @@ function renderTable() {
         </div>`;
     }).join('');
 
-    // Presentaciones personalizadas: para productos que se venden por unidad, bidón, kilaje especial, etc.
     const customKeys = Object.keys(p.prices).filter(k => !templateLabels.includes(k));
     const customHtml = customKeys.map(key => {
       const safeKey = key.replace(/'/g, "\\'");
       return `
-        <div class="price-group custom-price" style="display:flex; align-items:center; gap:3px;">
-          <input class="small-input" type="text" value="${escapeHtml(key)}" style="width:80px;" onchange="renameCustomPrice(${p.id}, '${safeKey}', this.value)">
+        <div class="price-group custom-price" style="display:flex; flex-direction:row; align-items:center; gap:3px;">
+          <input class="small-input" type="text" value="${escapeHtml(key)}" style="width:76px;" onchange="renameCustomPrice(${p.id}, '${safeKey}', this.value)">
           <input class="price-input" type="number" value="${p.prices[key] || ''}" onchange="updatePriceField(${p.id}, '${safeKey}', this.value)">
           <button onclick="removeCustomPrice(${p.id}, '${safeKey}')" style="border:none;background:none;color:#C0392B;cursor:pointer;font-weight:bold;" title="Quitar">✕</button>
         </div>`;
     }).join('');
-    const addCustomBtn = `<button class="btn secondary" style="padding:2px 8px;font-size:11px;" onclick="addCustomPrice(${p.id})">+ presentación</button>`;
+    const addCustomBtn = `<button class="btn secondary" style="padding:2px 8px;font-size:11px;align-self:flex-end;" onclick="addCustomPrice(${p.id})">+ presentación</button>`;
 
-    const catOptions = categories.map(c => `<option value="${c.id}" ${c.id===p.cat ? 'selected' : ''}>${c.name}</option>`).join('');
+    const catOptions = categories.map(c => `<option value="${c.id}" ${c.id===p.cat ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
     const stockEntries = p.stock || [];
     const stockRowsHtml = stockEntries.map((s, i) => `
       <div style="display:flex; gap:3px; align-items:center; margin-bottom:3px;">
         <input class="small-input" type="number" step="0.1" style="width:48px;" value="${s.qty}" onchange="updateStockQty(${p.id}, ${i}, this.value)">
         ${s.unit === 'kg'
           ? `<span style="font-size:11px;">kg</span>`
-          : `<input class="small-input" type="text" style="width:76px;" placeholder="ej: paquete 150g" value="${escapeHtml(s.label || '')}" onchange="updateStockLabel(${p.id}, ${i}, this.value)">`
+          : `<input class="small-input" type="text" style="width:74px;" placeholder="ej: frasco" value="${escapeHtml(s.label || '')}" onchange="updateStockLabel(${p.id}, ${i}, this.value)">`
         }
         <button onclick="removeStockEntry(${p.id}, ${i})" style="border:none;background:none;color:#C0392B;cursor:pointer;font-size:11px;" title="Quitar">✕</button>
       </div>`).join('');
+
     const offerHtml = p.onOffer
       ? `<label class="toggle"><input type="checkbox" checked onchange="toggleOffer(${p.id})"><span class="slider"></span></label>
-         <input type="number" class="small-input" style="width:55px; margin-left:4px;" value="${p.offerPercent || 10}" min="1" max="90" onchange="updateOfferPercent(${p.id}, this.value)">%`
+         <div style="display:flex; align-items:center; gap:3px; margin-top:4px;">
+           <input type="number" class="small-input" style="width:52px;" value="${p.offerPercent || 10}" min="1" max="90" onchange="updateOfferPercent(${p.id}, this.value)"><span>%</span>
+         </div>`
       : `<label class="toggle"><input type="checkbox" onchange="toggleOffer(${p.id})"><span class="slider"></span></label>`;
 
     tr.innerHTML = `
       <td>
-        <div style="display: flex; gap: 6px; align-items: center; margin-bottom: 5px;">
-           <input class="small-input emoji-input" type="text" value="${escapeHtml(p.emoji)}" onchange="updateEmoji(${p.id}, this.value)">
-           <input class="small-input product-name-input" type="text" value="${escapeHtml(p.name)}" onchange="updateName(${p.id}, this.value)">
+        <div style="display:flex; gap:5px; align-items:center;">
+          <input class="small-input emoji-input" type="text" value="${escapeHtml(p.emoji)}" onchange="updateEmoji(${p.id}, this.value)">
+          <input class="small-input product-name-input" type="text" value="${escapeHtml(p.name)}" onchange="updateName(${p.id}, this.value)">
+        </div>
+        <div class="slug-row">
+          <button class="copy-link-btn" onclick="copyProductUrl(${p.id})" title="Copiar link directo /p/${escapeHtml(p.slug)}/">🔗</button>
+          <input class="small-input slug-input" type="text" value="${escapeHtml(p.slug || '')}" title="URL fija (no cambiar si ya fue compartida)" onchange="updateSlug(${p.id}, this.value)">
         </div>
       </td>
       <td><select class="small-input" onchange="updateCategory(${p.id}, this.value)">${catOptions}</select></td>
       <td>
         <label class="toggle"><input type="checkbox" ${p.visible ? 'checked' : ''} onchange="toggleVisible(${p.id})"><span class="slider"></span></label>
         <label style="font-size:10px; display:flex; align-items:center; gap:3px; margin-top:4px;">
-          <input type="checkbox" ${p.trending ? 'checked' : ''} onchange="toggleTrending(${p.id})"> ⭐ Destacado
+          <input type="checkbox" ${p.trending ? 'checked' : ''} onchange="toggleTrending(${p.id})"> ⭐ Dest.
         </label>
       </td>
       <td>
@@ -596,7 +721,7 @@ function renderTable() {
           ${stockRowsHtml}
           <div style="display:flex; gap:4px; flex-wrap:wrap; margin-top:2px;">
             <button class="btn secondary" style="padding:2px 5px; font-size:10px;" onclick="addStockKgEntry(${p.id})">+kg</button>
-            <button class="btn secondary" style="padding:2px 5px; font-size:10px;" onclick="addStockUnitEntry(${p.id})">+paquete</button>
+            <button class="btn secondary" style="padding:2px 5px; font-size:10px;" onclick="addStockUnitEntry(${p.id})">+unid.</button>
           </div>
           <label style="font-size:10px; display:flex; align-items:center; gap:3px; margin-top:3px;">
             <input type="checkbox" ${p.stockIncoming ? 'checked' : ''} onchange="toggleStockIncoming(${p.id})"> En camino
@@ -607,27 +732,52 @@ function renderTable() {
       <td><div class="prices-cell">${baseHtml}${pricesHtml}${customHtml}${addCustomBtn}</div></td>
       <td>
         <div style="display:flex; flex-direction:column; gap:3px; min-width:140px;">
-          <input class="small-input" type="text" placeholder="Portada" value="${escapeHtml((p.images && p.images[0]) || p.img || '')}" onchange="updateImageSlot(${p.id}, 0, this.value)">
-          <input class="small-input" type="text" placeholder="En contexto" value="${escapeHtml((p.images && p.images[1]) || '')}" onchange="updateImageSlot(${p.id}, 1, this.value)">
-          <input class="small-input" type="text" placeholder="Caja / detalle" value="${escapeHtml((p.images && p.images[2]) || '')}" onchange="updateImageSlot(${p.id}, 2, this.value)">
+          <input class="small-input" type="text" placeholder="Foto portada (1:1)" value="${escapeHtml((p.images && p.images[0]) || p.img || '')}" onchange="updateImageSlot(${p.id}, 0, this.value)">
+          <input class="small-input" type="text" placeholder="Foto 2 (opcional)" value="${escapeHtml((p.images && p.images[1]) || '')}" onchange="updateImageSlot(${p.id}, 1, this.value)">
+          <input class="small-input" type="text" placeholder="Foto 3 (opcional)" value="${escapeHtml((p.images && p.images[2]) || '')}" onchange="updateImageSlot(${p.id}, 2, this.value)">
+          <input class="small-input" style="background:#fffdf0; border-color:#e5ce00;" type="url" placeholder="⚡ Link Mercado Libre Full" value="${escapeHtml(p.mlUrl || '')}" onchange="updateMlUrl(${p.id}, this.value)">
         </div>
       </td>
-      <td><textarea class="small-input" rows="2" onchange="updateDescription(${p.id}, this.value)">${escapeHtml(p.description || '')}</textarea></td>
-      <td><textarea class="small-input" rows="2" onchange="updateNutrition(${p.id}, this.value)">${escapeHtml(p.nutrition || '')}</textarea></td>
+      <td><textarea class="small-input" rows="3" onchange="updateDescription(${p.id}, this.value)">${escapeHtml(p.description || '')}</textarea></td>
+      <td><textarea class="small-input" rows="3" onchange="updateNutrition(${p.id}, this.value)">${escapeHtml(p.nutrition || '')}</textarea></td>
       <td><button class="btn danger" onclick="deleteProduct(${p.id})">❌</button></td>
     `;
     tbody.appendChild(tr);
   });
 }
 
-function updateName(id, val) { const p = state.find(p => p.id === id); if (p) { p.name = val.trim(); saveState(); } }
+function updateName(id, val) {
+  const p = state.find(p => p.id === id);
+  if (!p) return;
+  p.name = val.trim();
+  if (!p.slug || p.slug.startsWith('nuevo-producto')) {
+    p.slug = makeUniqueSlug(p.name, p.id);
+    renderTable();
+  }
+  saveState();
+}
+function updateSlug(id, val) {
+  const p = state.find(p => p.id === id);
+  if (!p) return;
+  const cleaned = slugify(val);
+  if (!cleaned) { renderTable(); return; }
+  if (state.some(x => x.id !== id && x.slug === cleaned)) {
+    alert('Ya existe otro producto con esa URL (slug).');
+    renderTable();
+    return;
+  }
+  p.slug = cleaned;
+  saveState();
+  renderTable();
+}
+function updateMlUrl(id, val) { const p = state.find(p => p.id === id); if (p) { p.mlUrl = val.trim(); saveState(); } }
 function updateEmoji(id, val) { const p = state.find(p => p.id === id); if (p) { p.emoji = val.trim() || '🌰'; saveState(); renderTable(); } }
 function toggleVisible(id) { const p = state.find(p => p.id === id); if (p) { p.visible = !p.visible; saveState(); renderTable(); } }
 function toggleTrending(id) { const p = state.find(p => p.id === id); if (p) { p.trending = !p.trending; saveState(); renderTable(); } }
 function stockStatus(p) {
   if (p.stockIncoming) return 'incoming';
   const entries = p.stock || [];
-  const total = entries.reduce((a, s) => a + s.qty, 0);
+  const total = entries.reduce((a, s) => a + Number(s.qty || 0), 0);
   const isKg = entries.length > 0 && entries[0].unit === 'kg';
   const threshold = isKg ? (siteConfig.lowStockThresholdKg ?? 1) : (siteConfig.lowStockThresholdUn ?? 3);
   if (total <= 0) return 'out';
@@ -658,7 +808,7 @@ function updateImageSlot(id, index, val) {
   const p = state.find(p => p.id === id); if (!p) return;
   if (!p.images) p.images = ['', '', ''];
   p.images[index] = val.trim();
-  p.img = p.images[0]; // se mantiene por compatibilidad hacia atrás
+  p.img = p.images[0];
   saveState();
 }
 function updateDescription(id, val) { const p = state.find(p => p.id === id); if (p) { p.description = val.trim(); saveState(); } }
@@ -666,16 +816,15 @@ function updateNutrition(id, val) { const p = state.find(p => p.id === id); if (
 
 function addCustomPrice(id) {
   const p = state.find(p => p.id === id); if (!p) return;
-  let label = prompt('Nombre de la presentación (ej: "1 unidad", "22.26 kg", "Bidón 5L"):');
+  let label = prompt('Nombre de la presentación (ej: "1 Frasco", "5kg", "Pack x6"):');
   if (!label) return;
   label = label.trim();
-  if (!label || p.prices.hasOwnProperty(label)) { alert('El nombre está vacío o ya existe para este producto.'); return; }
+  if (!label || p.prices.hasOwnProperty(label)) { alert('El nombre está vacío o ya existe.'); return; }
   const priceStr = prompt(`Precio para "${label}":`, '0');
   p.prices[label] = priceStr ? Number(priceStr) : 0;
   saveState();
   renderTable();
 }
-
 function removeCustomPrice(id, key) {
   const p = state.find(p => p.id === id); if (!p) return;
   if (!confirm(`¿Quitar la presentación "${key}"?`)) return;
@@ -683,40 +832,38 @@ function removeCustomPrice(id, key) {
   saveState();
   renderTable();
 }
-
 function renameCustomPrice(id, oldKey, newKey) {
   const p = state.find(p => p.id === id); if (!p) return;
   newKey = newKey.trim();
   if (!newKey || newKey === oldKey) { renderTable(); return; }
-  if (p.prices.hasOwnProperty(newKey)) { alert('Ya existe una presentación con ese nombre en este producto.'); renderTable(); return; }
+  if (p.prices.hasOwnProperty(newKey)) { alert('Ya existe esa presentación.'); renderTable(); return; }
   p.prices[newKey] = p.prices[oldKey];
   delete p.prices[oldKey];
   saveState();
   renderTable();
 }
-
 function updatePriceField(id, size, value) {
   const p = state.find(p => p.id === id); if (!p) return;
-  const numVal = value ? Number(value) : null;
-  p.prices[size] = numVal;
+  p.prices[size] = value ? Number(value) : null;
   saveState();
   renderTable();
 }
 
 function resetAll() {
-  if (!confirm('¿Descartar tus cambios sin publicar y volver a cargar el catálogo publicado en la web?')) return;
+  if (!confirm('¿Descartar tus cambios sin publicar y recargar el catálogo publicado?')) return;
   localStorage.removeItem('nogaletto_admin_draft');
   localStorage.removeItem('nogaletto_pkg_costs');
   pkgCosts = loadPkgCosts(); initPkgInputs();
-  loadProductsFromRepo().then(() => autoRecalculateAll());
+  loadProductsFromRepo();
 }
 
 function generateCode() {
-  // Muestra el products.json tal cual quedaría — útil como respaldo manual (pegarlo en GitHub)
-  // si por algún motivo no querés usar el botón de guardado automático.
+  ensureProductSlugs();
   document.getElementById('copyBtn').style.display = 'inline-block';
   const code = JSON.stringify({ categories, products: state, config: siteConfig }, null, 2);
-  const out = document.getElementById('codeOutput'); out.className = "code-output visible"; out.textContent = code;
+  const out = document.getElementById('codeOutput');
+  out.className = "code-output visible";
+  out.textContent = code;
 }
 
 function showGlobalMessage(text, isError = false) {
@@ -728,7 +875,6 @@ function showGlobalMessage(text, isError = false) {
   setTimeout(() => m.className = "copy-msg", 8000);
 }
 
-// --- CONFIGURACIÓN DE GUARDADO DIRECTO COMPLETO ---
 async function saveDirectToGitHub() {
   const token = localStorage.getItem('ng_gh_token');
   const user = localStorage.getItem('ng_gh_user');
@@ -740,34 +886,26 @@ async function saveDirectToGitHub() {
     return;
   }
 
-  showGlobalMessage("⏳ Sincronizando catálogo seguro en GitHub...");
+  ensureProductSlugs();
+  showGlobalMessage("⏳ Guardando catálogo en GitHub...");
   try {
     const content = JSON.stringify({ categories, products: state, config: siteConfig }, null, 2);
     const path = 'products.json';
     const url = `https://api.github.com/repos/${user}/${repo}/contents/${path}`;
 
-    // 1. Buscar el sha actual del archivo (necesario para actualizar; si no existe, se crea)
     let sha;
     const getRes = await fetch(url, { headers: { "Authorization": `token ${token}` } });
-    if (getRes.ok) {
-      sha = (await getRes.json()).sha;
-    } else if (getRes.status !== 404) {
-      throw new Error(`No se pudo verificar products.json en el repositorio (status ${getRes.status}).`);
-    }
+    if (getRes.ok) sha = (await getRes.json()).sha;
+    else if (getRes.status !== 404) throw new Error(`No se pudo verificar products.json (status ${getRes.status}).`);
 
-    // 2. Codificar en Base64 respetando UTF-8 (tildes, ñ, emojis)
     const bytes = new TextEncoder().encode(content);
     let binary = '';
     bytes.forEach(b => binary += String.fromCharCode(b));
     const base64Content = btoa(binary);
 
-    // 3. Crear o actualizar products.json en el repo
     const putRes = await fetch(url, {
       method: 'PUT',
-      headers: {
-        "Authorization": `token ${token}`,
-        "Content-Type": "application/json"
-      },
+      headers: { "Authorization": `token ${token}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         message: `Actualización de catálogo — ${new Date().toLocaleString('es-AR')}`,
         content: base64Content,
@@ -780,8 +918,8 @@ async function saveDirectToGitHub() {
       throw new Error(errBody.message || `Error al guardar (status ${putRes.status})`);
     }
 
-    localStorage.removeItem('nogaletto_admin_draft'); // ya está publicado, no hace falta el borrador
-    showGlobalMessage("✅ ¡Catálogo publicado! Puede tardar 1-2 minutos en verse reflejado en la tienda (caché de GitHub Pages).");
+    localStorage.removeItem('nogaletto_admin_draft');
+    showGlobalMessage("✅ ¡Catálogo publicado! GitHub Actions regenera la tienda, las fichas /p/ y el sitemap en ~1 minuto.");
   } catch (err) {
     console.error(err);
     showGlobalMessage("❌ Error al guardar: " + err.message, true);
@@ -795,9 +933,7 @@ function copyToClipboardBlock() {
     msg.textContent = '✅ Copiado al portapapeles';
     msg.className = 'copy-msg visible';
     setTimeout(() => msg.className = 'copy-msg', 4000);
-  }).catch(() => {
-    alert('No se pudo copiar automáticamente. Seleccioná el texto manualmente.');
-  });
+  }).catch(() => alert('No se pudo copiar automáticamente.'));
 }
 
 function getOfferPrice(p, basePrice) {
@@ -816,7 +952,7 @@ function generateWhatsAppList() {
     msg += `*${cat.name.toUpperCase()}*\n`;
     items.forEach(p => {
       const sizesText = Object.keys(p.prices)
-        .filter(s => p.prices[s] !== undefined && p.prices[s] !== null)
+        .filter(s => Number(p.prices[s]) > 0)
         .map(s => {
           const base = Number(p.prices[s]);
           if (p.onOffer && p.offerPercent) {
@@ -826,6 +962,7 @@ function generateWhatsAppList() {
           return `${s}: $${base.toLocaleString('es-AR')}`;
         })
         .join(' | ');
+      if (!sizesText) return;
       const offerTag = (p.onOffer && p.offerPercent) ? ` 🔥 _(-${p.offerPercent}% OFF)_` : '';
       const stockTag = stockStatus(p) === 'low' ? ' _(¡últimas unidades!)_' : '';
       msg += `${p.emoji} ${p.name}${offerTag}${stockTag}\n   ${sizesText}\n`;
@@ -833,7 +970,7 @@ function generateWhatsAppList() {
     msg += '\n';
   });
 
-  msg += `📲 Pedidos por este chat o en nogaletto.ar`;
+  msg += `📲 Pedidos online en nogaletto.ar`;
 
   const out = document.getElementById('codeOutput');
   out.className = "code-output visible whatsapp-style";
@@ -852,7 +989,7 @@ function printPriceListPDF() {
 
     const rowsHtml = items.map(p => {
       const sizesBadges = Object.keys(p.prices)
-        .filter(s => p.prices[s] !== undefined && p.prices[s] !== null)
+        .filter(s => Number(p.prices[s]) > 0)
         .map(s => {
           const base = Number(p.prices[s]);
           if (p.onOffer && p.offerPercent) {
@@ -862,13 +999,9 @@ function printPriceListPDF() {
           return `<span class="price-pill"><strong>${escapeHtml(s)}:</strong> $${base.toLocaleString('es-AR')}</span>`;
         })
         .join('');
-
-      const offerBadge = (p.onOffer && p.offerPercent)
-        ? `<span class="badge-offer">🔥 -${p.offerPercent}% OFF</span>`
-        : '';
-      const lowBadge = stockStatus(p) === 'low'
-        ? `<span class="badge-low">Últimas unid.</span>`
-        : '';
+      if (!sizesBadges) return '';
+      const offerBadge = (p.onOffer && p.offerPercent) ? `<span class="badge-offer">🔥 -${p.offerPercent}% OFF</span>` : '';
+      const lowBadge = stockStatus(p) === 'low' ? `<span class="badge-low">Últimas unid.</span>` : '';
 
       return `
         <tr>
@@ -886,206 +1019,60 @@ function printPriceListPDF() {
     sectionsHtml += `
       <div class="cat-block">
         <div class="cat-header">${escapeHtml(cat.emoji || '🏷️')} ${escapeHtml(cat.name)}</div>
-        <table>
-          <tbody>${rowsHtml}</tbody>
-        </table>
+        <table><tbody>${rowsHtml}</tbody></table>
       </div>`;
   });
 
   const printWin = window.open('', '_blank');
-  if (!printWin) {
-    alert('Por favor habilitá las ventanas emergentes para generar el PDF.');
-    return;
-  }
-
+  if (!printWin) { alert('Por favor habilitá las ventanas emergentes.'); return; }
   printWin.document.write(`<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<title>Lista de Precios — Nogaletto (${fecha})</title>
+<html lang="es"><head><meta charset="UTF-8"><title>Lista de Precios — Nogaletto (${fecha})</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'DM Sans', sans-serif;
-    color: #3B2A1A;
-    background: #FAF6EE;
-    padding: 28px;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  .sheet {
-    max-width: 850px;
-    margin: 0 auto;
-    background: #fff;
-    border-radius: 14px;
-    padding: 28px 32px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-  }
-  .top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #3B2A1A;
-    color: #F5EDD8;
-    padding: 20px 24px;
-    border-radius: 10px;
-    margin-bottom: 20px;
-  }
-  .brand h1 {
-    font-family: 'Playfair Display', serif;
-    color: #F0A020;
-    font-size: 1.8rem;
-  }
-  .brand p {
-    font-size: 0.82rem;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #EDE1C4;
-    margin-top: 2px;
-  }
-  .meta {
-    text-align: right;
-    font-size: 0.85rem;
-    line-height: 1.5;
-  }
-  .meta strong { color: #F0A020; }
-  .cat-block {
-    margin-bottom: 18px;
-    break-inside: avoid;
-  }
-  .cat-header {
-    background: #F5EDD8;
-    color: #3B2A1A;
-    font-family: 'Playfair Display', serif;
-    font-size: 1.05rem;
-    font-weight: 700;
-    padding: 7px 14px;
-    border-left: 4px solid #D4850A;
-    border-radius: 4px;
-    margin-bottom: 6px;
-  }
-  table {
-    width: 100%;
-    border-collapse: collapse;
-  }
-  td {
-    padding: 8px 10px;
-    border-bottom: 1px solid #EDE1C4;
-    vertical-align: middle;
-  }
-  .prod-cell {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 46%;
-  }
-  .emoji { font-size: 1.25rem; }
-  .prod-name { font-weight: 700; font-size: 0.92rem; color: #3B2A1A; }
-  .prod-desc { font-size: 0.75rem; color: #777; }
-  .prices-col {
-    width: 54%;
-    text-align: right;
-  }
-  .price-pill {
-    display: inline-block;
-    background: #FAF6EE;
-    border: 1px solid #EDE1C4;
-    border-radius: 6px;
-    padding: 3px 8px;
-    margin: 2px 3px;
-    font-size: 0.82rem;
-    color: #3B2A1A;
-  }
-  .offer-pill {
-    background: #fbe3e1;
-    border-color: #C0392B;
-  }
-  .offer-pill del {
-    color: #888;
-    font-size: 0.75rem;
-    margin-right: 3px;
-  }
-  .offer-pill b {
-    color: #C0392B;
-  }
-  .badge-offer {
-    background: #C0392B;
-    color: #fff;
-    font-size: 0.68rem;
-    padding: 2px 6px;
-    border-radius: 6px;
-    vertical-align: middle;
-    margin-left: 4px;
-  }
-  .badge-low {
-    background: #fff4e0;
-    color: #d9850a;
-    border: 1px solid #d9850a;
-    font-size: 0.68rem;
-    padding: 1px 5px;
-    border-radius: 6px;
-    vertical-align: middle;
-    margin-left: 4px;
-  }
-  .footer {
-    margin-top: 20px;
-    padding-top: 12px;
-    border-top: 2px solid #EDE1C4;
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.82rem;
-    color: #5C3D22;
-  }
-  .no-print {
-    text-align: center;
-    margin-bottom: 16px;
-  }
-  .btn-print {
-    background: #D4850A;
-    color: #fff;
-    border: none;
-    padding: 10px 22px;
-    border-radius: 8px;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 0.95rem;
-  }
-  @media print {
-    body { background: #fff; padding: 0; }
-    .sheet { box-shadow: none; padding: 10px; max-width: 100%; }
-    .no-print { display: none; }
-  }
-</style>
-</head>
-<body>
-  <div class="no-print">
-    <button class="btn-print" onclick="window.print()">🖨️ Guardar como PDF / Imprimir</button>
-  </div>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'DM Sans',sans-serif; color:#3B2A1A; background:#FAF6EE; padding:28px; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .sheet { max-width:850px; margin:0 auto; background:#fff; border-radius:14px; padding:28px 32px; box-shadow:0 4px 20px rgba(0,0,0,0.08); }
+  .top-bar { display:flex; justify-content:space-between; align-items:center; background:#3B2A1A; color:#F5EDD8; padding:20px 24px; border-radius:10px; margin-bottom:20px; }
+  .brand h1 { font-family:'Playfair Display',serif; color:#F0A020; font-size:1.8rem; }
+  .brand p { font-size:0.82rem; letter-spacing:1.2px; text-transform:uppercase; color:#EDE1C4; margin-top:2px; }
+  .meta { text-align:right; font-size:0.85rem; line-height:1.5; }
+  .meta strong { color:#F0A020; }
+  .cat-block { margin-bottom:18px; break-inside:avoid; }
+  .cat-header { background:#F5EDD8; color:#3B2A1A; font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; padding:7px 14px; border-left:4px solid #D4850A; border-radius:4px; margin-bottom:6px; }
+  table { width:100%; border-collapse:collapse; }
+  td { padding:8px 10px; border-bottom:1px solid #EDE1C4; vertical-align:middle; }
+  .prod-cell { display:flex; align-items:center; gap:10px; width:46%; }
+  .emoji { font-size:1.25rem; }
+  .prod-name { font-weight:700; font-size:0.92rem; color:#3B2A1A; }
+  .prod-desc { font-size:0.74rem; color:#777; }
+  .prices-col { width:54%; text-align:right; }
+  .price-pill { display:inline-block; background:#FAF6EE; border:1px solid #EDE1C4; border-radius:6px; padding:3px 8px; margin:2px 3px; font-size:0.82rem; }
+  .offer-pill { background:#fbe3e1; border-color:#C0392B; }
+  .offer-pill del { color:#888; font-size:0.75rem; margin-right:3px; }
+  .offer-pill b { color:#C0392B; }
+  .badge-offer { background:#C0392B; color:#fff; font-size:0.68rem; padding:2px 6px; border-radius:6px; margin-left:4px; }
+  .badge-low { background:#fff4e0; color:#d9850a; border:1px solid #d9850a; font-size:0.68rem; padding:1px 5px; border-radius:6px; margin-left:4px; }
+  .footer { margin-top:20px; padding-top:12px; border-top:2px solid #EDE1C4; display:flex; justify-content:space-between; font-size:0.82rem; color:#5C3D22; }
+  .no-print { text-align:center; margin-bottom:16px; }
+  .btn-print { background:#D4850A; color:#fff; border:none; padding:10px 22px; border-radius:8px; font-weight:700; cursor:pointer; font-size:0.95rem; }
+  @media print { body { background:#fff; padding:0; } .sheet { box-shadow:none; padding:10px; max-width:100%; } .no-print { display:none; } }
+</style></head><body>
+  <div class="no-print"><button class="btn-print" onclick="window.print()">🖨️ Guardar como PDF / Imprimir</button></div>
   <div class="sheet">
     <div class="top-bar">
-      <div class="brand">
-        <h1>🌰 Nogaletto</h1>
-        <p>Frutos Secos · Semillas · Deshidratados · Neuquén</p>
-      </div>
-      <div class="meta">
-        <div><strong>Lista de Precios Actualizada</strong></div>
-        <div>Fecha: ${fecha}</div>
-        <div>Web: <strong>nogaletto.ar</strong> | WhatsApp: <strong>299 4159772</strong></div>
-      </div>
+      <div class="brand"><h1>🌰 Nogaletto</h1><p>${escapeHtml(siteConfig.storeLocation || 'Frutos Secos · Mayorista')}</p></div>
+      <div class="meta"><div><strong>Lista de Precios Actualizada</strong></div><div>Fecha: ${fecha}</div><div>Web: <strong>nogaletto.ar</strong> | WhatsApp: <strong>299 4159772</strong></div></div>
     </div>
     ${sectionsHtml}
     <div class="footer">
-      <div>📲 Pedidos online en <strong>nogaletto.ar</strong> o por WhatsApp al <strong>299 4159772</strong></div>
-      <div>${freeShip ? `🚚 Envío gratis en compras desde <strong>${freeShip}</strong>` : ''}</div>
+      <div>📲 Pedidos online en <strong>nogaletto.ar</strong> o WhatsApp <strong>299 4159772</strong></div>
+      <div>${freeShip ? `🚚 Envío gratis desde <strong>${freeShip}</strong>` : ''}</div>
     </div>
   </div>
-</body>
-</html>`);
+</body></html>`);
   printWin.document.close();
 }
 
-// --- ARRANQUE ---
 initPkgInputs();
 initGitHubInputs();
 loadProductsFromRepo();

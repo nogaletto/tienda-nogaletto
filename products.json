@@ -1403,7 +1403,7 @@
         "https://http2.mlstatic.com/D_NQ_NP_2X_998369-MLA118422034098_102026-F.webp",
         ""
       ],
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 10
     },
     {
@@ -1434,7 +1434,7 @@
       "stockIncoming": false,
       "trending": false,
       "basePricePerKg": 85000,
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 10
     },
     {

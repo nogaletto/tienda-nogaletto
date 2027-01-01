@@ -217,6 +217,52 @@
 
   .main { max-width: 1040px; margin: 0 auto; padding: 14px 14px 24px; }
 
+  /* ===== BANNER REPETIR ÚLTIMO PEDIDO ===== */
+  .repeat-order-bar {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--surface);
+    border: 1.5px solid var(--sand2);
+    border-left: 4px solid var(--amber);
+    border-radius: 13px;
+    padding: 10px 12px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+  .repeat-order-bar.visible { display: flex; }
+  .repeat-order-info { min-width: 0; flex: 1; }
+  .repeat-order-title { font-size: 0.85rem; font-weight: 700; color: var(--bark); }
+  .repeat-order-sub {
+    font-size: 0.75rem;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+  }
+  .repeat-order-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .repeat-order-btn {
+    border: none;
+    background: var(--bark);
+    color: var(--amber2);
+    border-radius: 9px;
+    padding: 7px 12px;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .repeat-order-dismiss {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 4px 6px;
+    cursor: pointer;
+  }
+
   /* ===== TIRA DE OFERTAS (1:1 CUADRADO) ===== */
   .promo-block { margin-bottom: 22px; }
   .promo-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
@@ -268,7 +314,7 @@
     border-radius: 6px;
   }
   .promo-badge.incoming { background: #1E6091; }
-  .promo-body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .promo-body { padding: 8px 10px 10px; display: flex; flex-direction: column; gap: 3px; flex: 1; }
   .promo-name {
     font-size: 0.8rem;
     font-weight: 600;
@@ -280,6 +326,7 @@
   }
   .promo-price { margin-top: auto; font-size: 0.86rem; font-weight: 700; color: var(--bark); }
   .promo-price del { font-size: 0.72rem; font-weight: 400; color: var(--muted); margin-right: 4px; }
+  .promo-unit { font-size: 0.68rem; color: var(--muted); }
 
   /* ===== SECCIONES Y TARJETAS HORIZONTALES (1:1 CUADRADO) ===== */
   .cat-section { margin-bottom: 26px; scroll-margin-top: 112px; }
@@ -331,7 +378,7 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 6px;
+    gap: 5px;
   }
   .p-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 2px; }
   .badge { font-size: 0.67rem; font-weight: 700; padding: 2px 7px; border-radius: 6px; line-height: 1.3; }
@@ -340,6 +387,7 @@
   .badge-out { background: #EFEFEF; color: #666; }
   .badge-incoming { background: #E3F2FD; color: #1565C0; }
   .badge-full { background: #FFF9C4; color: #5B4B00; }
+  .badge-save { background: var(--green-bg); color: var(--green); }
 
   .p-name { font-size: 0.96rem; font-weight: 700; color: var(--bark); line-height: 1.25; }
   .p-desc {
@@ -357,6 +405,7 @@
   .p-price { font-size: 1.02rem; font-weight: 700; color: var(--bark); }
   .p-price.offer { color: var(--red); }
   .p-price-old { font-size: 0.78rem; color: var(--muted); text-decoration: line-through; }
+  .p-unit-price { font-size: 0.71rem; color: var(--muted); font-weight: 500; }
 
   .p-media {
     position: relative;
@@ -685,7 +734,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 14px;
+    gap: 10px;
+    padding: 11px 14px;
     background: var(--surface);
     border: 1.5px solid var(--border);
     border-radius: 12px;
@@ -693,13 +743,15 @@
     transition: border-color 0.15s, background 0.15s;
   }
   .size-row.active { border-color: var(--amber); background: #FFFBF2; }
-  .size-row-left { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 0.94rem; }
-  .size-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--sand2); display: flex; align-items: center; justify-content: center; }
+  .size-row-left { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: 0.94rem; flex-wrap: wrap; }
+  .size-radio { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--sand2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .size-row.active .size-radio { border-color: var(--amber); }
   .size-row.active .size-radio::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--amber); }
+  .size-row-right { text-align: right; flex-shrink: 0; }
   .size-row-price { font-weight: 700; font-size: 0.96rem; }
   .size-row-price del { font-weight: 400; font-size: 0.78rem; color: var(--muted); margin-right: 6px; }
   .size-row-price .offer-val { color: var(--red); }
+  .size-unit-sub { font-size: 0.71rem; color: var(--muted); margin-top: 2px; }
 
   .ml-full-btn {
     margin-top: 12px;
@@ -755,12 +807,12 @@
   }
   .pm-add-btn:disabled { background: #D6CFC5; color: #777; cursor: not-allowed; justify-content: center; }
 
-  /* ===== CART DRAWER ===== */
+  /* ===== CART DRAWER & UPSELL ===== */
   .cart-body { padding: 14px 16px 24px; }
   .cart-empty { text-align: center; padding: 50px 20px; color: var(--muted); }
   .cart-empty span { font-size: 2.6rem; display: block; margin-bottom: 10px; }
 
-  .cart-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+  .cart-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
   .cart-row {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -791,6 +843,58 @@
   .mini-stepper { display: inline-flex; align-items: center; background: var(--sand); border-radius: 9px; height: 32px; flex-shrink: 0; }
   .mini-stepper button { width: 28px; height: 32px; border: none; background: transparent; color: var(--bark); font-weight: 700; font-size: 1rem; cursor: pointer; }
   .mini-stepper span { min-width: 20px; text-align: center; font-size: 0.84rem; font-weight: 700; }
+
+  .upsell-box {
+    background: #FFFBF0;
+    border: 1px dashed var(--amber);
+    border-radius: 13px;
+    padding: 10px 11px;
+    margin-bottom: 12px;
+  }
+  .upsell-title { font-size: 0.78rem; font-weight: 700; color: var(--bark2); margin-bottom: 8px; }
+  .upsell-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .upsell-strip::-webkit-scrollbar { display: none; }
+  .upsell-item {
+    flex: 0 0 176px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 7px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .upsell-thumb {
+    width: 40px;
+    height: 40px;
+    border-radius: 7px;
+    background: var(--sand);
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+  }
+  .upsell-thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .upsell-info { flex: 1; min-width: 0; }
+  .upsell-name { font-size: 0.74rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .upsell-meta { font-size: 0.7rem; color: var(--muted); }
+  .upsell-add {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: none;
+    background: var(--bark);
+    color: var(--amber2);
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
 
   .clear-cart-btn { background: none; border: none; color: var(--muted); font-size: 0.78rem; text-decoration: underline; cursor: pointer; margin-right: 10px; }
 
@@ -902,7 +1006,7 @@
   <div class="nav-inner">
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
-      <input id="storeSearch" class="search-input" type="search" placeholder="Buscar pistachos, nueces, almendras, miel..." oninput="onSearchInput()">
+      <input id="storeSearch" class="search-input" type="search" placeholder="Buscar pistachos, nueces, almendras, mani, miel..." oninput="onSearchInput()">
       <button id="searchClear" class="search-clear" onclick="clearSearch()" aria-label="Borrar búsqueda">✕</button>
     </div>
     <div class="cat-bar" id="categoriesBar"></div>
@@ -910,6 +1014,17 @@
 </div>
 
 <main class="main">
+  <div class="repeat-order-bar" id="repeatOrderBar">
+    <div class="repeat-order-info">
+      <div class="repeat-order-title">↺ ¿Repetimos tu último pedido?</div>
+      <div class="repeat-order-sub" id="repeatOrderSub"></div>
+    </div>
+    <div class="repeat-order-actions">
+      <button class="repeat-order-btn" onclick="repeatLastOrder()">Cargar</button>
+      <button class="repeat-order-dismiss" onclick="dismissRepeatBar()" aria-label="Ocultar">✕</button>
+    </div>
+  </div>
+
   <section class="promo-block" id="promoBlock" style="display:none;">
     <div class="promo-header">
       <h2 class="promo-title">🔥 Ofertas y novedades</h2>
@@ -995,6 +1110,7 @@ let customer = { name: "", deliveryMode: "delivery", address: "", notes: "", pay
 let activeCat = "all";
 let isScrollingByClick = false;
 let modalState = { productId: null, sizeIdx: 0, qty: 1, imgIdx: 0 };
+let repeatBarDismissed = false;
 
 function escapeHtml(str) {
   if (str === null || str === undefined) return "";
@@ -1006,6 +1122,13 @@ function escapeHtml(str) {
     .replaceAll("'", "&#39;");
 }
 
+function normalizeText(str) {
+  return String(str || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
 function fmt(n) {
   return CURRENCY + Math.round(Number(n) || 0).toLocaleString("es-AR");
 }
@@ -1015,9 +1138,96 @@ function showToast(msg) {
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(showToast._timer);
-  showToast._timer = setTimeout(() => t.classList.remove("show"), 2000);
+  showToast._timer = setTimeout(() => t.classList.remove("show"), 2100);
 }
 
+// ===== PRECIO POR KG / L / UNIDAD & AHORRO =====
+function parseSingleWV(text) {
+  const s = String(text || "").toLowerCase().replace(",", ".");
+  let m = s.match(/(\d+(?:\.\d+)?)\s*k(?:g|ilo|ilos)?\b/);
+  if (m) return { type: "kg", amount: parseFloat(m[1]), suffix: "kg" };
+  m = s.match(/(\d+(?:\.\d+)?)\s*g(?:r|rs|ramos)?\b/);
+  if (m) return { type: "kg", amount: parseFloat(m[1]) / 1000, suffix: "kg" };
+  m = s.match(/(\d+(?:\.\d+)?)\s*(?:l|lt|lts|litro|litros)\b/);
+  if (m) return { type: "L", amount: parseFloat(m[1]), suffix: "L" };
+  m = s.match(/(\d+(?:\.\d+)?)\s*(?:ml|cc)\b/);
+  if (m) return { type: "L", amount: parseFloat(m[1]) / 1000, suffix: "L" };
+  return null;
+}
+
+function parsePackMult(label) {
+  const s = String(label || "").toLowerCase().trim();
+  let m = s.match(/(?:pack|caja|bulto|bolsa|display)?\s*x\s*(\d+)\b/);
+  if (m) return parseInt(m[1], 10);
+  m = s.match(/^(\d+)\s*(?:frascos?|unidades?|un\.?|paquetes?|potes?|botellas?|cajas?|sobres?|latas?|bolsas?)\b/);
+  if (m) return parseInt(m[1], 10);
+  if (/\b(?:frasco|unidad|paquete|pote|botella|caja|sobre|lata)\b/.test(s)) return 1;
+  return null;
+}
+
+function parseMeasure(label, productName) {
+  const mult = parsePackMult(label);
+  const direct = parseSingleWV(label);
+  if (direct) {
+    const qty = mult && mult > 1 ? mult : 1;
+    return { type: direct.type, amount: direct.amount * qty, suffix: direct.suffix, packCount: qty > 1 ? qty : null };
+  }
+  if (mult) {
+    const fromName = parseSingleWV(productName);
+    if (fromName) {
+      return { type: fromName.type, amount: fromName.amount * mult, suffix: fromName.suffix, packCount: mult > 1 ? mult : null };
+    }
+    return { type: "un", amount: mult, suffix: "u", packCount: mult > 1 ? mult : null };
+  }
+  return null;
+}
+
+function getUnitInfo(p, size, finalPrice) {
+  const m = parseMeasure(size, p.name);
+  if (!m || !m.amount || !(finalPrice > 0)) return null;
+  const unitPrice = finalPrice / m.amount;
+  const mainText = `${fmt(unitPrice)} / ${m.suffix}`;
+  const fullText = m.packCount
+    ? `${fmt(finalPrice / m.packCount)} c/u · ${mainText}`
+    : mainText;
+  return { ...m, unitPrice, mainText, fullText };
+}
+
+function getSizeSavingsMap(p) {
+  const sizes = getAvailableSizes(p);
+  const byType = {};
+  sizes.forEach(s => {
+    const finalPrice = getOfferPrice(p, p.prices[s]);
+    const info = getUnitInfo(p, s, finalPrice);
+    if (!info) return;
+    if (!byType[info.type]) byType[info.type] = [];
+    byType[info.type].push({ size: s, amount: info.amount, unitPrice: info.unitPrice });
+  });
+  const savings = {};
+  Object.values(byType).forEach(list => {
+    if (list.length < 2) return;
+    list.sort((a, b) => a.amount - b.amount);
+    const baseline = list[0].unitPrice;
+    list.slice(1).forEach(item => {
+      if (baseline > 0 && item.unitPrice < baseline) {
+        const pct = Math.round(((baseline - item.unitPrice) / baseline) * 100);
+        if (pct >= 3) savings[item.size] = pct;
+      }
+    });
+  });
+  return savings;
+}
+
+function getCardUnitSummary(p) {
+  const sizes = getAvailableSizes(p);
+  const infos = sizes.map(s => getUnitInfo(p, s, getOfferPrice(p, p.prices[s]))).filter(Boolean);
+  if (!infos.length) return "";
+  if (sizes.length === 1) return infos[0].mainText;
+  const best = infos.reduce((min, cur) => (cur.unitPrice < min.unitPrice ? cur : min), infos[0]);
+  return `Desde ${best.mainText}`;
+}
+
+// ===== PERSISTENCIA =====
 function saveCart() {
   try { localStorage.setItem("nogaletto_cart_v2", JSON.stringify(cart)); } catch (e) {}
 }
@@ -1035,6 +1245,73 @@ function loadCart() {
       }
     });
   } catch (e) { cart = {}; }
+}
+
+function saveLastOrder() {
+  try {
+    const items = Object.values(cart);
+    if (items.length) {
+      localStorage.setItem("nogaletto_last_order_v1", JSON.stringify({ items, savedAt: Date.now() }));
+    }
+  } catch (e) {}
+}
+
+function getValidLastOrderItems() {
+  try {
+    const raw = JSON.parse(localStorage.getItem("nogaletto_last_order_v1") || "null");
+    if (!raw || !Array.isArray(raw.items)) return [];
+    return raw.items.filter(item => {
+      const p = PRODUCTS.find(x => x.id === item.id && isOrderable(x));
+      return p && p.prices && Number(p.prices[item.size]) > 0 && item.qty > 0;
+    });
+  } catch (e) { return []; }
+}
+
+function renderRepeatOrderBar() {
+  const bar = document.getElementById("repeatOrderBar");
+  const hasCart = Object.keys(cart).length > 0;
+  if (repeatBarDismissed || hasCart) {
+    bar.classList.remove("visible");
+    return;
+  }
+  const validItems = getValidLastOrderItems();
+  if (!validItems.length) {
+    bar.classList.remove("visible");
+    return;
+  }
+  const names = validItems.map(it => {
+    const p = PRODUCTS.find(x => x.id === it.id);
+    return p ? `${it.qty}× ${p.name} (${it.size})` : "";
+  }).filter(Boolean).join(" · ");
+  document.getElementById("repeatOrderSub").textContent = names;
+  bar.classList.add("visible");
+}
+
+function repeatLastOrder() {
+  const raw = (() => {
+    try { return JSON.parse(localStorage.getItem("nogaletto_last_order_v1") || "null"); } catch (e) { return null; }
+  })();
+  const validItems = getValidLastOrderItems();
+  if (!validItems.length) {
+    showToast("Los productos de tu último pedido no tienen stock hoy");
+    return;
+  }
+  validItems.forEach(it => {
+    const key = `${it.id}__${it.size}`;
+    cart[key] = { id: it.id, size: it.size, qty: it.qty };
+    syncCardAction(it.id);
+  });
+  saveCart();
+  renderRepeatOrderBar();
+  updateBottomBar(true);
+  openCart();
+  const omitted = (raw && raw.items ? raw.items.length : validItems.length) - validItems.length;
+  showToast(omitted > 0 ? `Cargado (${omitted} producto(s) sin stock hoy)` : "Último pedido cargado ✓");
+}
+
+function dismissRepeatBar() {
+  repeatBarDismissed = true;
+  renderRepeatOrderBar();
 }
 
 function saveCustomer() {
@@ -1057,6 +1334,7 @@ function loadCustomer() {
   } catch (e) {}
 }
 
+// ===== HELPERS DE PRODUCTO =====
 function getProductImages(p) {
   const imgs = (p.images || []).filter(Boolean);
   if (imgs.length) return imgs;
@@ -1091,6 +1369,7 @@ function getStockInfo(p) {
 }
 
 function isOrderable(p) {
+  if (p.visible === false) return false;
   const st = getStockInfo(p);
   return st.status !== "out" && st.status !== "incoming" && getAvailableSizes(p).length > 0;
 }
@@ -1119,6 +1398,19 @@ function getCartStats() {
 
 function getProductCartQty(productId) {
   return Object.values(cart).filter(i => i.id === productId).reduce((a, i) => a + i.qty, 0);
+}
+
+function matchesSearch(p, rawTerm) {
+  if (!rawTerm) return true;
+  const cat = CATEGORIES.find(c => c.id === p.cat);
+  const haystack = normalizeText(`${p.name} ${p.description || ""} ${cat ? cat.name : ""}`);
+  const tokens = normalizeText(rawTerm).split(/\s+/).filter(Boolean);
+  return tokens.every(tok => {
+    if (haystack.includes(tok)) return true;
+    if (tok.length >= 4 && tok.endsWith("es") && haystack.includes(tok.slice(0, -2))) return true;
+    if (tok.length >= 4 && tok.endsWith("s") && haystack.includes(tok.slice(0, -1))) return true;
+    return false;
+  });
 }
 
 function renderHeaderMeta() {
@@ -1170,6 +1462,7 @@ function renderPromoStrip() {
     const finalPrice = getOfferPrice(p, base);
     const img = getProductImages(p)[0] || "";
     const isInc = p.stockIncoming;
+    const unitHint = getCardUnitSummary(p);
 
     return `
       <div class="promo-card" onclick="openProductModal(${p.id})">
@@ -1183,6 +1476,7 @@ function renderPromoStrip() {
             ${!isInc && p.onOffer ? `<del>${fmt(base)}</del>` : ""}
             <span>${fmt(finalPrice)}</span>
           </div>
+          ${unitHint ? `<div class="promo-unit">${escapeHtml(unitHint)}</div>` : ""}
         </div>
       </div>`;
   }).join("");
@@ -1235,6 +1529,7 @@ function buildProductCardHTML(p) {
   const cheapestSize = sortedByPrice[0];
   const basePrice = Number(p.prices[cheapestSize]);
   const finalPrice = getOfferPrice(p, basePrice);
+  const unitHint = getCardUnitSummary(p);
 
   const badges = [];
   if (orderable && p.onOffer && p.offerPercent) badges.push(`<span class="badge badge-offer">-${p.offerPercent}% OFF</span>`);
@@ -1254,10 +1549,13 @@ function buildProductCardHTML(p) {
           ${p.description ? `<div class="p-desc">${escapeHtml(p.description)}</div>` : ""}
           <div class="p-sizes-hint">${escapeHtml(sizesSummary)}</div>
         </div>
-        <div class="p-price-row">
-          ${sizes.length > 1 ? `<span class="p-price-prefix">Desde</span>` : ""}
-          <span class="p-price ${p.onOffer && p.offerPercent ? "offer" : ""}">${fmt(finalPrice)}</span>
-          ${p.onOffer && p.offerPercent ? `<span class="p-price-old">${fmt(basePrice)}</span>` : ""}
+        <div>
+          <div class="p-price-row">
+            ${sizes.length > 1 ? `<span class="p-price-prefix">Desde</span>` : ""}
+            <span class="p-price ${p.onOffer && p.offerPercent ? "offer" : ""}">${fmt(finalPrice)}</span>
+            ${p.onOffer && p.offerPercent ? `<span class="p-price-old">${fmt(basePrice)}</span>` : ""}
+          </div>
+          ${unitHint ? `<div class="p-unit-price">${escapeHtml(unitHint)}</div>` : ""}
         </div>
       </div>
       <div class="p-media">
@@ -1273,13 +1571,10 @@ function buildProductCardHTML(p) {
 
 function renderCatalog() {
   const container = document.getElementById("catalogContainer");
-  const term = (document.getElementById("storeSearch").value || "").trim().toLowerCase();
+  const term = (document.getElementById("storeSearch").value || "").trim();
   document.getElementById("promoBlock").style.display = term ? "none" : (document.getElementById("promoStrip").children.length ? "block" : "none");
 
-  const visible = PRODUCTS.filter(p => p.visible !== false && getAvailableSizes(p).length > 0).filter(p => {
-    if (!term) return true;
-    return p.name.toLowerCase().includes(term) || (p.description || "").toLowerCase().includes(term);
-  });
+  const visible = PRODUCTS.filter(p => p.visible !== false && getAvailableSizes(p).length > 0 && matchesSearch(p, term));
 
   let html = "";
   CATEGORIES.forEach(cat => {
@@ -1346,7 +1641,15 @@ function addToCart(productId, size, qty) {
   if (cart[key].qty <= 0) delete cart[key];
   saveCart();
   syncCardAction(productId);
+  renderRepeatOrderBar();
   updateBottomBar(true);
+}
+
+function addUpsellItem(productId, size) {
+  addToCart(productId, size, 1);
+  const p = PRODUCTS.find(x => x.id === productId);
+  if (p) showToast(`Sumado: ${p.name} (${size})`);
+  renderCartDrawer();
 }
 
 function changeCartQty(key, delta) {
@@ -1357,6 +1660,7 @@ function changeCartQty(key, delta) {
   if (item.qty <= 0) delete cart[key];
   saveCart();
   syncCardAction(productId);
+  renderRepeatOrderBar();
   updateBottomBar(false);
   if (document.getElementById("cartSheet").classList.contains("open")) renderCartDrawer();
 }
@@ -1367,6 +1671,7 @@ function clearCart() {
   cart = {};
   saveCart();
   affectedIds.forEach(syncCardAction);
+  renderRepeatOrderBar();
   updateBottomBar(false);
   renderCartDrawer();
 }
@@ -1439,6 +1744,7 @@ function renderProductModal() {
   if (!p) return;
   const images = getProductImages(p);
   const sizes = getAvailableSizes(p);
+  const savingsMap = getSizeSavingsMap(p);
   const st = getStockInfo(p);
   const orderable = isOrderable(p);
   const safeSizeIdx = Math.min(modalState.sizeIdx, Math.max(0, sizes.length - 1));
@@ -1478,14 +1784,20 @@ function renderProductModal() {
   const sizesHtml = sizes.map((s, idx) => {
     const b = Number(p.prices[s]);
     const f = getOfferPrice(p, b);
+    const uInfo = getUnitInfo(p, s, f);
+    const savePct = savingsMap[s];
     return `
       <div class="size-row ${idx === safeSizeIdx ? "active" : ""}" onclick="selectModalSize(${idx})">
         <div class="size-row-left">
           <span class="size-radio"></span>
           <span>${escapeHtml(s)}</span>
+          ${savePct ? `<span class="badge badge-save">Ahorrás ${savePct}%</span>` : ""}
         </div>
-        <div class="size-row-price">
-          ${p.onOffer && p.offerPercent ? `<del>${fmt(b)}</del><span class="offer-val">${fmt(f)}</span>` : fmt(f)}
+        <div class="size-row-right">
+          <div class="size-row-price">
+            ${p.onOffer && p.offerPercent ? `<del>${fmt(b)}</del><span class="offer-val">${fmt(f)}</span>` : fmt(f)}
+          </div>
+          ${uInfo ? `<div class="size-unit-sub">${escapeHtml(uInfo.fullText)}</div>` : ""}
         </div>
       </div>`;
   }).join("");
@@ -1561,7 +1873,32 @@ function confirmModalAdd() {
   showToast(`Sumado: ${modalState.qty} × ${p.name} (${size})`);
 }
 
-// ===== CARRITO / CHECKOUT =====
+// ===== CARRITO / CHECKOUT + SUGERENCIAS ENVÍO GRATIS =====
+function getFreeShippingUpsells(missing) {
+  const inCartIds = new Set(Object.values(cart).map(i => i.id));
+  const candidates = [];
+  PRODUCTS.forEach(p => {
+    if (!isOrderable(p) || p.cat === "mayorista" || inCartIds.has(p.id)) return;
+    const sizes = getAvailableSizes(p);
+    let bestSize = null;
+    let bestScore = Infinity;
+    let bestPrice = 0;
+    sizes.forEach(s => {
+      const price = getOfferPrice(p, p.prices[s]);
+      // Prefer presentations that reach or get close to missing without being overly expensive
+      const diff = price >= missing ? (price - missing) * 0.9 : (missing - price) * 1.25;
+      if (price <= Math.max(missing * 2.2, 12000) && diff < bestScore) {
+        bestScore = diff;
+        bestSize = s;
+        bestPrice = price;
+      }
+    });
+    if (bestSize) candidates.push({ product: p, size: bestSize, price: bestPrice, score: bestScore });
+  });
+  candidates.sort((a, b) => a.score - b.score);
+  return candidates.slice(0, 4);
+}
+
 function openCart() {
   if (!SITE_CONFIG.pickupEnabled) customer.deliveryMode = "delivery";
   renderCartDrawer();
@@ -1610,6 +1947,32 @@ function renderCartDrawer() {
   if (!pickupEnabled) customer.deliveryMode = "delivery";
 
   const threshold = Number(SITE_CONFIG.freeShippingThreshold) || 0;
+  let upsellHtml = "";
+  if (customer.deliveryMode === "delivery" && !hasWholesale && threshold > 0 && total < threshold) {
+    const missing = threshold - total;
+    const suggestions = getFreeShippingUpsells(missing);
+    if (suggestions.length) {
+      upsellHtml = `
+        <div class="upsell-box">
+          <div class="upsell-title">✨ Te faltan ${fmt(missing)} para envío gratis — sumá en 1 toque:</div>
+          <div class="upsell-strip">
+            ${suggestions.map(sg => {
+              const img = getProductImages(sg.product)[0] || "";
+              return `
+                <div class="upsell-item">
+                  <div class="upsell-thumb">${img ? `<img src="${escapeHtml(img)}" alt="" onerror="this.remove()">` : escapeHtml(sg.product.emoji || "🌰")}</div>
+                  <div class="upsell-info">
+                    <div class="upsell-name">${escapeHtml(sg.product.name)}</div>
+                    <div class="upsell-meta">${escapeHtml(sg.size)} · <strong>${fmt(sg.price)}</strong></div>
+                  </div>
+                  <button class="upsell-add" data-id="${sg.product.id}" data-size="${escapeHtml(sg.size)}" onclick="addUpsellItem(Number(this.dataset.id), this.dataset.size)" aria-label="Agregar">+</button>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>`;
+    }
+  }
+
   let deliveryInfoHtml = "";
   if (customer.deliveryMode === "delivery") {
     let shipNote = "";
@@ -1648,6 +2011,7 @@ function renderCartDrawer() {
 
   body.innerHTML = `
     <div class="cart-list">${itemsHtml}</div>
+    ${upsellHtml}
 
     <div class="checkout-block">
       <h3>${pickupEnabled ? "¿Cómo recibís tu pedido?" : "Datos de envío"}</h3>
@@ -1716,6 +2080,8 @@ function sendWhatsApp() {
   }
 
   saveCustomer();
+  saveLastOrder();
+
   const threshold = Number(SITE_CONFIG.freeShippingThreshold) || 0;
   const freeShip = !hasWholesale && customer.deliveryMode === "delivery" && threshold > 0 && total >= threshold;
   const localCode = (customer.localCode || "").trim().toUpperCase();
@@ -1845,6 +2211,7 @@ async function init() {
 
   renderHeaderMeta();
   loadCart();
+  renderRepeatOrderBar();
   renderPromoStrip();
   renderCategoryBar();
   renderCatalog();

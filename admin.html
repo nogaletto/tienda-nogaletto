@@ -32,9 +32,24 @@
 
   .alert {
     background:#fff3cd; border:1.5px solid var(--amber); border-radius:10px;
-    padding:12px 16px; font-size:0.85rem; margin-bottom:15px; line-height:1.5;
+    padding:12px 16px; font-size:0.85rem; margin-bottom:14px; line-height:1.5;
   }
-  
+  .crossed-alert {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: #fdeceb;
+    border: 1.5px solid var(--red);
+    color: #8c2318;
+    border-radius: 10px;
+    padding: 11px 15px;
+    font-size: 0.84rem;
+    margin-bottom: 14px;
+  }
+  .crossed-alert.visible { display: flex; }
+
   .github-panel {
     background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px;
     padding: 12px; margin-bottom: 16px; display: flex; flex-direction: column; gap: 10px;
@@ -108,18 +123,41 @@
   th { background:var(--sand); text-align:left; padding:10px 10px; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.5px; color:var(--bark2); }
   td { padding:10px 10px; border-bottom:1px solid var(--sand); font-size:0.83rem; vertical-align:top; }
   tr.hidden-row { opacity:0.58; }
+  tr.crossed-row { background: #fff7f7; }
   tr:hover { background:#fffdf8; }
 
-  .prices-cell { display:flex; gap:6px; flex-wrap:wrap; }
+  .prices-cell { display:flex; gap:7px; flex-wrap:wrap; align-items:flex-start; }
   .price-group { display:flex; flex-direction:column; align-items:center; gap:2px; }
   .price-group label { font-size:0.62rem; color:#888; text-transform:uppercase; letter-spacing:0.4px; font-weight:bold; }
 
   .price-input {
-    width:68px; padding:5px 6px; border:1.5px solid var(--sand2); border-radius:6px; font-size:0.78rem;
+    width:72px; padding:5px 6px; border:1.5px solid var(--sand2); border-radius:6px; font-size:0.78rem;
     font-family:'DM Sans',sans-serif; text-align:center;
   }
   .price-input.kg-master { border-color:var(--amber); background-color:#fffbeb; font-weight:bold; color:var(--bark); }
+  .price-input.crossed { border-color: var(--red); background: #fdeceb; color: var(--red); font-weight: 700; }
   .price-input:focus { border-color:var(--amber); outline:none; box-shadow: 0 0 0 2px rgba(212,133,10,0.2); }
+
+  .unit-hint {
+    font-size: 0.65rem;
+    color: #6b5d4f;
+    white-space: nowrap;
+    line-height: 1.2;
+    text-align: center;
+  }
+  .unit-hint.crossed {
+    color: #fff;
+    background: var(--red);
+    padding: 1px 5px;
+    border-radius: 5px;
+    font-weight: 700;
+  }
+  .unit-hint-offer {
+    font-size: 0.62rem;
+    color: var(--green);
+    font-weight: 700;
+    white-space: nowrap;
+  }
 
   .toggle { position:relative; display:inline-block; width:42px; height:22px; cursor:pointer; }
   .toggle input { opacity:0; width:0; height:0; }
@@ -152,7 +190,7 @@
   .copy-link-btn:hover { background: var(--sand2); }
 
   .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .table-scroll table { min-width: 1180px; }
+  .table-scroll table { min-width: 1200px; }
 
   @media (max-width: 1000px) {
     .container { padding:12px; }
@@ -165,7 +203,7 @@
 <header>
   <div>
     <h1>🌰 Nogaletto — Panel Admin</h1>
-    <p>Gestión de catálogo, precios, envíos, Mercado Libre Full y páginas SEO automáticas</p>
+    <p>Gestión de catálogo, comparador $/kg en vivo, envíos, Mercado Libre Full y páginas SEO automáticas</p>
   </div>
 </header>
 
@@ -182,7 +220,12 @@
   </details>
 
   <div class="alert">
-    🔄 <strong>Automatización Activa:</strong> Al tocar <em>"Guardar Cambios en la Web"</em>, GitHub actualiza tu tienda, regenera todas las fichas de producto <code>/p/.../</code> y actualiza <code>sitemap.xml</code> automáticamente en ~1 minuto.
+    🔄 <strong>Automatización Activa:</strong> Debajo de cada precio ves el valor por <strong>kg / L / u</strong> en tiempo real. Si una presentación más grande queda más cara por kilo que una más chica, el panel te avisa en rojo automáticamente.
+  </div>
+
+  <div class="crossed-alert" id="crossedAlert">
+    <span id="crossedAlertText"></span>
+    <button class="btn danger" id="crossedFilterBtn" onclick="toggleCrossedFilter()">🔍 Ver solo con precios cruzados</button>
   </div>
 
   <div class="config-panel">
@@ -239,7 +282,7 @@
     </div>
   </div>
 
-  <input class="search" id="search" placeholder="🔍 Buscar producto por nombre, slug o descripción..." onkeyup="renderTable()">
+  <input class="search" id="search" placeholder="🔍 Buscar producto por nombre, slug o descripción (sin necesidad de tildes)..." onkeyup="renderTable()">
 
   <div class="toolbar">
     <button class="btn cloud-save" onclick="saveDirectToGitHub()">🚀 Guardar Cambios en la Web</button>
@@ -274,13 +317,13 @@
   <table>
     <thead>
       <tr>
-        <th style="width: 20%;">Producto / URL (Slug)</th>
+        <th style="width: 19%;">Producto / URL (Slug)</th>
         <th style="width: 10%;">Categoría</th>
         <th style="width: 6%;">Visible</th>
         <th style="width: 10%;">Stock</th>
         <th style="width: 7%;">Oferta</th>
-        <th style="width: 21%;">Precios por presentación</th>
-        <th style="width: 11%;">Fotos + Link ML Full</th>
+        <th style="width: 23%;">Precios por presentación (con $/kg en vivo)</th>
+        <th style="width: 10%;">Fotos + Link ML Full</th>
         <th style="width: 8%;">Descripción</th>
         <th style="width: 7%;">Nutrición</th>
         <th style="width: 4%;">Acc.</th>
@@ -298,6 +341,8 @@
 <script>
 const SITE_ORIGIN = "https://nogaletto.ar";
 let CAT_NAMES = {};
+let onlyCrossedFilter = false;
+
 function rebuildCatNames() {
   CAT_NAMES = {};
   categories.forEach(c => { CAT_NAMES[c.id] = c.name; });
@@ -335,6 +380,112 @@ let siteConfig = {
 };
 let categories = JSON.parse(JSON.stringify(DEFAULT_CATEGORIES));
 let pkgCosts = loadPkgCosts();
+
+function normalizeText(str) {
+  return String(str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+function fmt(n) {
+  return '$' + Math.round(Number(n) || 0).toLocaleString('es-AR');
+}
+
+// ===== PARSER DE $/KG, $/L Y PRECIOS CRUZADOS =====
+function parseSingleWV(text) {
+  const s = String(text || '').toLowerCase().replace(',', '.');
+  let m = s.match(/(\d+(?:\.\d+)?)\s*k(?:g|ilo|ilos)?\b/);
+  if (m) return { type: 'kg', amount: parseFloat(m[1]), suffix: 'kg' };
+  m = s.match(/(\d+(?:\.\d+)?)\s*g(?:r|rs|ramos)?\b/);
+  if (m) return { type: 'kg', amount: parseFloat(m[1]) / 1000, suffix: 'kg' };
+  m = s.match(/(\d+(?:\.\d+)?)\s*(?:l|lt|lts|litro|litros)\b/);
+  if (m) return { type: 'L', amount: parseFloat(m[1]), suffix: 'L' };
+  m = s.match(/(\d+(?:\.\d+)?)\s*(?:ml|cc)\b/);
+  if (m) return { type: 'L', amount: parseFloat(m[1]) / 1000, suffix: 'L' };
+  return null;
+}
+
+function parsePackMult(label) {
+  const s = String(label || '').toLowerCase().trim();
+  let m = s.match(/(?:pack|caja|bulto|bolsa|display)?\s*x\s*(\d+)\b/);
+  if (m) return parseInt(m[1], 10);
+  m = s.match(/^(\d+)\s*(?:frascos?|unidades?|un\.?|paquetes?|potes?|botellas?|cajas?|sobres?|latas?|bolsas?)\b/);
+  if (m) return parseInt(m[1], 10);
+  if (/\b(?:frasco|unidad|paquete|pote|botella|caja|sobre|lata)\b/.test(s)) return 1;
+  return null;
+}
+
+function parseMeasure(label, productName) {
+  const mult = parsePackMult(label);
+  const direct = parseSingleWV(label);
+  if (direct) {
+    const qty = mult && mult > 1 ? mult : 1;
+    return { type: direct.type, amount: direct.amount * qty, suffix: direct.suffix, packCount: qty > 1 ? qty : null };
+  }
+  if (mult) {
+    const fromName = parseSingleWV(productName);
+    if (fromName) {
+      return { type: fromName.type, amount: fromName.amount * mult, suffix: fromName.suffix, packCount: mult > 1 ? mult : null };
+    }
+    return { type: 'un', amount: mult, suffix: 'u', packCount: mult > 1 ? mult : null };
+  }
+  return null;
+}
+
+function analyzeProductPricing(p) {
+  const unitByKey = {};
+  const crossedKeys = new Set();
+  const byType = {};
+
+  Object.entries(p.prices || {}).forEach(([k, v]) => {
+    const num = Number(v);
+    if (!(num > 0)) return;
+    const m = parseMeasure(k, p.name);
+    if (!m || !m.amount) return;
+    const baseUnit = num / m.amount;
+    const finalNum = getOfferPrice(p, num);
+    const finalUnit = finalNum / m.amount;
+    unitByKey[k] = { ...m, baseUnit, finalUnit };
+    if (!byType[m.type]) byType[m.type] = [];
+    byType[m.type].push({ key: k, amount: m.amount, unitPrice: baseUnit });
+  });
+
+  Object.values(byType).forEach(list => {
+    if (list.length < 2) return;
+    list.sort((a, b) => a.amount - b.amount);
+    let bestSoFar = list[0].unitPrice;
+    let prevAmt = list[0].amount;
+    for (let i = 1; i < list.length; i++) {
+      const cur = list[i];
+      if (cur.amount > prevAmt && cur.unitPrice > bestSoFar * 1.005) {
+        crossedKeys.add(cur.key);
+      }
+      if (cur.unitPrice < bestSoFar) bestSoFar = cur.unitPrice;
+      prevAmt = cur.amount;
+    }
+  });
+
+  return { unitByKey, crossedKeys };
+}
+
+function updateCrossedBanner() {
+  const crossedProducts = state.filter(p => analyzeProductPricing(p).crossedKeys.size > 0);
+  const box = document.getElementById('crossedAlert');
+  const text = document.getElementById('crossedAlertText');
+  const btn = document.getElementById('crossedFilterBtn');
+
+  if (!crossedProducts.length) {
+    onlyCrossedFilter = false;
+    box.classList.remove('visible');
+    return;
+  }
+  const visCount = crossedProducts.filter(p => p.visible).length;
+  text.innerHTML = `⚠️ <strong>${crossedProducts.length} producto(s)</strong> (${visCount} visible(s)) tienen una presentación grande más cara por kg/L que una más chica: <em>${crossedProducts.map(p => escapeHtml(p.name)).join(', ')}</em>.`;
+  btn.textContent = onlyCrossedFilter ? '↺ Mostrar todos los productos' : '🔍 Ver solo con precios cruzados';
+  box.classList.add('visible');
+}
+
+function toggleCrossedFilter() {
+  onlyCrossedFilter = !onlyCrossedFilter;
+  renderTable();
+}
 
 function saveDraftLocal() {
   try {
@@ -413,7 +564,7 @@ async function loadProductsFromRepo() {
     renderTable();
   } catch (err) {
     console.error('Error cargando products.json:', err);
-    showGlobalMessage('❌ No se pudo cargar products.json. Abrí el admin desde https://nogaletto.ar/admin.html (no con doble clic local).', true);
+    showGlobalMessage('❌ No se pudo cargar products.json. Abrí el admin desde https://nogaletto.ar/admin.html.', true);
   }
 }
 
@@ -633,21 +784,37 @@ function copyProductUrl(id) {
   }).catch(() => alert(url));
 }
 
+function buildUnitHintHtml(p, key, analysis) {
+  const info = analysis.unitByKey[key];
+  if (!info) return '';
+  const isCrossed = analysis.crossedKeys.has(key);
+  const baseStr = `${fmt(info.baseUnit)}/${info.suffix}`;
+  const offerStr = (p.onOffer && p.offerPercent) ? `<div class="unit-hint-offer">OFF: ${fmt(info.finalUnit)}/${info.suffix}</div>` : '';
+  return `<div class="unit-hint ${isCrossed ? 'crossed' : ''}" title="${isCrossed ? 'Más caro por unidad que una presentación más chica' : 'Precio equivalente por unidad'}">${isCrossed ? '⚠️ ' : ''}${baseStr}</div>${offerStr}`;
+}
+
 function renderTable() {
   renderCategoryManager();
-  const filter = document.getElementById('search').value.toLowerCase();
+  updateCrossedBanner();
+
+  const filter = normalizeText(document.getElementById('search').value.trim());
   const tbody = document.getElementById('tableBody');
   tbody.innerHTML = '';
 
   state.forEach((p) => {
-    if (filter && !(
-      p.name.toLowerCase().includes(filter) ||
-      (p.slug && p.slug.toLowerCase().includes(filter)) ||
-      (p.description && p.description.toLowerCase().includes(filter))
-    )) return;
+    const analysis = analyzeProductPricing(p);
+    if (onlyCrossedFilter && analysis.crossedKeys.size === 0) return;
+
+    if (filter) {
+      const hay = normalizeText(`${p.name} ${p.slug || ''} ${p.description || ''}`);
+      if (!hay.includes(filter)) return;
+    }
 
     const tr = document.createElement('tr');
-    if (!p.visible) tr.className = 'hidden-row';
+    const classes = [];
+    if (!p.visible) classes.push('hidden-row');
+    if (analysis.crossedKeys.size > 0) classes.push('crossed-row');
+    tr.className = classes.join(' ');
 
     const template = getTemplateForProduct(p);
     const templateLabels = template.map(t => t.label);
@@ -660,24 +827,30 @@ function renderTable() {
 
     const pricesHtml = template.map(entry => {
       const val = p.prices[entry.label];
+      const isCrossed = analysis.crossedKeys.has(entry.label);
       return `
         <div class="price-group">
           <label>${entry.label}</label>
-          <input class="price-input" type="number" value="${val || ''}" onchange="updatePriceField(${p.id}, '${entry.label}', this.value)">
+          <input class="price-input ${isCrossed ? 'crossed' : ''}" type="number" value="${val || ''}" onchange="updatePriceField(${p.id}, '${entry.label}', this.value)">
+          ${buildUnitHintHtml(p, entry.label, analysis)}
         </div>`;
     }).join('');
 
     const customKeys = Object.keys(p.prices).filter(k => !templateLabels.includes(k));
     const customHtml = customKeys.map(key => {
       const safeKey = key.replace(/'/g, "\\'");
+      const isCrossed = analysis.crossedKeys.has(key);
       return `
-        <div class="price-group custom-price" style="display:flex; flex-direction:row; align-items:center; gap:3px;">
-          <input class="small-input" type="text" value="${escapeHtml(key)}" style="width:76px;" onchange="renameCustomPrice(${p.id}, '${safeKey}', this.value)">
-          <input class="price-input" type="number" value="${p.prices[key] || ''}" onchange="updatePriceField(${p.id}, '${safeKey}', this.value)">
-          <button onclick="removeCustomPrice(${p.id}, '${safeKey}')" style="border:none;background:none;color:#C0392B;cursor:pointer;font-weight:bold;" title="Quitar">✕</button>
+        <div class="price-group custom-price">
+          <div style="display:flex; align-items:center; gap:3px;">
+            <input class="small-input" type="text" value="${escapeHtml(key)}" style="width:74px;" onchange="renameCustomPrice(${p.id}, '${safeKey}', this.value)">
+            <input class="price-input ${isCrossed ? 'crossed' : ''}" type="number" value="${p.prices[key] || ''}" onchange="updatePriceField(${p.id}, '${safeKey}', this.value)">
+            <button onclick="removeCustomPrice(${p.id}, '${safeKey}')" style="border:none;background:none;color:#C0392B;cursor:pointer;font-weight:bold;" title="Quitar">✕</button>
+          </div>
+          ${buildUnitHintHtml(p, key, analysis)}
         </div>`;
     }).join('');
-    const addCustomBtn = `<button class="btn secondary" style="padding:2px 8px;font-size:11px;align-self:flex-end;" onclick="addCustomPrice(${p.id})">+ presentación</button>`;
+    const addCustomBtn = `<button class="btn secondary" style="padding:3px 8px;font-size:11px;align-self:center;" onclick="addCustomPrice(${p.id})">+ presentación</button>`;
 
     const catOptions = categories.map(c => `<option value="${c.id}" ${c.id===p.cat ? 'selected' : ''}>${escapeHtml(c.name)}</option>`).join('');
     const stockEntries = p.stock || [];
@@ -731,7 +904,7 @@ function renderTable() {
       <td>${offerHtml}</td>
       <td><div class="prices-cell">${baseHtml}${pricesHtml}${customHtml}${addCustomBtn}</div></td>
       <td>
-        <div style="display:flex; flex-direction:column; gap:3px; min-width:140px;">
+        <div style="display:flex; flex-direction:column; gap:3px; min-width:136px;">
           <input class="small-input" type="text" placeholder="Foto portada (1:1)" value="${escapeHtml((p.images && p.images[0]) || p.img || '')}" onchange="updateImageSlot(${p.id}, 0, this.value)">
           <input class="small-input" type="text" placeholder="Foto 2 (opcional)" value="${escapeHtml((p.images && p.images[1]) || '')}" onchange="updateImageSlot(${p.id}, 1, this.value)">
           <input class="small-input" type="text" placeholder="Foto 3 (opcional)" value="${escapeHtml((p.images && p.images[2]) || '')}" onchange="updateImageSlot(${p.id}, 2, this.value)">
@@ -752,9 +925,9 @@ function updateName(id, val) {
   p.name = val.trim();
   if (!p.slug || p.slug.startsWith('nuevo-producto')) {
     p.slug = makeUniqueSlug(p.name, p.id);
-    renderTable();
   }
   saveState();
+  renderTable();
 }
 function updateSlug(id, val) {
   const p = state.find(p => p.id === id);

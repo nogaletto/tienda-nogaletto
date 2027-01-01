@@ -28,6 +28,55 @@ function fmt(n) {
   return "$" + Math.round(Number(n) || 0).toLocaleString("es-AR");
 }
 
+function parseSingleWV(text) {
+  const s = String(text || "").toLowerCase().replace(",", ".");
+  let m = s.match(/(\d+(?:\.\d+)?)\s*k(?:g|ilo|ilos)?\b/);
+  if (m) return { type: "kg", amount: parseFloat(m[1]), suffix: "kg" };
+  m = s.match(/(\d+(?:\.\d+)?)\s*g(?:r|rs|ramos)?\b/);
+  if (m) return { type: "kg", amount: parseFloat(m[1]) / 1000, suffix: "kg" };
+  m = s.match(/(\d+(?:\.\d+)?)\s*(?:l|lt|lts|litro|litros)\b/);
+  if (m) return { type: "L", amount: parseFloat(m[1]), suffix: "L" };
+  m = s.match(/(\d+(?:\.\d+)?)\s*(?:ml|cc)\b/);
+  if (m) return { type: "L", amount: parseFloat(m[1]) / 1000, suffix: "L" };
+  return null;
+}
+
+function parsePackMult(label) {
+  const s = String(label || "").toLowerCase().trim();
+  let m = s.match(/(?:pack|caja|bulto|bolsa|display)?\s*x\s*(\d+)\b/);
+  if (m) return parseInt(m[1], 10);
+  m = s.match(/^(\d+)\s*(?:frascos?|unidades?|un\.?|paquetes?|potes?|botellas?|cajas?|sobres?|latas?|bolsas?)\b/);
+  if (m) return parseInt(m[1], 10);
+  if (/\b(?:frasco|unidad|paquete|pote|botella|caja|sobre|lata)\b/.test(s)) return 1;
+  return null;
+}
+
+function parseMeasure(label, productName) {
+  const mult = parsePackMult(label);
+  const direct = parseSingleWV(label);
+  if (direct) {
+    const qty = mult && mult > 1 ? mult : 1;
+    return { type: direct.type, amount: direct.amount * qty, suffix: direct.suffix, packCount: qty > 1 ? qty : null };
+  }
+  if (mult) {
+    const fromName = parseSingleWV(productName);
+    if (fromName) {
+      return { type: fromName.type, amount: fromName.amount * mult, suffix: fromName.suffix, packCount: mult > 1 ? mult : null };
+    }
+    return { type: "un", amount: mult, suffix: "u", packCount: mult > 1 ? mult : null };
+  }
+  return null;
+}
+
+function getUnitInfo(p, size, finalPrice) {
+  const m = parseMeasure(size, p.name);
+  if (!m || !m.amount || !(finalPrice > 0)) return null;
+  const unitPrice = finalPrice / m.amount;
+  const mainText = `${fmt(unitPrice)} / ${m.suffix}`;
+  const fullText = m.packCount ? `${fmt(finalPrice / m.packCount)} c/u · ${mainText}` : mainText;
+  return { ...m, unitPrice, mainText, fullText };
+}
+
 function getImages(p) {
   const imgs = (p.images || []).filter(Boolean);
   if (imgs.length) return imgs;
@@ -46,6 +95,30 @@ function getOfferPrice(p, basePrice) {
   const num = Number(basePrice) || 0;
   if (!p.onOffer || !p.offerPercent) return num;
   return Math.round((num * (1 - p.offerPercent / 100)) / 10) * 10;
+}
+
+function getSizeSavingsMap(p) {
+  const sizes = getAvailableSizes(p);
+  const byType = {};
+  sizes.forEach(s => {
+    const u = getUnitInfo(p, s, getOfferPrice(p, p.prices[s]));
+    if (!u) return;
+    if (!byType[u.type]) byType[u.type] = [];
+    byType[u.type].push({ size: s, amount: u.amount, unitPrice: u.unitPrice });
+  });
+  const savings = {};
+  Object.values(byType).forEach(list => {
+    if (list.length < 2) return;
+    list.sort((a, b) => a.amount - b.amount);
+    const base = list[0].unitPrice;
+    list.slice(1).forEach(it => {
+      if (base > 0 && it.unitPrice < base) {
+        const pct = Math.round(((base - it.unitPrice) / base) * 100);
+        if (pct >= 3) savings[it.size] = pct;
+      }
+    });
+  });
+  return savings;
 }
 
 function getStockInfo(p, cfg) {
@@ -91,23 +164,9 @@ function buildJsonLd(p, cat, cfg, url) {
   };
   if (images.length) schema.image = images;
   if (finalPrices.length === 1) {
-    schema.offers = {
-      "@type": "Offer",
-      priceCurrency: "ARS",
-      price: lowPrice,
-      availability,
-      url
-    };
+    schema.offers = { "@type": "Offer", priceCurrency: "ARS", price: lowPrice, availability, url };
   } else if (finalPrices.length > 1) {
-    schema.offers = {
-      "@type": "AggregateOffer",
-      priceCurrency: "ARS",
-      lowPrice,
-      highPrice,
-      offerCount: finalPrices.length,
-      availability,
-      url
-    };
+    schema.offers = { "@type": "AggregateOffer", priceCurrency: "ARS", lowPrice, highPrice, offerCount: finalPrices.length, availability, url };
   }
   return JSON.stringify(schema).replace(/</g, "\\u003c");
 }
@@ -117,6 +176,7 @@ function buildProductHtml(p, cat, cfg, relatedProducts) {
   const canonicalUrl = `${SITE_URL}/p/${slug}/`;
   const images = getImages(p);
   const sizes = getAvailableSizes(p);
+  const savingsMap = getSizeSavingsMap(p);
   const st = getStockInfo(p, cfg);
   const orderable = isOrderable(p, cfg);
   const shouldIndex = (p.visible !== false) && (!cat || cat.seoIndex !== false) && sizes.length > 0;
@@ -152,10 +212,19 @@ function buildProductHtml(p, cat, cfg, relatedProducts) {
   const staticSizesHtml = sizes.map((s, idx) => {
     const b = Number(p.prices[s]);
     const f = getOfferPrice(p, b);
+    const u = getUnitInfo(p, s, f);
+    const savePct = savingsMap[s];
     return `
       <div class="size-row ${idx === 0 ? "active" : ""}" data-idx="${idx}" onclick="selectSize(${idx})">
-        <div class="size-row-left"><span class="size-radio"></span><span>${escapeHtml(s)}</span></div>
-        <div class="size-row-price">${p.onOffer && p.offerPercent ? `<del>${fmt(b)}</del><span class="offer-val">${fmt(f)}</span>` : fmt(f)}</div>
+        <div class="size-row-left">
+          <span class="size-radio"></span>
+          <span>${escapeHtml(s)}</span>
+          ${savePct ? `<span class="badge badge-save">Ahorrás ${savePct}%</span>` : ""}
+        </div>
+        <div class="size-row-right">
+          <div class="size-row-price">${p.onOffer && p.offerPercent ? `<del>${fmt(b)}</del><span class="offer-val">${fmt(f)}</span>` : fmt(f)}</div>
+          ${u ? `<div class="size-unit-sub">${escapeHtml(u.fullText)}</div>` : ""}
+        </div>
       </div>`;
   }).join("");
 
@@ -200,7 +269,6 @@ ${ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}">` : ""}
     display:inline-flex; align-items:center; gap:6px;
   }
   .back-btn:hover { background:rgba(255,255,255,0.2); }
-  .top-right { display:flex; align-items:center; gap:8px; }
   .share-btn {
     border:none; background:rgba(255,255,255,0.12); color:var(--sand);
     border-radius:50px; padding:8px 12px; font-family:inherit; font-size:0.82rem; font-weight:600; cursor:pointer;
@@ -229,18 +297,16 @@ ${ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}">` : ""}
   .g-dot { width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,0.55); cursor:pointer; }
   .g-dot.active { background:#fff; transform:scale(1.2); }
 
-  .info-card {
-    background:var(--surface); border:1px solid var(--border);
-    border-radius:18px; padding:18px;
-  }
+  .info-card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:18px; }
   .crumb { font-size:0.78rem; color:var(--muted); margin-bottom:8px; }
   .crumb a { color:var(--bark2); text-decoration:none; font-weight:600; }
   .badges { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; }
-  .badge { font-size:0.72rem; font-weight:700; padding:3px 8px; border-radius:6px; }
+  .badge { font-size:0.71rem; font-weight:700; padding:3px 8px; border-radius:6px; }
   .badge-offer { background:var(--red-bg); color:var(--red); }
   .badge-low { background:#FFF4E0; color:#B45309; }
   .badge-out { background:#EFEFEF; color:#666; }
   .badge-incoming { background:#E3F2FD; color:#1565C0; }
+  .badge-save { background:var(--green-bg); color:var(--green); font-size:0.68rem; }
 
   h1 { font-family:'Playfair Display',serif; font-size:1.55rem; line-height:1.18; margin-bottom:8px; color:var(--bark); }
   .desc { font-size:0.92rem; color:var(--muted); line-height:1.5; margin-bottom:14px; }
@@ -254,18 +320,20 @@ ${ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}">` : ""}
   .sec-label { font-size:0.78rem; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); margin-bottom:8px; }
   .size-options { display:flex; flex-direction:column; gap:8px; margin-bottom:14px; }
   .size-row {
-    display:flex; align-items:center; justify-content:space-between;
-    padding:12px 14px; background:var(--cream); border:1.5px solid var(--border);
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:11px 14px; background:var(--cream); border:1.5px solid var(--border);
     border-radius:12px; cursor:pointer;
   }
   .size-row.active { border-color:var(--amber); background:#FFFBF2; }
-  .size-row-left { display:flex; align-items:center; gap:10px; font-weight:600; font-size:0.94rem; }
-  .size-radio { width:18px; height:18px; border-radius:50%; border:2px solid var(--sand2); display:flex; align-items:center; justify-content:center; }
+  .size-row-left { display:flex; align-items:center; gap:9px; font-weight:600; font-size:0.94rem; flex-wrap:wrap; }
+  .size-radio { width:18px; height:18px; border-radius:50%; border:2px solid var(--sand2); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
   .size-row.active .size-radio { border-color:var(--amber); }
   .size-row.active .size-radio::after { content:''; width:10px; height:10px; border-radius:50%; background:var(--amber); }
+  .size-row-right { text-align:right; flex-shrink:0; }
   .size-row-price { font-weight:700; font-size:0.98rem; }
   .size-row-price del { font-weight:400; font-size:0.78rem; color:var(--muted); margin-right:6px; }
   .size-row-price .offer-val { color:var(--red); }
+  .size-unit-sub { font-size:0.71rem; color:var(--muted); margin-top:2px; }
 
   .buy-row { display:flex; gap:10px; align-items:center; }
   .qty-stepper { display:flex; align-items:center; background:var(--sand); border-radius:12px; height:48px; }
@@ -274,10 +342,18 @@ ${ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}">` : ""}
   .add-primary {
     flex:1; height:48px; border:none; border-radius:12px;
     background:var(--bark); color:var(--amber2); font-family:inherit;
-    font-size:0.96rem; font-weight:700; cursor:pointer;
+    font-size:0.95rem; font-weight:700; cursor:pointer;
     display:flex; align-items:center; justify-content:space-between; padding:0 16px;
   }
   .add-primary:hover { background:var(--bark2); }
+
+  .quick-wa-btn {
+    margin-top:10px; width:100%; height:44px; border:1.5px solid var(--wa);
+    border-radius:12px; background:var(--green-bg); color:var(--wa-dark);
+    font-family:inherit; font-size:0.9rem; font-weight:700; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .quick-wa-btn:hover { background:#d7f2db; }
 
   .ml-full-btn {
     margin-top:10px; display:flex; align-items:center; justify-content:center; gap:8px;
@@ -286,10 +362,7 @@ ${ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}">` : ""}
     font-weight:700; font-size:0.86rem; border:1px solid #E5CE00;
   }
 
-  .out-box {
-    background:#F7F3EC; border:1.5px dashed var(--sand2); border-radius:14px;
-    padding:14px; text-align:center;
-  }
+  .out-box { background:#F7F3EC; border:1.5px dashed var(--sand2); border-radius:14px; padding:14px; text-align:center; }
   .out-box p { font-size:0.9rem; color:var(--bark2); margin-bottom:10px; font-weight:600; }
   .wa-notify-btn {
     display:inline-flex; align-items:center; justify-content:center; gap:8px;
@@ -297,26 +370,19 @@ ${ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}">` : ""}
     color:#fff; text-decoration:none; font-weight:700; font-size:0.92rem;
   }
 
-  .continue-link {
-    display:block; text-align:center; margin-top:14px;
-    font-size:0.84rem; color:var(--bark2); font-weight:600; text-decoration:none;
-  }
+  .continue-link { display:block; text-align:center; margin-top:14px; font-size:0.84rem; color:var(--bark2); font-weight:600; text-decoration:none; }
 
-  /* RELATED */
   .related-sec { margin-top:30px; }
   .related-sec h2 { font-family:'Playfair Display',serif; font-size:1.18rem; margin-bottom:12px; }
   .rel-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:12px; }
-  .rel-card {
-    background:var(--surface); border:1px solid var(--border); border-radius:14px;
-    overflow:hidden; text-decoration:none; color:inherit; display:flex; flex-direction:column;
-  }
+  .rel-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; overflow:hidden; text-decoration:none; color:inherit; display:flex; flex-direction:column; }
   .rel-thumb { width:100%; aspect-ratio:1/1; background:var(--sand); display:flex; align-items:center; justify-content:center; font-size:2rem; overflow:hidden; }
   .rel-thumb img { width:100%; height:100%; object-fit:cover; }
   .rel-body { padding:9px 10px; display:flex; flex-direction:column; gap:4px; flex:1; }
   .rel-name { font-size:0.82rem; font-weight:700; line-height:1.22; }
   .rel-price { font-size:0.82rem; color:var(--amber); font-weight:700; margin-top:auto; }
 
-  /* BOTTOM CART BAR + DRAWER (IDENTICAL TO INDEX.HTML) */
+  /* BOTTOM BAR & DRAWER */
   .bottom-cart-wrap {
     position:fixed; left:0; right:0; bottom:0; z-index:120;
     padding:8px 14px calc(10px + env(safe-area-inset-bottom));
@@ -363,6 +429,18 @@ ${ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}">` : ""}
   .mini-stepper button { width:28px; height:32px; border:none; background:transparent; font-weight:700; cursor:pointer; }
   .mini-stepper span { min-width:20px; text-align:center; font-size:0.84rem; font-weight:700; }
 
+  .upsell-box { background:#FFFBF0; border:1px dashed var(--amber); border-radius:13px; padding:10px 11px; margin-bottom:12px; }
+  .upsell-title { font-size:0.78rem; font-weight:700; color:var(--bark2); margin-bottom:8px; }
+  .upsell-strip { display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; }
+  .upsell-strip::-webkit-scrollbar { display:none; }
+  .upsell-item { flex:0 0 176px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:7px; display:flex; align-items:center; gap:8px; }
+  .upsell-thumb { width:40px; height:40px; border-radius:7px; background:var(--sand); overflow:hidden; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .upsell-thumb img { width:100%; height:100%; object-fit:cover; }
+  .upsell-info { flex:1; min-width:0; }
+  .upsell-name { font-size:0.74rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .upsell-meta { font-size:0.7rem; color:var(--muted); }
+  .upsell-add { width:28px; height:28px; border-radius:50%; border:none; background:var(--bark); color:var(--amber2); font-size:1.1rem; font-weight:700; cursor:pointer; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+
   .checkout-block { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:13px; margin-bottom:12px; }
   .checkout-block h3 { font-size:0.84rem; font-weight:700; color:var(--bark2); margin-bottom:9px; }
   .segmented { display:grid; grid-template-columns:1fr 1fr; background:var(--sand); padding:4px; border-radius:11px; gap:4px; margin-bottom:10px; }
@@ -373,7 +451,6 @@ ${ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}">` : ""}
   .ship-note-box.ok { background:var(--green-bg); color:var(--green); font-weight:600; }
   .field { width:100%; padding:10px 12px; border:1.5px solid var(--border); border-radius:10px; font-family:inherit; font-size:0.9rem; background:var(--cream); outline:none; margin-bottom:8px; }
   .field:last-child { margin-bottom:0; }
-  .field.error { border-color:var(--red); background:#FFF5F5; }
   .alias-row { display:flex; align-items:center; justify-content:space-between; gap:8px; background:var(--sand); padding:9px 12px; border-radius:10px; font-size:0.84rem; margin-top:8px; }
   .copy-alias-btn { border:none; background:var(--bark); color:var(--amber2); border-radius:8px; padding:6px 10px; font-family:inherit; font-size:0.76rem; font-weight:700; cursor:pointer; }
   .cart-footer { padding:12px 16px calc(14px + env(safe-area-inset-bottom)); background:var(--surface); border-top:1px solid var(--border); }
@@ -393,9 +470,7 @@ ${ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}">` : ""}
 
 <header class="topbar">
   <a class="back-btn" href="/">← Ver todo el catálogo</a>
-  <div class="top-right">
-    <button class="share-btn" onclick="shareThisPage()">🔗 Compartir</button>
-  </div>
+  <button class="share-btn" onclick="shareThisPage()">🔗 Compartir</button>
 </header>
 
 <main class="wrap">
@@ -439,13 +514,14 @@ ${ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}">` : ""}
               <span id="addBtnTotal">${sizes.length ? fmt(getOfferPrice(p, p.prices[sizes[0]])) : ""}</span>
             </button>
           </div>
+          <button class="quick-wa-btn" onclick="quickOrderNow()">⚡ Pedir directo por WhatsApp</button>
         ` : `
           <div class="out-box">
             <p>${st.status === "incoming" ? "🚚 Este producto está en camino." : "Este producto está sin stock por el momento."}</p>
             <a class="wa-notify-btn" href="${waNotify}" target="_blank" rel="noopener">💬 Avisame por WhatsApp cuando ingrese</a>
           </div>
         `}
-        ${p.mlUrl ? `<a class="ml-full-btn" id="mlBtn" href="${escapeHtml(p.mlUrl)}" target="_blank" rel="noopener">⚡ Comprar con envío Full (Mercado Libre)</a>` : `<a class="ml-full-btn" id="mlBtn" style="display:none;" target="_blank" rel="noopener">⚡ Comprar con envío Full (Mercado Libre)</a>`}
+        ${p.mlUrl ? `<a class="ml-full-btn" id="mlBtn" href="${escapeHtml(p.mlUrl)}" target="_blank" rel="noopener">⚡ Comprar con envío Full (Mercado Libre)</a>` : ""}
       </div>
       <a class="continue-link" href="/">← Seguir viendo más productos de Nogaletto</a>
     </div>
@@ -511,6 +587,70 @@ function escapeHtml(s){ return String(s ?? "").replaceAll("&","&amp;").replaceAl
 function fmt(n){ return "$" + Math.round(Number(n) || 0).toLocaleString("es-AR"); }
 function showToast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("show"); clearTimeout(showToast._t); showToast._t=setTimeout(()=>t.classList.remove("show"),2000); }
 
+function parseSingleWV(text){
+  const s = String(text || "").toLowerCase().replace(",", ".");
+  let m = s.match(/(\\d+(?:\\.\\d+)?)\\s*k(?:g|ilo|ilos)?\\b/);
+  if(m) return { type:"kg", amount:parseFloat(m[1]), suffix:"kg" };
+  m = s.match(/(\\d+(?:\\.\\d+)?)\\s*g(?:r|rs|ramos)?\\b/);
+  if(m) return { type:"kg", amount:parseFloat(m[1])/1000, suffix:"kg" };
+  m = s.match(/(\\d+(?:\\.\\d+)?)\\s*(?:l|lt|lts|litro|litros)\\b/);
+  if(m) return { type:"L", amount:parseFloat(m[1]), suffix:"L" };
+  m = s.match(/(\\d+(?:\\.\\d+)?)\\s*(?:ml|cc)\\b/);
+  if(m) return { type:"L", amount:parseFloat(m[1])/1000, suffix:"L" };
+  return null;
+}
+function parsePackMult(label){
+  const s = String(label || "").toLowerCase().trim();
+  let m = s.match(/(?:pack|caja|bulto|bolsa|display)?\\s*x\\s*(\\d+)\\b/);
+  if(m) return parseInt(m[1], 10);
+  m = s.match(/^(\\d+)\\s*(?:frascos?|unidades?|un\\.?|paquetes?|potes?|botellas?|cajas?|sobres?|latas?|bolsas?)\\b/);
+  if(m) return parseInt(m[1], 10);
+  if(/\\b(?:frasco|unidad|paquete|pote|botella|caja|sobre|lata)\\b/.test(s)) return 1;
+  return null;
+}
+function parseMeasure(label, productName){
+  const mult = parsePackMult(label);
+  const direct = parseSingleWV(label);
+  if(direct){ const q = mult && mult > 1 ? mult : 1; return { type:direct.type, amount:direct.amount*q, suffix:direct.suffix, packCount:q>1?q:null }; }
+  if(mult){
+    const fn = parseSingleWV(productName);
+    if(fn) return { type:fn.type, amount:fn.amount*mult, suffix:fn.suffix, packCount:mult>1?mult:null };
+    return { type:"un", amount:mult, suffix:"u", packCount:mult>1?mult:null };
+  }
+  return null;
+}
+function getUnitInfo(p, size, finalPrice){
+  const m = parseMeasure(size, p.name);
+  if(!m || !m.amount || !(finalPrice > 0)) return null;
+  const up = finalPrice / m.amount;
+  const mainText = fmt(up) + " / " + m.suffix;
+  const fullText = m.packCount ? fmt(finalPrice / m.packCount) + " c/u · " + mainText : mainText;
+  return { ...m, unitPrice: up, mainText, fullText };
+}
+function getSizeSavingsMap(p){
+  const sizes = getSizes(p);
+  const byType = {};
+  sizes.forEach(s => {
+    const u = getUnitInfo(p, s, getOfferPrice(p, p.prices[s]));
+    if(!u) return;
+    if(!byType[u.type]) byType[u.type] = [];
+    byType[u.type].push({ size:s, amount:u.amount, unitPrice:u.unitPrice });
+  });
+  const map = {};
+  Object.values(byType).forEach(list => {
+    if(list.length < 2) return;
+    list.sort((a,b)=>a.amount - b.amount);
+    const base = list[0].unitPrice;
+    list.slice(1).forEach(it => {
+      if(base > 0 && it.unitPrice < base){
+        const pct = Math.round(((base - it.unitPrice)/base)*100);
+        if(pct >= 3) map[it.size] = pct;
+      }
+    });
+  });
+  return map;
+}
+
 function getImages(p){ const imgs=(p.images||[]).filter(Boolean); return imgs.length ? imgs : (p.img ? [p.img] : []); }
 function getSizes(p){
   if(!p.prices) return [];
@@ -555,6 +695,7 @@ function stepQty(d){ qty = Math.max(1, qty + d); renderLivePurchase(); }
 function renderLivePurchase(){
   const p = currentProduct;
   const sizes = getSizes(p);
+  const savings = getSizeSavingsMap(p);
   const orderable = isOrderable(p);
   const st = getStockInfo(p);
   const badges = [];
@@ -579,18 +720,22 @@ function renderLivePurchase(){
   const sizesHtml = sizes.map((s, idx) => {
     const b = Number(p.prices[s]);
     const f = getOfferPrice(p, b);
+    const u = getUnitInfo(p, s, f);
+    const sv = savings[s];
     return '<div class="size-row ' + (idx===selectedSizeIdx ? 'active' : '') + '" onclick="selectSize(' + idx + ')">' +
-      '<div class="size-row-left"><span class="size-radio"></span><span>' + escapeHtml(s) + '</span></div>' +
-      '<div class="size-row-price">' + (p.onOffer && p.offerPercent ? '<del>' + fmt(b) + '</del><span class="offer-val">' + fmt(f) + '</span>' : fmt(f)) + '</div></div>';
+      '<div class="size-row-left"><span class="size-radio"></span><span>' + escapeHtml(s) + '</span>' + (sv ? '<span class="badge badge-save">Ahorrás ' + sv + '%</span>' : '') + '</div>' +
+      '<div class="size-row-right"><div class="size-row-price">' + (p.onOffer && p.offerPercent ? '<del>' + fmt(b) + '</del><span class="offer-val">' + fmt(f) + '</span>' : fmt(f)) + '</div>' + (u ? '<div class="size-unit-sub">' + escapeHtml(u.fullText) + '</div>' : '') + '</div></div>';
   }).join("");
 
   zone.innerHTML = '<div class="sec-label">Elegí presentación</div><div class="size-options">' + sizesHtml + '</div>' +
     '<div class="buy-row"><div class="qty-stepper"><button onclick="stepQty(-1)">−</button><span>' + qty + '</span><button onclick="stepQty(1)">+</button></div>' +
     '<button class="add-primary" onclick="addCurrentToCart()"><span>Agregar al pedido</span><span>' + fmt(lineTotal) + '</span></button></div>' +
+    '<button class="quick-wa-btn" onclick="quickOrderNow()">⚡ Pedir directo por WhatsApp</button>' +
     (p.mlUrl ? '<a class="ml-full-btn" href="' + escapeHtml(p.mlUrl) + '" target="_blank" rel="noopener">⚡ Comprar con envío Full (Mercado Libre)</a>' : '');
 }
 
 function saveCart(){ try { localStorage.setItem("nogaletto_cart_v2", JSON.stringify(cart)); } catch(e){} }
+function saveLastOrder(){ try { const items = Object.values(cart); if(items.length) localStorage.setItem("nogaletto_last_order_v1", JSON.stringify({ items, savedAt: Date.now() })); } catch(e){} }
 function loadCart(){
   try {
     const raw = JSON.parse(localStorage.getItem("nogaletto_cart_v2") || "{}");
@@ -624,6 +769,45 @@ function addCurrentToCart(){
   saveCart();
   updateBottomBar();
   showToast("Sumado: " + qty + " × " + currentProduct.name + " (" + size + ")");
+}
+
+function quickOrderNow(){
+  const sizes = getSizes(currentProduct);
+  const size = sizes[selectedSizeIdx];
+  if(!size) return;
+  const key = currentProduct.id + "__" + size;
+  if(!cart[key]) cart[key] = { id: currentProduct.id, size, qty };
+  saveCart();
+  updateBottomBar();
+  openCart();
+}
+
+function addUpsellItem(pId, size){
+  const key = pId + "__" + size;
+  if(!cart[key]) cart[key] = { id: pId, size, qty: 0 };
+  cart[key].qty += 1;
+  saveCart();
+  updateBottomBar();
+  renderCartDrawer();
+  const p = PRODUCTS.find(x => x.id === pId);
+  if(p) showToast("Sumado: " + p.name + " (" + size + ")");
+}
+
+function getFreeShippingUpsells(missing){
+  const inCartIds = new Set(Object.values(cart).map(i => i.id));
+  const list = [];
+  PRODUCTS.forEach(p => {
+    if(!isOrderable(p) || p.cat === "mayorista" || inCartIds.has(p.id)) return;
+    let bestSize = null, bestScore = Infinity, bestPrice = 0;
+    getSizes(p).forEach(s => {
+      const pr = getOfferPrice(p, p.prices[s]);
+      const diff = pr >= missing ? (pr - missing) * 0.9 : (missing - pr) * 1.25;
+      if(pr <= Math.max(missing * 2.2, 12000) && diff < bestScore){ bestScore = diff; bestSize = s; bestPrice = pr; }
+    });
+    if(bestSize) list.push({ product:p, size:bestSize, price:bestPrice, score:bestScore });
+  });
+  list.sort((a,b)=>a.score - b.score);
+  return list.slice(0, 4);
 }
 
 function getCartStats(){
@@ -705,6 +889,22 @@ function renderCartDrawer(){
 
   const pickupEnabled = SITE_CONFIG.pickupEnabled !== false;
   const th = Number(SITE_CONFIG.freeShippingThreshold) || 0;
+
+  let upsellHtml = "";
+  if(customer.deliveryMode === "delivery" && !hasWholesale && th > 0 && total < th){
+    const missing = th - total;
+    const sugs = getFreeShippingUpsells(missing);
+    if(sugs.length){
+      upsellHtml = '<div class="upsell-box"><div class="upsell-title">✨ Te faltan ' + fmt(missing) + ' para envío gratis — sumá en 1 toque:</div><div class="upsell-strip">' +
+        sugs.map(sg => {
+          const im = getImages(sg.product)[0] || "";
+          return '<div class="upsell-item"><div class="upsell-thumb">' + (im ? '<img src="' + escapeHtml(im) + '">' : escapeHtml(sg.product.emoji || "🌰")) + '</div>' +
+            '<div class="upsell-info"><div class="upsell-name">' + escapeHtml(sg.product.name) + '</div><div class="upsell-meta">' + escapeHtml(sg.size) + ' · <strong>' + fmt(sg.price) + '</strong></div></div>' +
+            '<button class="upsell-add" data-id="' + sg.product.id + '" data-size="' + escapeHtml(sg.size) + '" onclick="addUpsellItem(Number(this.dataset.id),this.dataset.size)">+</button></div>';
+        }).join("") + '</div></div>';
+    }
+  }
+
   let deliveryHtml = "";
   if(customer.deliveryMode === "delivery"){
     let note = "";
@@ -721,7 +921,7 @@ function renderCartDrawer(){
     ? '<div class="alias-row"><span>Alias: <strong>' + escapeHtml(SITE_CONFIG.transferAlias) + '</strong></span><button class="copy-alias-btn" onclick="copyAlias()">Copiar</button></div>'
     : '';
 
-  body.innerHTML = '<div class="cart-list">' + itemsHtml + '</div>' +
+  body.innerHTML = '<div class="cart-list">' + itemsHtml + '</div>' + upsellHtml +
     '<div class="checkout-block"><h3>' + (pickupEnabled ? '¿Cómo recibís tu pedido?' : 'Datos de envío') + '</h3>' +
     (pickupEnabled ? '<div class="segmented"><button class="seg-btn ' + (customer.deliveryMode==="delivery"?'active':'') + '" data-v="delivery" onclick="setDelivery(this.dataset.v)">🚚 Envío</button><button class="seg-btn ' + (customer.deliveryMode==="pickup"?'active':'') + '" data-v="pickup" onclick="setDelivery(this.dataset.v)">📍 Retiro</button></div>' : '') +
     deliveryHtml + '</div>' +
@@ -746,6 +946,7 @@ function sendWhatsApp(){
     return;
   }
   saveCustomer();
+  saveLastOrder();
   const th = Number(SITE_CONFIG.freeShippingThreshold) || 0;
   const freeShip = !hasWholesale && customer.deliveryMode==="delivery" && th > 0 && total >= th;
   let msg = "🌰 *Nuevo pedido — " + STORE_NAME + "*\\n\\n👤 *Nombre:* " + name + "\\n";
@@ -796,7 +997,6 @@ function main() {
   const categories = Array.isArray(raw) ? [] : (raw.categories || []);
   const cfg = Array.isArray(raw) ? {} : (raw.config || {});
 
-  // Ensure every product has a unique slug
   const usedSlugs = new Set();
   for (const p of products) {
     let s = p.slug ? slugify(p.slug) : slugify(p.name);
@@ -806,11 +1006,9 @@ function main() {
     usedSlugs.add(s);
   }
 
-  // Prepare clean dist/
   fs.rmSync(DIST, { recursive: true, force: true });
   fs.mkdirSync(DIST, { recursive: true });
 
-  // Copy core root files into dist/
   const filesToCopy = ["index.html", "admin.html", "products.json", "CNAME", "favicon.ico", "favicon.png"];
   for (const fname of filesToCopy) {
     const src = path.join(ROOT, fname);
@@ -819,12 +1017,10 @@ function main() {
   const assetsSrc = path.join(ROOT, "assets");
   if (fs.existsSync(assetsSrc)) fs.cpSync(assetsSrc, path.join(DIST, "assets"), { recursive: true });
 
-  // Also ensure /admin redirects or works cleanly if someone visits /admin
   const adminDir = path.join(DIST, "admin");
   fs.mkdirSync(adminDir, { recursive: true });
   fs.copyFileSync(path.join(ROOT, "admin.html"), path.join(adminDir, "index.html"));
 
-  // Build product pages /p/<slug>/index.html
   const catMap = new Map(categories.map(c => [c.id, c]));
   const availableProducts = products.filter(p => isOrderable(p, cfg));
   const sitemapUrls = [`${SITE_URL}/`];
@@ -841,12 +1037,9 @@ function main() {
 
     const sizes = getAvailableSizes(p);
     const shouldIndex = (p.visible !== false) && (!cat || cat.seoIndex !== false) && sizes.length > 0;
-    if (shouldIndex) {
-      sitemapUrls.push(`${SITE_URL}/p/${p.slug}/`);
-    }
+    if (shouldIndex) sitemapUrls.push(`${SITE_URL}/p/${p.slug}/`);
   }
 
-  // Write sitemap.xml
   const today = new Date().toISOString().slice(0, 10);
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -859,7 +1052,6 @@ ${sitemapUrls.map((u, idx) => `  <url>
 `;
   fs.writeFileSync(path.join(DIST, "sitemap.xml"), sitemapXml, "utf8");
 
-  // Write robots.txt
   const robotsTxt = `User-agent: *
 Allow: /
 Disallow: /admin.html

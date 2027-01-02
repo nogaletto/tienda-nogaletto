@@ -272,7 +272,7 @@
         "Pack x6": 22500
       },
       "basePricePerKg": null,
-      "visible": true,
+      "visible": false,
       "stock": [
         {
           "qty": 20,
@@ -305,7 +305,7 @@
         "Pack x6": 36000
       },
       "basePricePerKg": null,
-      "visible": true,
+      "visible": false,
       "stock": [
         {
           "qty": 1,
@@ -324,7 +324,7 @@
     {
       "id": 70,
       "slug": "aceite-de-coco-neutro-entrenuts",
-      "name": "Aceite de Coco 200cc Neutro Entrenuts",
+      "name": "Aceite de Coc Neutro Entrenuts",
       "emoji": "🥥",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_711195-MLA97556712655_112025-F.webp",
       "images": [
@@ -335,7 +335,7 @@
       "cat": "aceites-y-coco",
       "prices": {},
       "basePricePerKg": null,
-      "visible": true,
+      "visible": false,
       "stock": [
         {
           "qty": 6,
@@ -375,7 +375,7 @@
           "label": "Frascos"
         }
       ],
-      "stockIncoming": true,
+      "stockIncoming": false,
       "trending": false,
       "onOffer": false,
       "offerPercent": 20,

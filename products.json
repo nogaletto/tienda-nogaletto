@@ -256,6 +256,68 @@
   ],
   "products": [
     {
+      "id": 70,
+      "slug": "aceite-de-coco-neutro-entrenuts",
+      "name": "Aceite de Coc Neutro Entrenuts",
+      "emoji": "🥥",
+      "img": "https://http2.mlstatic.com/D_NQ_NP_2X_711195-MLA97556712655_112025-F.webp",
+      "images": [
+        "https://http2.mlstatic.com/D_NQ_NP_2X_711195-MLA97556712655_112025-F.webp",
+        "",
+        ""
+      ],
+      "cat": "aceites-y-coco",
+      "prices": {},
+      "basePricePerKg": null,
+      "visible": false,
+      "stock": [
+        {
+          "qty": 6,
+          "unit": "un",
+          "label": "Frascos"
+        }
+      ],
+      "stockIncoming": false,
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Aceite de coco neutro Entrenuts, sin sabor invasivo. Apto para cocina salada, dulce y alimentación cetogénica o sin aceites refinados.",
+      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g · Carbohidratos 0 g · Proteínas 0 g · Sodio 0 mg."
+    },
+    {
+      "id": 69,
+      "slug": "aceite-de-coco-virgen-entrenuts-360cc",
+      "name": "Aceite de Coco 360cc Virgen Entrenuts",
+      "emoji": "🥥",
+      "img": "https://http2.mlstatic.com/D_NQ_NP_2X_840950-MLA109024060377_032026-F.webp",
+      "images": [
+        "https://http2.mlstatic.com/D_NQ_NP_2X_840950-MLA109024060377_032026-F.webp",
+        "",
+        ""
+      ],
+      "cat": "aceites-y-coco",
+      "prices": {
+        "Frasco 360cc": 13000
+      },
+      "basePricePerKg": null,
+      "visible": true,
+      "stock": [
+        {
+          "qty": 12,
+          "unit": "un",
+          "label": "Frascos"
+        }
+      ],
+      "stockIncoming": false,
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 20,
+      "mlUrl": "",
+      "description": "Aceite de coco virgen prensado en frío Entrenuts (360 cc), con aroma y sabor natural a coco. Ideal para café, licuados, panqueques y repostería.",
+      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g (rico en ácido láurico) · Carbohidratos 0 g · Proteínas 0 g · Sodio 0 mg."
+    },
+    {
       "id": 66,
       "slug": "aceite-de-coco-neutro-el-cosaco-200cc",
       "name": "Aceite de Coco Neutro El Cosaco 200 cc",
@@ -320,68 +382,6 @@
       "mlUrl": "",
       "description": "Aceite de coco virgen neutro en frasco de vidrio de 360 cc. Excelente estabilidad térmica para cocina diaria, salteados y repostería.",
       "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g · Carbohidratos 0 g · Proteínas 0 g · Libre de grasas trans y sodio."
-    },
-    {
-      "id": 70,
-      "slug": "aceite-de-coco-neutro-entrenuts",
-      "name": "Aceite de Coc Neutro Entrenuts",
-      "emoji": "🥥",
-      "img": "https://http2.mlstatic.com/D_NQ_NP_2X_711195-MLA97556712655_112025-F.webp",
-      "images": [
-        "https://http2.mlstatic.com/D_NQ_NP_2X_711195-MLA97556712655_112025-F.webp",
-        "",
-        ""
-      ],
-      "cat": "aceites-y-coco",
-      "prices": {},
-      "basePricePerKg": null,
-      "visible": false,
-      "stock": [
-        {
-          "qty": 6,
-          "unit": "un",
-          "label": "Frascos"
-        }
-      ],
-      "stockIncoming": false,
-      "trending": false,
-      "onOffer": false,
-      "offerPercent": 10,
-      "mlUrl": "",
-      "description": "Aceite de coco neutro Entrenuts, sin sabor invasivo. Apto para cocina salada, dulce y alimentación cetogénica o sin aceites refinados.",
-      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g · Carbohidratos 0 g · Proteínas 0 g · Sodio 0 mg."
-    },
-    {
-      "id": 69,
-      "slug": "aceite-de-coco-virgen-entrenuts-360cc",
-      "name": "Aceite de Coco 360cc Virgen Entrenuts",
-      "emoji": "🥥",
-      "img": "https://http2.mlstatic.com/D_NQ_NP_2X_840950-MLA109024060377_032026-F.webp",
-      "images": [
-        "https://http2.mlstatic.com/D_NQ_NP_2X_840950-MLA109024060377_032026-F.webp",
-        "",
-        ""
-      ],
-      "cat": "aceites-y-coco",
-      "prices": {
-        "Frasco 360cc": 13000
-      },
-      "basePricePerKg": null,
-      "visible": true,
-      "stock": [
-        {
-          "qty": 12,
-          "unit": "un",
-          "label": "Frascos"
-        }
-      ],
-      "stockIncoming": false,
-      "trending": false,
-      "onOffer": false,
-      "offerPercent": 20,
-      "mlUrl": "",
-      "description": "Aceite de coco virgen prensado en frío Entrenuts (360 cc), con aroma y sabor natural a coco. Ideal para café, licuados, panqueques y repostería.",
-      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g (rico en ácido láurico) · Carbohidratos 0 g · Proteínas 0 g · Sodio 0 mg."
     },
     {
       "id": 30,
@@ -599,7 +599,7 @@
         "1kg": 6000
       },
       "basePricePerKg": null,
-      "visible": true,
+      "visible": false,
       "stock": [
         {
           "qty": 13,
@@ -744,7 +744,7 @@
       ],
       "stockIncoming": false,
       "trending": false,
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 25,
       "mlUrl": "",
       "description": "Citrato de magnesio en polvo de alta biodisponibilidad, fácil disolución en agua o jugos. Ideal para complementar la hidratación y recuperación diaria.",
@@ -818,38 +818,6 @@
       "nutrition": "Cada 100 g: 660 kcal · Grasas totales 64 g · Fibra 16 g · Proteínas 6,9 g · Carbohidratos netos 7,4 g."
     },
     {
-      "id": 53,
-      "slug": "curcuma-molida",
-      "name": "Cúrcuma Molida",
-      "emoji": "🌿",
-      "img": "https://lbs1.odoo.com/web/image/product.product/1368/image_1024/C%C3%BArcuma%20-%205kg%20?unique=fdb6c19",
-      "images": [
-        "https://lbs1.odoo.com/web/image/product.product/1368/image_1024/C%C3%BArcuma%20-%205kg%20?unique=fdb6c19",
-        "",
-        ""
-      ],
-      "cat": "hierbas-y-especias",
-      "prices": {
-        "150g": 3500
-      },
-      "basePricePerKg": null,
-      "visible": true,
-      "stock": [
-        {
-          "qty": 30,
-          "unit": "un",
-          "label": "paquete 150g"
-        }
-      ],
-      "stockIncoming": false,
-      "trending": false,
-      "onOffer": false,
-      "offerPercent": 15,
-      "mlUrl": "",
-      "description": "Cúrcuma molida pura de color dorado intenso. Perfecta para arroces, salteados, sopas, aderezos y leche dorada.",
-      "nutrition": "Cada 100 g: 312 kcal · Fibra 22,7 g · Proteínas 9,7 g · Fuente natural de curcumina, hierro y potasio."
-    },
-    {
       "id": 46,
       "slug": "curcuma-en-polvo",
       "name": "Cúrcuma en Polvo",
@@ -879,6 +847,38 @@
       "mlUrl": "",
       "description": "Cúrcuma en polvo pura sin colorantes ni aditivos, ideal para condimentar comidas e infusiones.",
       "nutrition": "Cada 100 g: 312 kcal · Fibra 22,7 g · Proteínas 9,7 g · Fuente natural de curcumina y hierro."
+    },
+    {
+      "id": 53,
+      "slug": "curcuma-molida",
+      "name": "Cúrcuma Molida",
+      "emoji": "🌿",
+      "img": "https://lbs1.odoo.com/web/image/product.product/1368/image_1024/C%C3%BArcuma%20-%205kg%20?unique=fdb6c19",
+      "images": [
+        "https://lbs1.odoo.com/web/image/product.product/1368/image_1024/C%C3%BArcuma%20-%205kg%20?unique=fdb6c19",
+        "",
+        ""
+      ],
+      "cat": "hierbas-y-especias",
+      "prices": {
+        "150g": 3500
+      },
+      "basePricePerKg": null,
+      "visible": false,
+      "stock": [
+        {
+          "qty": 30,
+          "unit": "un",
+          "label": "paquete 150g"
+        }
+      ],
+      "stockIncoming": false,
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 15,
+      "mlUrl": "",
+      "description": "Cúrcuma molida pura de color dorado intenso. Perfecta para arroces, salteados, sopas, aderezos y leche dorada.",
+      "nutrition": "Cada 100 g: 312 kcal · Fibra 22,7 g · Proteínas 9,7 g · Fuente natural de curcumina, hierro y potasio."
     },
     {
       "id": 6,
@@ -912,37 +912,6 @@
       "mlUrl": "",
       "description": "Garbanzos seleccionados de grano parejo. Ideales para hummus casero, falafel, guisos, ensaladas y snacks crocantes al horno.",
       "nutrition": "Cada 100 g en seco: 364 kcal · Proteínas 19 g · Carbohidratos 61 g · Fibra 17 g · Grasas 6 g · Rico en hierro, folato y magnesio."
-    },
-    {
-      "id": 8,
-      "slug": "girasol-pelado",
-      "name": "Semillas de Girasol Pelado",
-      "emoji": "🌻",
-      "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782266078/Semillas_de_girasol_total_con_cuchara_de_madera_zeqogb.png",
-      "images": [
-        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782266078/Semillas_de_girasol_total_con_cuchara_de_madera_zeqogb.png",
-        "",
-        ""
-      ],
-      "cat": "semillas",
-      "prices": {
-        "Pote 200g": 2500
-      },
-      "basePricePerKg": null,
-      "visible": false,
-      "stock": [
-        {
-          "qty": 5,
-          "unit": "kg"
-        }
-      ],
-      "stockIncoming": false,
-      "trending": false,
-      "onOffer": false,
-      "offerPercent": 10,
-      "mlUrl": "",
-      "description": "Semillas de girasol peladas listas para sumar a ensaladas, panificados, granolas o tostar como snack saludable.",
-      "nutrition": "Cada 100 g: 584 kcal · Proteínas 21 g · Grasas saludables 51 g · Fibra 8,6 g · Excelente fuente de vitamina E y selenio."
     },
     {
       "id": 26,
@@ -1171,7 +1140,7 @@
       ],
       "stockIncoming": false,
       "trending": false,
-      "onOffer": false,
+      "onOffer": true,
       "offerPercent": 15,
       "mlUrl": "",
       "description": "Miel pura de abejas Beepure en frasco de vidrio de 500 g. Sin aditivos ni jarabes, de sabor suave y floral para desayunos, infusiones y cocina.",
@@ -1210,6 +1179,38 @@
       "nutrition": "Cada 100 g: 304 kcal · Carbohidratos 82 g · Grasas 0 g · Conserva enzimas naturales y antioxidantes propios de la colmena."
     },
     {
+      "id": 50,
+      "slug": "nuez-chandler-mariposa-extra-light-2026",
+      "name": "Nuez Chandler Mariposa Extra Light 2026 Premium",
+      "emoji": "🌰",
+      "img": "https://http2.mlstatic.com/D_NQ_NP_2X_725102-MLA112268125395_052026-F.webp",
+      "images": [
+        "https://http2.mlstatic.com/D_NQ_NP_2X_725102-MLA112268125395_052026-F.webp",
+        "",
+        ""
+      ],
+      "cat": "frutos",
+      "prices": {
+        "500g": 13330,
+        "1kg": 25000
+      },
+      "basePricePerKg": 25000,
+      "visible": false,
+      "stock": [
+        {
+          "qty": 8,
+          "unit": "kg"
+        }
+      ],
+      "stockIncoming": false,
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Nuez Chandler cosecha 2026 Extra Light, pelada y seleccionada a mano en mitades mariposa limpias y claras. Sabor fresco y mantecoso.",
+      "nutrition": "Cada 100 g: 654 kcal · Proteínas 15 g · Grasas saludables 65 g (rico en omega-3) · Fibra 6,7 g · Fuente de antioxidantes y cobre."
+    },
+    {
       "id": 58,
       "slug": "nuez-chandler-mariposa-light-premium",
       "name": "Nuez Chandler Mariposa Light Premium",
@@ -1243,38 +1244,6 @@
       "mlUrl": "",
       "description": "Nueces Chandler mariposa claras y enteras, de sabor suave sin amargor. Calidad premium tanto para consumo minorista como en cajas mayoristas.",
       "nutrition": "Cada 100 g: 654 kcal · Proteínas 15 g · Grasas saludables 65 g (alta fuente de omega-3 ALA) · Fibra 6,7 g · Aporta magnesio y fósforo."
-    },
-    {
-      "id": 50,
-      "slug": "nuez-chandler-mariposa-extra-light-2026",
-      "name": "Nuez Chandler Mariposa Extra Light 2026 Premium",
-      "emoji": "🌰",
-      "img": "https://http2.mlstatic.com/D_NQ_NP_2X_725102-MLA112268125395_052026-F.webp",
-      "images": [
-        "https://http2.mlstatic.com/D_NQ_NP_2X_725102-MLA112268125395_052026-F.webp",
-        "",
-        ""
-      ],
-      "cat": "frutos",
-      "prices": {
-        "500g": 13330,
-        "1kg": 25000
-      },
-      "basePricePerKg": 25000,
-      "visible": false,
-      "stock": [
-        {
-          "qty": 8,
-          "unit": "kg"
-        }
-      ],
-      "stockIncoming": false,
-      "trending": false,
-      "onOffer": false,
-      "offerPercent": 10,
-      "mlUrl": "",
-      "description": "Nuez Chandler cosecha 2026 Extra Light, pelada y seleccionada a mano en mitades mariposa limpias y claras. Sabor fresco y mantecoso.",
-      "nutrition": "Cada 100 g: 654 kcal · Proteínas 15 g · Grasas saludables 65 g (rico en omega-3) · Fibra 6,7 g · Fuente de antioxidantes y cobre."
     },
     {
       "id": 32,
@@ -1342,6 +1311,39 @@
       "nutrition": "Cada 100 g: 691 kcal · Proteínas 9,2 g · Grasas saludables 72 g (mayormente monoinsaturadas) · Fibra 9,6 g · Rico en zinc, manganeso y antioxidantes."
     },
     {
+      "id": 21,
+      "slug": "nuez-pecan-tostada",
+      "name": "Nuez Pecán Tostada",
+      "emoji": "🌰",
+      "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316243/mesa-de-trabajo-4-bd321fca8a518e6f3717339361203494-1024-1024_kku9mn.webp",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316243/mesa-de-trabajo-4-bd321fca8a518e6f3717339361203494-1024-1024_kku9mn.webp",
+        "",
+        ""
+      ],
+      "cat": "frutos",
+      "prices": {
+        "200g": 6590,
+        "500g": 14900,
+        "1kg": 28000
+      },
+      "basePricePerKg": 28000,
+      "visible": false,
+      "stock": [
+        {
+          "qty": 40,
+          "unit": "kg"
+        }
+      ],
+      "stockIncoming": false,
+      "trending": false,
+      "onOffer": true,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Nuez pecán tostada sin sal ni aceites agregados. Tueste parejo que intensifica su aroma mantecoso y textura crocante.",
+      "nutrition": "Cada 100 g: 710 kcal · Proteínas 9,5 g · Grasas saludables 74 g · Fibra 9,4 g · Rico en grasas monoinsaturadas y polifenoles."
+    },
+    {
       "id": 65,
       "slug": "nuez-pecan-tostada-con-sal",
       "name": "Nuez Pecán Tostada con Sal",
@@ -1374,39 +1376,6 @@
       "mlUrl": "",
       "description": "Nuez pecán suavemente tostada con un toque de sal que realza su dulzor natural y la deja súper crocante. Ideal para picadas gourmet o snack.",
       "nutrition": "Cada 100 g: 710 kcal · Proteínas 9,5 g · Grasas saludables 74 g · Fibra 9,4 g · Alto en vitamina E, zinc y antioxidantes."
-    },
-    {
-      "id": 21,
-      "slug": "nuez-pecan-tostada",
-      "name": "Nuez Pecán Tostada",
-      "emoji": "🌰",
-      "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316243/mesa-de-trabajo-4-bd321fca8a518e6f3717339361203494-1024-1024_kku9mn.webp",
-      "images": [
-        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316243/mesa-de-trabajo-4-bd321fca8a518e6f3717339361203494-1024-1024_kku9mn.webp",
-        "",
-        ""
-      ],
-      "cat": "frutos",
-      "prices": {
-        "200g": 6590,
-        "500g": 14900,
-        "1kg": 28000
-      },
-      "basePricePerKg": 28000,
-      "visible": false,
-      "stock": [
-        {
-          "qty": 40,
-          "unit": "kg"
-        }
-      ],
-      "stockIncoming": false,
-      "trending": false,
-      "onOffer": true,
-      "offerPercent": 10,
-      "mlUrl": "",
-      "description": "Nuez pecán tostada sin sal ni aceites agregados. Tueste parejo que intensifica su aroma mantecoso y textura crocante.",
-      "nutrition": "Cada 100 g: 710 kcal · Proteínas 9,5 g · Grasas saludables 74 g · Fibra 9,4 g · Rico en grasas monoinsaturadas y polifenoles."
     },
     {
       "id": 29,
@@ -1601,7 +1570,7 @@
       ],
       "stockIncoming": false,
       "trending": false,
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 20,
       "mlUrl": "",
       "description": "Pimienta blanca molida fina, de aroma delicado y picor limpio. Ideal para salsas blancas, purés, pescados, cremas y carnes.",
@@ -1707,39 +1676,6 @@
       "nutrition": "Cada 100 g (pulpa): 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Fuente de potasio, fósforo y vitamina B6."
     },
     {
-      "id": 61,
-      "slug": "pistacho-pelado-partido-en-mitades",
-      "name": "Pistacho Pelado Partido en Mitades",
-      "emoji": "💚",
-      "img": "https://http2.mlstatic.com/D_NQ_NP_2X_996423-MLA120078295613_102026-F.webp",
-      "images": [
-        "https://http2.mlstatic.com/D_NQ_NP_2X_996423-MLA120078295613_102026-F.webp",
-        "https://http2.mlstatic.com/D_NQ_NP_2X_710544-MLA107015959939_022026-F.webp",
-        ""
-      ],
-      "cat": "frutos",
-      "prices": {
-        "200g": 13950,
-        "500g": 31700,
-        "1kg": 60000
-      },
-      "basePricePerKg": 60000,
-      "visible": true,
-      "stock": [
-        {
-          "qty": 1000,
-          "unit": "kg"
-        }
-      ],
-      "stockIncoming": false,
-      "trending": true,
-      "onOffer": true,
-      "offerPercent": 10,
-      "mlUrl": "",
-      "description": "Pulpa de pistacho pelado partido en mitades, origen La Rioja. 100 % aprovechable sin cáscara: ideal para pastas de pistacho, heladería, chocolate Dubái y pastelería.",
-      "nutrition": "Cada 100 g: 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Rico en potasio, vitamina B6 y antioxidantes."
-    },
-    {
       "id": 24,
       "slug": "pistacho-pelado-natural-entero",
       "name": "Pistacho Pelado Natural Entero",
@@ -1772,39 +1708,6 @@
       "mlUrl": "",
       "description": "Pepas enteras de pistacho pelado natural sin sal, origen La Rioja. Grano seleccionado, limpio y listo para consumo directo, repostería o cremas artesanales.",
       "nutrition": "Cada 100 g: 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Fuente natural de potasio, magnesio y vitamina B6."
-    },
-    {
-      "id": 42,
-      "slug": "pistacho-pelado-tostado-y-salado",
-      "name": "Pistacho Pelado Tostado y Salado",
-      "emoji": "💚",
-      "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316938/Pistachio_Pelado_ix0gt2.jpg",
-      "images": [
-        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316938/Pistachio_Pelado_ix0gt2.jpg",
-        "",
-        ""
-      ],
-      "cat": "frutos",
-      "prices": {
-        "200g": 19700,
-        "500g": 44830,
-        "1kg": 85000
-      },
-      "basePricePerKg": 85000,
-      "visible": true,
-      "stock": [
-        {
-          "qty": 100,
-          "unit": "kg"
-        }
-      ],
-      "stockIncoming": false,
-      "trending": false,
-      "onOffer": true,
-      "offerPercent": 10,
-      "mlUrl": "",
-      "description": "Pistacho pelado de La Rioja, tostado y con el punto exacto de sal. Listo para disfrutar sin desperdicio de cáscara, ideal para picadas y snacks premium.",
-      "nutrition": "Cada 100 g: 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Rico en potasio y vitamina B6."
     },
     {
       "id": 68,
@@ -1840,6 +1743,39 @@
       "nutrition": "Cada 100 g: 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Producto 100 % natural sin sal ni conservantes."
     },
     {
+      "id": 61,
+      "slug": "pistacho-pelado-partido-en-mitades",
+      "name": "Pistacho Pelado Partido en Mitades",
+      "emoji": "💚",
+      "img": "https://http2.mlstatic.com/D_NQ_NP_2X_996423-MLA120078295613_102026-F.webp",
+      "images": [
+        "https://http2.mlstatic.com/D_NQ_NP_2X_996423-MLA120078295613_102026-F.webp",
+        "https://http2.mlstatic.com/D_NQ_NP_2X_710544-MLA107015959939_022026-F.webp",
+        ""
+      ],
+      "cat": "frutos",
+      "prices": {
+        "200g": 13950,
+        "500g": 31700,
+        "1kg": 60000
+      },
+      "basePricePerKg": 60000,
+      "visible": true,
+      "stock": [
+        {
+          "qty": 1000,
+          "unit": "kg"
+        }
+      ],
+      "stockIncoming": false,
+      "trending": true,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Pulpa de pistacho pelado partido en mitades, origen La Rioja. 100 % aprovechable sin cáscara: ideal para pastas de pistacho, heladería, chocolate Dubái y pastelería.",
+      "nutrition": "Cada 100 g: 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Rico en potasio, vitamina B6 y antioxidantes."
+    },
+    {
       "id": 52,
       "slug": "pistacho-pelado-tostado-sin-sal",
       "name": "Pistacho Pelado Tostado sin Sal",
@@ -1866,11 +1802,44 @@
       ],
       "stockIncoming": false,
       "trending": false,
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Pistacho pelado de La Rioja tostado sin sal ni aceites agregados. Aroma intenso y crocante, listo para comer directo o usar en cocina y pastelería.",
       "nutrition": "Cada 100 g: 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Sin sodio agregado, rico en potasio y antioxidantes."
+    },
+    {
+      "id": 42,
+      "slug": "pistacho-pelado-tostado-y-salado",
+      "name": "Pistacho Pelado Tostado y Salado",
+      "emoji": "💚",
+      "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316938/Pistachio_Pelado_ix0gt2.jpg",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1781316938/Pistachio_Pelado_ix0gt2.jpg",
+        "",
+        ""
+      ],
+      "cat": "frutos",
+      "prices": {
+        "200g": 19700,
+        "500g": 44830,
+        "1kg": 85000
+      },
+      "basePricePerKg": 85000,
+      "visible": true,
+      "stock": [
+        {
+          "qty": 100,
+          "unit": "kg"
+        }
+      ],
+      "stockIncoming": false,
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Pistacho pelado de La Rioja, tostado y con el punto exacto de sal. Listo para disfrutar sin desperdicio de cáscara, ideal para picadas y snacks premium.",
+      "nutrition": "Cada 100 g: 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Rico en potasio y vitamina B6."
     },
     {
       "id": 54,
@@ -1899,7 +1868,7 @@
       ],
       "stockIncoming": false,
       "trending": false,
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Polvo de hornear Mayana libre de aluminio, ideal para budines, tortas, panqueques y panes caseros sin levadura.",
@@ -2104,6 +2073,38 @@
       "nutrition": "Cada 100 g: 331 kcal · Fibra 42,6 g · Rico en calcio, hierro y compuestos antioxidantes naturales."
     },
     {
+      "id": 63,
+      "slug": "semillas-de-girasol-confitadas",
+      "name": "Semillas de Girasol Confitadas",
+      "emoji": "🍬",
+      "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1790866696/IMG_20261001_112541_f0utyj.jpg",
+      "images": [
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1790866696/IMG_20261001_112541_f0utyj.jpg",
+        "",
+        ""
+      ],
+      "cat": "confitados",
+      "prices": {
+        "80g": 2500,
+        "120g": 3000
+      },
+      "basePricePerKg": null,
+      "visible": false,
+      "stock": [
+        {
+          "qty": 0,
+          "unit": "kg"
+        }
+      ],
+      "stockIncoming": false,
+      "trending": false,
+      "onOffer": false,
+      "offerPercent": 10,
+      "mlUrl": "",
+      "description": "Semillas de girasol peladas bañadas en chocolate y confitado crocante. Ideales para meriendas dulces y toppings de postres.",
+      "nutrition": "Cada 100 g aprox.: 510 kcal · Carbohidratos 48 g · Grasas 29 g · Proteínas 11 g."
+    },
+    {
       "id": 57,
       "slug": "semillas-de-girasol-confitadas-120g",
       "name": "Semillas de Girasol Confitadas (120 g)",
@@ -2135,26 +2136,25 @@
       "nutrition": "Cada 100 g aprox.: 510 kcal · Carbohidratos 48 g · Grasas 29 g · Proteínas 11 g."
     },
     {
-      "id": 63,
-      "slug": "semillas-de-girasol-confitadas",
-      "name": "Semillas de Girasol Confitadas",
-      "emoji": "🍬",
-      "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1790866696/IMG_20261001_112541_f0utyj.jpg",
+      "id": 8,
+      "slug": "girasol-pelado",
+      "name": "Semillas de Girasol Pelado",
+      "emoji": "🌻",
+      "img": "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782266078/Semillas_de_girasol_total_con_cuchara_de_madera_zeqogb.png",
       "images": [
-        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1790866696/IMG_20261001_112541_f0utyj.jpg",
+        "https://res.cloudinary.com/dxxkjlfpa/image/upload/v1782266078/Semillas_de_girasol_total_con_cuchara_de_madera_zeqogb.png",
         "",
         ""
       ],
-      "cat": "confitados",
+      "cat": "semillas",
       "prices": {
-        "80g": 2500,
-        "120g": 3000
+        "Pote 200g": 2500
       },
       "basePricePerKg": null,
       "visible": false,
       "stock": [
         {
-          "qty": 0,
+          "qty": 5,
           "unit": "kg"
         }
       ],
@@ -2163,8 +2163,8 @@
       "onOffer": false,
       "offerPercent": 10,
       "mlUrl": "",
-      "description": "Semillas de girasol peladas bañadas en chocolate y confitado crocante. Ideales para meriendas dulces y toppings de postres.",
-      "nutrition": "Cada 100 g aprox.: 510 kcal · Carbohidratos 48 g · Grasas 29 g · Proteínas 11 g."
+      "description": "Semillas de girasol peladas listas para sumar a ensaladas, panificados, granolas o tostar como snack saludable.",
+      "nutrition": "Cada 100 g: 584 kcal · Proteínas 21 g · Grasas saludables 51 g · Fibra 8,6 g · Excelente fuente de vitamina E y selenio."
     },
     {
       "id": 19,

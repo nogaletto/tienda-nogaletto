@@ -523,6 +523,7 @@ function ensureProductSlugs() {
   state.forEach(p => {
     if (!p.slug) p.slug = makeUniqueSlug(p.name, p.id);
     if (p.mlUrl === undefined) p.mlUrl = '';
+    if (p.tags === undefined) p.tags = '';
   });
 }
 
@@ -651,6 +652,7 @@ function addProduct() {
     onOffer: false,
     offerPercent: 10,
     mlUrl: "",
+    tags: "",
     description: "",
     nutrition: ""
   };
@@ -806,7 +808,7 @@ function renderTable() {
     if (onlyCrossedFilter && analysis.crossedKeys.size === 0) return;
 
     if (filter) {
-      const hay = normalizeText(`${p.name} ${p.slug || ''} ${p.description || ''}`);
+      const hay = normalizeText(`${p.name} ${p.slug || ''} ${p.tags || ''} ${p.description || ''}`);
       if (!hay.includes(filter)) return;
     }
 
@@ -881,6 +883,9 @@ function renderTable() {
           <button class="copy-link-btn" onclick="copyProductUrl(${p.id})" title="Copiar link directo /p/${escapeHtml(p.slug)}/">🔗</button>
           <input class="small-input slug-input" type="text" value="${escapeHtml(p.slug || '')}" title="URL fija (no cambiar si ya fue compartida)" onchange="updateSlug(${p.id}, this.value)">
         </div>
+        <div class="slug-row">
+          <input class="small-input" style="font-size:0.72rem; background:#f2fbf5; border-color:#c3e6ce;" type="text" placeholder="🏷️ Sinónimos búsqueda (ej: pistachio, dubai)" value="${escapeHtml(p.tags || '')}" onchange="updateTags(${p.id}, this.value)">
+        </div>
       </td>
       <td><select class="small-input" onchange="updateCategory(${p.id}, this.value)">${catOptions}</select></td>
       <td>
@@ -944,6 +949,7 @@ function updateSlug(id, val) {
   renderTable();
 }
 function updateMlUrl(id, val) { const p = state.find(p => p.id === id); if (p) { p.mlUrl = val.trim(); saveState(); } }
+function updateTags(id, val) { const p = state.find(p => p.id === id); if (p) { p.tags = val.trim(); saveState(); } }
 function updateEmoji(id, val) { const p = state.find(p => p.id === id); if (p) { p.emoji = val.trim() || '🌰'; saveState(); renderTable(); } }
 function toggleVisible(id) { const p = state.find(p => p.id === id); if (p) { p.visible = !p.visible; saveState(); renderTable(); } }
 function toggleTrending(id) { const p = state.find(p => p.id === id); if (p) { p.trending = !p.trending; saveState(); renderTable(); } }

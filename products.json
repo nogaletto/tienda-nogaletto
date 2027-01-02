@@ -258,7 +258,7 @@
     {
       "id": 70,
       "slug": "aceite-de-coco-neutro-entrenuts",
-      "name": "Aceite de Coc Neutro Entrenuts",
+      "name": "Aceite de Coco Neutro Entrenuts",
       "emoji": "🥥",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_711195-MLA97556712655_112025-F.webp",
       "images": [
@@ -283,7 +283,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Aceite de coco neutro Entrenuts, sin sabor invasivo. Apto para cocina salada, dulce y alimentación cetogénica o sin aceites refinados.",
-      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g · Carbohidratos 0 g · Proteínas 0 g · Sodio 0 mg."
+      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g · Carbohidratos 0 g · Proteínas 0 g · Sodio 0 mg.",
+      "tags": "aceite, keto, cetogenica, cocina"
     },
     {
       "id": 69,
@@ -315,7 +316,8 @@
       "offerPercent": 20,
       "mlUrl": "",
       "description": "Aceite de coco virgen prensado en frío Entrenuts (360 cc), con aroma y sabor natural a coco. Ideal para café, licuados, panqueques y repostería.",
-      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g (rico en ácido láurico) · Carbohidratos 0 g · Proteínas 0 g · Sodio 0 mg."
+      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g (rico en ácido láurico) · Carbohidratos 0 g · Proteínas 0 g · Sodio 0 mg.",
+      "tags": "aceite, keto, cetogenica, cocina"
     },
     {
       "id": 66,
@@ -348,7 +350,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Aceite de coco neutro sin sabor ni aroma a coco, ideal para cocinar, saltear y hornear a altas temperaturas sin alterar el sabor de tus comidas.",
-      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g (grasas saturadas de cadena media) · Carbohidratos 0 g · Proteínas 0 g · Sodio 0 mg."
+      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g (grasas saturadas de cadena media) · Carbohidratos 0 g · Proteínas 0 g · Sodio 0 mg.",
+      "tags": "aceite, keto, cetogenica, cocina"
     },
     {
       "id": 28,
@@ -381,7 +384,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Aceite de coco virgen neutro en frasco de vidrio de 360 cc. Excelente estabilidad térmica para cocina diaria, salteados y repostería.",
-      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g · Carbohidratos 0 g · Proteínas 0 g · Libre de grasas trans y sodio."
+      "nutrition": "Cada 100 ml: 860 kcal · Grasas totales 100 g · Carbohidratos 0 g · Proteínas 0 g · Libre de grasas trans y sodio.",
+      "tags": "aceite, keto, cetogenica, cocina"
     },
     {
       "id": 30,
@@ -413,7 +417,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Almendras variedad Carmel raspadas y partidas, opción rendidora ideal para preparar leche de almendras, harinas caseras, granolas y repostería.",
-      "nutrition": "Cada 100 g: 579 kcal · Proteínas 21 g · Grasas saludables 50 g · Fibra 12,5 g · Rico en vitamina E, calcio y magnesio."
+      "nutrition": "Cada 100 g: 579 kcal · Proteínas 21 g · Grasas saludables 50 g · Fibra 12,5 g · Rico en vitamina E, calcio y magnesio.",
+      "tags": "almendras, leche de almendras, frutos secos"
     },
     {
       "id": 56,
@@ -447,7 +452,8 @@
       "offerPercent": 1,
       "mlUrl": "",
       "description": "Almendra variedad Guara natural sin sal, de grano grueso, dulce y textura crocante. Ideal para consumo directo, bebidas vegetales o compra por volumen.",
-      "nutrition": "Cada 100 g: 579 kcal · Proteínas 21 g · Grasas saludables 50 g · Fibra 12,5 g · Fuente natural de vitamina E, calcio y magnesio."
+      "nutrition": "Cada 100 g: 579 kcal · Proteínas 21 g · Grasas saludables 50 g · Fibra 12,5 g · Fuente natural de vitamina E, calcio y magnesio.",
+      "tags": "almendras, leche de almendras, frutos secos"
     },
     {
       "id": 60,
@@ -480,7 +486,8 @@
       "offerPercent": 20,
       "mlUrl": "",
       "description": "Almendras variedad Guara tostadas en su punto justo con un toque de sal. Snack crocante, saciante y sin aceites agregados.",
-      "nutrition": "Cada 100 g: 598 kcal · Proteínas 21 g · Grasas saludables 52 g · Fibra 11 g · Aporta vitamina E, magnesio y calcio."
+      "nutrition": "Cada 100 g: 598 kcal · Proteínas 21 g · Grasas saludables 52 g · Fibra 11 g · Aporta vitamina E, magnesio y calcio.",
+      "tags": "almendras, leche de almendras, frutos secos"
     },
     {
       "id": 31,
@@ -512,7 +519,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Almendra Non Pareil entera calibre 25-27, piel fina y sabor delicado. Calidad exportación, ideal para snacks, mix de frutos secos y repostería fina.",
-      "nutrition": "Cada 100 g: 579 kcal · Proteínas 21 g · Grasas saludables 50 g · Fibra 12,5 g · Rico en vitamina E, calcio y potasio."
+      "nutrition": "Cada 100 g: 579 kcal · Proteínas 21 g · Grasas saludables 50 g · Fibra 12,5 g · Rico en vitamina E, calcio y potasio.",
+      "tags": "almendras, leche de almendras, frutos secos"
     },
     {
       "id": 5,
@@ -545,7 +553,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Arvejas verdes partidas secas, de cocción rápida. Ideales para sopas, purés, guisos, hamburguesas vegetales y panes sin gluten.",
-      "nutrition": "Cada 100 g en seco: 341 kcal · Proteínas 24,5 g · Carbohidratos 60 g · Fibra 25 g · Grasas 1,2 g · Fuente de hierro y folato."
+      "nutrition": "Cada 100 g en seco: 341 kcal · Proteínas 24,5 g · Carbohidratos 60 g · Fibra 25 g · Grasas 1,2 g · Fuente de hierro y folato.",
+      "tags": "legumbres, sopa, pure, sin gluten"
     },
     {
       "id": 49,
@@ -579,7 +588,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Avellanas peladas de calibre grande, origen Alto Valle de Río Negro y Neuquén. Sabor intenso y fresco, ideales para consumir solas, en pastelería o cremas caseras.",
-      "nutrition": "Cada 100 g: 628 kcal · Proteínas 15 g · Grasas monoinsaturadas 61 g · Fibra 9,7 g · Alto contenido de vitamina E, cobre y manganeso."
+      "nutrition": "Cada 100 g: 628 kcal · Proteínas 15 g · Grasas monoinsaturadas 61 g · Fibra 9,7 g · Alto contenido de vitamina E, cobre y manganeso.",
+      "tags": "avellanas, alto valle, nutella, frutos secos"
     },
     {
       "id": 48,
@@ -613,7 +623,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Bicarbonato de sodio de grado alimenticio, puro y fino. Ideal como leudante en panadería sin levadura, repostería y remojo de legumbres.",
-      "nutrition": "Cada 100 g: 0 kcal · Carbohidratos 0 g · Grasas 0 g · Proteínas 0 g · Sodio 27,4 g (bicarbonato de sodio 100 % puro)."
+      "nutrition": "Cada 100 g: 0 kcal · Carbohidratos 0 g · Grasas 0 g · Proteínas 0 g · Sodio 27,4 g (bicarbonato de sodio 100 % puro).",
+      "tags": "reposteria, leudante, panaderia"
     },
     {
       "id": 62,
@@ -649,7 +660,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Flores enteras de caléndula desecadas, seleccionadas por color y aroma. Ideales para infusiones, blends de té, mate o preparaciones herbales.",
-      "nutrition": "Infusión herbal libre de calorías y cafeína · Aporta flavonoides y carotenoides naturales."
+      "nutrition": "Infusión herbal libre de calorías y cafeína · Aporta flavonoides y carotenoides naturales.",
+      "tags": "hierbas, flores, te, infusion, mate"
     },
     {
       "id": 41,
@@ -682,7 +694,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Ramas de canela aromáticas enteras. Perfectas para infusionar en la pava del mate, té, café, compotas y repostería casera.",
-      "nutrition": "Cada 100 g: 247 kcal · Fibra 53 g · Calcio 1002 mg · Rico en antioxidantes naturales (polifenoles)."
+      "nutrition": "Cada 100 g: 247 kcal · Fibra 53 g · Calcio 1002 mg · Rico en antioxidantes naturales (polifenoles).",
+      "tags": "especias, reposteria, mate, te"
     },
     {
       "id": 33,
@@ -716,7 +729,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Castañas de cajú enteras W4 de Brasil, tostadas y con sal suave. Textura cremosa y crocante, ideales como snack o picada.",
-      "nutrition": "Cada 100 g: 574 kcal · Proteínas 15 g · Grasas saludables 46 g · Carbohidratos 32 g · Rico en magnesio, cobre y zinc."
+      "nutrition": "Cada 100 g: 574 kcal · Proteínas 15 g · Grasas saludables 46 g · Carbohidratos 32 g · Rico en magnesio, cobre y zinc.",
+      "tags": "castana, castanas, anacardo, frutos secos"
     },
     {
       "id": 59,
@@ -748,7 +762,8 @@
       "offerPercent": 25,
       "mlUrl": "",
       "description": "Citrato de magnesio en polvo de alta biodisponibilidad, fácil disolución en agua o jugos. Ideal para complementar la hidratación y recuperación diaria.",
-      "nutrition": "Suplemento mineral en polvo sin azúcares agregados · Aporta magnesio elemental de alta absorción (consultar ingesta diaria recomendada)."
+      "nutrition": "Suplemento mineral en polvo sin azúcares agregados · Aporta magnesio elemental de alta absorción (consultar ingesta diaria recomendada).",
+      "tags": "suplemento, vitaminas, electrolitos, calambres"
     },
     {
       "id": 44,
@@ -781,7 +796,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Clavo de olor entero seleccionado, de aroma intenso y larga conservación. Ideal para infusiones, tés especiados, compotas y cocina tradicional.",
-      "nutrition": "Cada 100 g: 274 kcal · Fibra 34 g · Rico en manganeso y eugenol (antioxidante natural)."
+      "nutrition": "Cada 100 g: 274 kcal · Fibra 34 g · Rico en manganeso y eugenol (antioxidante natural).",
+      "tags": "especias, condimentos, infusion, te"
     },
     {
       "id": 27,
@@ -815,7 +831,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Coco rallado High Fat (alto tenor graso, sin desgrasado), mucho más húmedo y aromático. Sin azúcar agregada; ideal para repostería, alfajores y leche de coco.",
-      "nutrition": "Cada 100 g: 660 kcal · Grasas totales 64 g · Fibra 16 g · Proteínas 6,9 g · Carbohidratos netos 7,4 g."
+      "nutrition": "Cada 100 g: 660 kcal · Grasas totales 64 g · Fibra 16 g · Proteínas 6,9 g · Carbohidratos netos 7,4 g.",
+      "tags": "aceite, keto, cetogenica, cocina"
     },
     {
       "id": 46,
@@ -846,7 +863,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Cúrcuma en polvo pura sin colorantes ni aditivos, ideal para condimentar comidas e infusiones.",
-      "nutrition": "Cada 100 g: 312 kcal · Fibra 22,7 g · Proteínas 9,7 g · Fuente natural de curcumina y hierro."
+      "nutrition": "Cada 100 g: 312 kcal · Fibra 22,7 g · Proteínas 9,7 g · Fuente natural de curcumina y hierro.",
+      "tags": "condimentos, especias, curcumina, curry"
     },
     {
       "id": 53,
@@ -878,7 +896,8 @@
       "offerPercent": 15,
       "mlUrl": "",
       "description": "Cúrcuma molida pura de color dorado intenso. Perfecta para arroces, salteados, sopas, aderezos y leche dorada.",
-      "nutrition": "Cada 100 g: 312 kcal · Fibra 22,7 g · Proteínas 9,7 g · Fuente natural de curcumina, hierro y potasio."
+      "nutrition": "Cada 100 g: 312 kcal · Fibra 22,7 g · Proteínas 9,7 g · Fuente natural de curcumina, hierro y potasio.",
+      "tags": "condimentos, especias, curcumina, curry"
     },
     {
       "id": 6,
@@ -911,7 +930,8 @@
       "offerPercent": 50,
       "mlUrl": "",
       "description": "Garbanzos seleccionados de grano parejo. Ideales para hummus casero, falafel, guisos, ensaladas y snacks crocantes al horno.",
-      "nutrition": "Cada 100 g en seco: 364 kcal · Proteínas 19 g · Carbohidratos 61 g · Fibra 17 g · Grasas 6 g · Rico en hierro, folato y magnesio."
+      "nutrition": "Cada 100 g en seco: 364 kcal · Proteínas 19 g · Carbohidratos 61 g · Fibra 17 g · Grasas 6 g · Rico en hierro, folato y magnesio.",
+      "tags": "legumbres, hummus, falafel, guiso"
     },
     {
       "id": 26,
@@ -943,7 +963,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Pétalos enteros de hibiscus desecados para preparar agua de Jamaica fría, tés frutales o infusiones refrescantes de nota cítrica.",
-      "nutrition": "Infusión natural sin cafeína ni azúcares agregados · Rica en antocianinas y antioxidantes."
+      "nutrition": "Infusión natural sin cafeína ni azúcares agregados · Rica en antocianinas y antioxidantes.",
+      "tags": "flor de jamaica, hibisco, te, infusion"
     },
     {
       "id": 45,
@@ -974,7 +995,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Flor de Jamaica (hibiscus) seleccionada para infusiones frías o calientes, de color rubí intenso y sabor refrescante.",
-      "nutrition": "Infusión natural sin cafeína · Aporta antioxidantes y vitamina C."
+      "nutrition": "Infusión natural sin cafeína · Aporta antioxidantes y vitamina C.",
+      "tags": "flor de jamaica, hibisco, te, infusion"
     },
     {
       "id": 9,
@@ -1007,7 +1029,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Lentejas nacionales de excelente cocción y sabor tradicional. Ideales para guisos, ensaladas tibias y medallones vegetales.",
-      "nutrition": "Cada 100 g en seco: 352 kcal · Proteínas 25 g · Carbohidratos 63 g · Fibra 11 g · Grasas 1,1 g · Rico en hierro y ácido fólico."
+      "nutrition": "Cada 100 g en seco: 352 kcal · Proteínas 25 g · Carbohidratos 63 g · Fibra 11 g · Grasas 1,1 g · Rico en hierro y ácido fólico.",
+      "tags": "legumbres, guiso, hierro"
     },
     {
       "id": 10,
@@ -1041,7 +1064,8 @@
       "offerPercent": 20,
       "mlUrl": "",
       "description": "Semillas de lino marrón enteras, ideales para moler al momento, preparar panes sin gluten, galletas de semillas o sumar a yogures y licuados.",
-      "nutrition": "Cada 100 g: 534 kcal · Proteínas 18 g · Grasas saludables 42 g (alto en omega-3 vegetal) · Fibra 27 g · Carbohidratos netos 1,6 g."
+      "nutrition": "Cada 100 g: 534 kcal · Proteínas 18 g · Grasas saludables 42 g (alto en omega-3 vegetal) · Fibra 27 g · Carbohidratos netos 1,6 g.",
+      "tags": "linaza, omega 3, semillas, sin gluten"
     },
     {
       "id": 11,
@@ -1076,7 +1100,8 @@
       "offerPercent": 50,
       "mlUrl": "",
       "description": "Maní pelado natural sin sal ni aceite agregado. Ideal para hacer pasta de maní casera, tostar a gusto, sumar a mixes o repostería.",
-      "nutrition": "Cada 100 g: 567 kcal · Proteínas 25,8 g · Grasas saludables 49 g · Fibra 8,5 g · Fuente de niacina, magnesio y vitamina E."
+      "nutrition": "Cada 100 g: 567 kcal · Proteínas 25,8 g · Grasas saludables 49 g · Fibra 8,5 g · Fuente de niacina, magnesio y vitamina E.",
+      "tags": "cacahuate, picada, pasta de mani"
     },
     {
       "id": 12,
@@ -1111,7 +1136,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Maní tostado pelado con el punto justo de sal, bien crocante. Clásico infaltable para picadas y snacks energéticos.",
-      "nutrition": "Cada 100 g: 585 kcal · Proteínas 24 g · Grasas 50 g · Fibra 8 g · Rico en proteínas vegetales y magnesio."
+      "nutrition": "Cada 100 g: 585 kcal · Proteínas 24 g · Grasas 50 g · Fibra 8 g · Rico en proteínas vegetales y magnesio.",
+      "tags": "cacahuate, picada, pasta de mani"
     },
     {
       "id": 67,
@@ -1144,7 +1170,8 @@
       "offerPercent": 15,
       "mlUrl": "",
       "description": "Miel pura de abejas Beepure en frasco de vidrio de 500 g. Sin aditivos ni jarabes, de sabor suave y floral para desayunos, infusiones y cocina.",
-      "nutrition": "Cada 100 g: 304 kcal · Carbohidratos 82 g (azúcares naturales) · Grasas 0 g · Sodio 4 mg · Miel 100 % pura."
+      "nutrition": "Cada 100 g: 304 kcal · Carbohidratos 82 g (azúcares naturales) · Grasas 0 g · Sodio 4 mg · Miel 100 % pura.",
+      "tags": "endulzante, abeja, natural, dulce"
     },
     {
       "id": 55,
@@ -1176,7 +1203,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Miel cruda entera sin pasteurizar ni filtrar industrialmente, conservando intactas sus enzimas, polen y perfil aromático natural.",
-      "nutrition": "Cada 100 g: 304 kcal · Carbohidratos 82 g · Grasas 0 g · Conserva enzimas naturales y antioxidantes propios de la colmena."
+      "nutrition": "Cada 100 g: 304 kcal · Carbohidratos 82 g · Grasas 0 g · Conserva enzimas naturales y antioxidantes propios de la colmena.",
+      "tags": "endulzante, abeja, natural, dulce"
     },
     {
       "id": 50,
@@ -1208,7 +1236,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Nuez Chandler cosecha 2026 Extra Light, pelada y seleccionada a mano en mitades mariposa limpias y claras. Sabor fresco y mantecoso.",
-      "nutrition": "Cada 100 g: 654 kcal · Proteínas 15 g · Grasas saludables 65 g (rico en omega-3) · Fibra 6,7 g · Fuente de antioxidantes y cobre."
+      "nutrition": "Cada 100 g: 654 kcal · Proteínas 15 g · Grasas saludables 65 g (rico en omega-3) · Fibra 6,7 g · Fuente de antioxidantes y cobre.",
+      "tags": "nueces, chandler, pecan, frutos secos"
     },
     {
       "id": 58,
@@ -1243,7 +1272,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Nueces Chandler mariposa claras y enteras, de sabor suave sin amargor. Calidad premium tanto para consumo minorista como en cajas mayoristas.",
-      "nutrition": "Cada 100 g: 654 kcal · Proteínas 15 g · Grasas saludables 65 g (alta fuente de omega-3 ALA) · Fibra 6,7 g · Aporta magnesio y fósforo."
+      "nutrition": "Cada 100 g: 654 kcal · Proteínas 15 g · Grasas saludables 65 g (alta fuente de omega-3 ALA) · Fibra 6,7 g · Aporta magnesio y fósforo.",
+      "tags": "nueces, chandler, pecan, frutos secos"
     },
     {
       "id": 32,
@@ -1275,7 +1305,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Nuez Chandler clara pelada a máquina en cuartos y mitades. Excelente relación precio-calidad para consumo diario, panadería, budines y granolas.",
-      "nutrition": "Cada 100 g: 654 kcal · Proteínas 15 g · Grasas saludables 65 g (excelente fuente de omega-3) · Fibra 6,7 g."
+      "nutrition": "Cada 100 g: 654 kcal · Proteínas 15 g · Grasas saludables 65 g (excelente fuente de omega-3) · Fibra 6,7 g.",
+      "tags": "nueces, chandler, pecan, frutos secos"
     },
     {
       "id": 64,
@@ -1308,7 +1339,8 @@
       "offerPercent": 25,
       "mlUrl": "",
       "description": "Nuez pecán pelada natural, de sabor delicado y ligeramente dulce. Ideal para comer sola, en ensaladas o pastelería. (Lote con vencimiento noviembre).",
-      "nutrition": "Cada 100 g: 691 kcal · Proteínas 9,2 g · Grasas saludables 72 g (mayormente monoinsaturadas) · Fibra 9,6 g · Rico en zinc, manganeso y antioxidantes."
+      "nutrition": "Cada 100 g: 691 kcal · Proteínas 9,2 g · Grasas saludables 72 g (mayormente monoinsaturadas) · Fibra 9,6 g · Rico en zinc, manganeso y antioxidantes.",
+      "tags": "nueces, chandler, pecan, frutos secos"
     },
     {
       "id": 21,
@@ -1341,7 +1373,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Nuez pecán tostada sin sal ni aceites agregados. Tueste parejo que intensifica su aroma mantecoso y textura crocante.",
-      "nutrition": "Cada 100 g: 710 kcal · Proteínas 9,5 g · Grasas saludables 74 g · Fibra 9,4 g · Rico en grasas monoinsaturadas y polifenoles."
+      "nutrition": "Cada 100 g: 710 kcal · Proteínas 9,5 g · Grasas saludables 74 g · Fibra 9,4 g · Rico en grasas monoinsaturadas y polifenoles.",
+      "tags": "nueces, chandler, pecan, frutos secos"
     },
     {
       "id": 65,
@@ -1375,7 +1408,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Nuez pecán suavemente tostada con un toque de sal que realza su dulzor natural y la deja súper crocante. Ideal para picadas gourmet o snack.",
-      "nutrition": "Cada 100 g: 710 kcal · Proteínas 9,5 g · Grasas saludables 74 g · Fibra 9,4 g · Alto en vitamina E, zinc y antioxidantes."
+      "nutrition": "Cada 100 g: 710 kcal · Proteínas 9,5 g · Grasas saludables 74 g · Fibra 9,4 g · Alto en vitamina E, zinc y antioxidantes.",
+      "tags": "nueces, chandler, pecan, frutos secos"
     },
     {
       "id": 29,
@@ -1409,7 +1443,8 @@
       "offerPercent": 20,
       "mlUrl": "",
       "description": "Orégano seco aromático de hoja seleccionada, limpio y con gran rendimiento para pizzas, salsas, carnes, ensaladas e infusiones.",
-      "nutrition": "Cada 100 g: 265 kcal · Fibra 42,5 g · Rico en calcio, hierro, vitamina K y antioxidantes naturales."
+      "nutrition": "Cada 100 g: 265 kcal · Fibra 42,5 g · Rico en calcio, hierro, vitamina K y antioxidantes naturales.",
+      "tags": "condimentos, especias, hierbas, pizza"
     },
     {
       "id": 1,
@@ -1444,7 +1479,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Pasas de uva negras sin semilla calibre Jumbo grande, tiernas y carnosas. Energía natural sin azúcar agregada para snacks, panificados y mixes.",
-      "nutrition": "Cada 100 g: 299 kcal · Carbohidratos 79 g (azúcares naturales de la fruta) · Fibra 3,7 g · Proteínas 3,1 g · Rico en potasio y hierro."
+      "nutrition": "Cada 100 g: 299 kcal · Carbohidratos 79 g (azúcares naturales de la fruta) · Fibra 3,7 g · Proteínas 3,1 g · Rico en potasio y hierro.",
+      "tags": "pasas, uva, fruta seca, deshidratados"
     },
     {
       "id": 2,
@@ -1477,7 +1513,8 @@
       "offerPercent": 50,
       "mlUrl": "",
       "description": "Pasas de uva sin semilla calibre mediano, suaves y dulces. Ideales para acompañar frutos secos, granolas, budines y empanadas.",
-      "nutrition": "Cada 100 g: 299 kcal · Carbohidratos 79 g · Fibra 3,7 g · Proteínas 3,1 g · Grasas 0,5 g · Aporta potasio y antioxidantes."
+      "nutrition": "Cada 100 g: 299 kcal · Carbohidratos 79 g · Fibra 3,7 g · Proteínas 3,1 g · Grasas 0,5 g · Aporta potasio y antioxidantes.",
+      "tags": "pasas, uva, fruta seca, deshidratados"
     },
     {
       "id": 3,
@@ -1510,7 +1547,8 @@
       "offerPercent": 50,
       "mlUrl": "",
       "description": "Pasas de uva variedad Flame sin semilla, de grano parejo y dulzor equilibrado. Excelente rendimiento en mixes energéticos, avena y repostería.",
-      "nutrition": "Cada 100 g: 299 kcal · Carbohidratos 79 g · Fibra 3,7 g · Proteínas 3,1 g · Libre de grasas saturadas y colesterol."
+      "nutrition": "Cada 100 g: 299 kcal · Carbohidratos 79 g · Fibra 3,7 g · Proteínas 3,1 g · Libre de grasas saturadas y colesterol.",
+      "tags": "pasas, uva, fruta seca, deshidratados"
     },
     {
       "id": 38,
@@ -1542,7 +1580,8 @@
       "offerPercent": 35,
       "mlUrl": "",
       "description": "Pimentón dulce seleccionado, de color rojo intenso y sabor suave. Infaltable en empanadas, guisos, papas, salsas y adobos.",
-      "nutrition": "Cada 100 g: 282 kcal · Fibra 34,9 g · Proteínas 14 g · Alto en vitamina A, vitamina E y carotenoides."
+      "nutrition": "Cada 100 g: 282 kcal · Fibra 34,9 g · Proteínas 14 g · Alto en vitamina A, vitamina E y carotenoides.",
+      "tags": "condimentos, especias, paprika"
     },
     {
       "id": 34,
@@ -1574,7 +1613,8 @@
       "offerPercent": 20,
       "mlUrl": "",
       "description": "Pimienta blanca molida fina, de aroma delicado y picor limpio. Ideal para salsas blancas, purés, pescados, cremas y carnes.",
-      "nutrition": "Cada 100 g: 296 kcal · Fibra 26 g · Proteínas 10,4 g · Aporta manganeso y hierro."
+      "nutrition": "Cada 100 g: 296 kcal · Fibra 26 g · Proteínas 10,4 g · Aporta manganeso y hierro.",
+      "tags": "condimentos, especias"
     },
     {
       "id": 23,
@@ -1607,7 +1647,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Pistachos con cáscara naturales sin sal ni tostado, origen La Rioja. Grano verde vibrante y fresco, ideal para comer natural o tostar a tu gusto.",
-      "nutrition": "Cada 100 g (pulpa): 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Rico en potasio, vitamina B6 y luteína."
+      "nutrition": "Cada 100 g (pulpa): 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Rico en potasio, vitamina B6 y luteína.",
+      "tags": "pistachio, pistachos, la rioja, pasta de pistacho, dubai"
     },
     {
       "id": 51,
@@ -1640,7 +1681,8 @@
       "offerPercent": 45,
       "mlUrl": "",
       "description": "Pistachos con cáscara abiertos y tostados sin sal, origen La Rioja. Sabor puro y textura bien crocante para quienes buscan un snack sin sodio agregado.",
-      "nutrition": "Cada 100 g (pulpa): 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Bajo en sodio, rico en potasio y vitamina B6."
+      "nutrition": "Cada 100 g (pulpa): 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Bajo en sodio, rico en potasio y vitamina B6.",
+      "tags": "pistachio, pistachos, la rioja, pasta de pistacho, dubai"
     },
     {
       "id": 25,
@@ -1673,7 +1715,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Pistachos con cáscara de La Rioja, tostados y suavemente salados. Abiertos y crocantes, el snack estrella para picadas y meriendas.",
-      "nutrition": "Cada 100 g (pulpa): 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Fuente de potasio, fósforo y vitamina B6."
+      "nutrition": "Cada 100 g (pulpa): 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Fuente de potasio, fósforo y vitamina B6.",
+      "tags": "pistachio, pistachos, la rioja, pasta de pistacho, dubai"
     },
     {
       "id": 24,
@@ -1707,7 +1750,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Pepas enteras de pistacho pelado natural sin sal, origen La Rioja. Grano seleccionado, limpio y listo para consumo directo, repostería o cremas artesanales.",
-      "nutrition": "Cada 100 g: 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Fuente natural de potasio, magnesio y vitamina B6."
+      "nutrition": "Cada 100 g: 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Fuente natural de potasio, magnesio y vitamina B6.",
+      "tags": "pistachio, pistachos, la rioja, pasta de pistacho, dubai"
     },
     {
       "id": 68,
@@ -1740,7 +1784,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Pistacho pelado partido origen La Rioja en lotes mayoristas de 5 kg, 10 kg y 15 kg. Ideal para dietéticas, heladerías, chocolaterías y elaboradores de pasta de pistacho.",
-      "nutrition": "Cada 100 g: 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Producto 100 % natural sin sal ni conservantes."
+      "nutrition": "Cada 100 g: 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Producto 100 % natural sin sal ni conservantes.",
+      "tags": "pistachio, pistachos, la rioja, pasta de pistacho, dubai, mayorista, por mayor, bulto, caja, dietetica, heladeria"
     },
     {
       "id": 61,
@@ -1773,7 +1818,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Pulpa de pistacho pelado partido en mitades, origen La Rioja. 100 % aprovechable sin cáscara: ideal para pastas de pistacho, heladería, chocolate Dubái y pastelería.",
-      "nutrition": "Cada 100 g: 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Rico en potasio, vitamina B6 y antioxidantes."
+      "nutrition": "Cada 100 g: 562 kcal · Proteínas 20 g · Grasas saludables 45 g · Fibra 10,6 g · Rico en potasio, vitamina B6 y antioxidantes.",
+      "tags": "pistachio, pistachos, la rioja, pasta de pistacho, dubai"
     },
     {
       "id": 52,
@@ -1806,7 +1852,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Pistacho pelado de La Rioja tostado sin sal ni aceites agregados. Aroma intenso y crocante, listo para comer directo o usar en cocina y pastelería.",
-      "nutrition": "Cada 100 g: 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Sin sodio agregado, rico en potasio y antioxidantes."
+      "nutrition": "Cada 100 g: 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Sin sodio agregado, rico en potasio y antioxidantes.",
+      "tags": "pistachio, pistachos, la rioja, pasta de pistacho, dubai"
     },
     {
       "id": 42,
@@ -1839,7 +1886,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Pistacho pelado de La Rioja, tostado y con el punto exacto de sal. Listo para disfrutar sin desperdicio de cáscara, ideal para picadas y snacks premium.",
-      "nutrition": "Cada 100 g: 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Rico en potasio y vitamina B6."
+      "nutrition": "Cada 100 g: 569 kcal · Proteínas 21 g · Grasas saludables 46 g · Fibra 10,3 g · Rico en potasio y vitamina B6.",
+      "tags": "pistachio, pistachos, la rioja, pasta de pistacho, dubai"
     },
     {
       "id": 54,
@@ -1872,7 +1920,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Polvo de hornear Mayana libre de aluminio, ideal para budines, tortas, panqueques y panes caseros sin levadura.",
-      "nutrition": "Leudante químico de doble acción para repostería · Sin aluminio agregado."
+      "nutrition": "Leudante químico de doble acción para repostería · Sin aluminio agregado.",
+      "tags": "reposteria, leudante, polvo, tortas"
     },
     {
       "id": 13,
@@ -1905,7 +1954,8 @@
       "offerPercent": 35,
       "mlUrl": "",
       "description": "Porotos alubia blancos de grano grande y textura cremosa una vez cocidos. Ideales para locro, cazuelas, ensaladas y untables.",
-      "nutrition": "Cada 100 g en seco: 333 kcal · Proteínas 23 g · Carbohidratos 60 g · Fibra 15 g · Grasas 0,8 g · Rico en hierro y potasio."
+      "nutrition": "Cada 100 g en seco: 333 kcal · Proteínas 23 g · Carbohidratos 60 g · Fibra 15 g · Grasas 0,8 g · Rico en hierro y potasio.",
+      "tags": "legumbres, frijoles, guiso, locro"
     },
     {
       "id": 14,
@@ -1938,7 +1988,8 @@
       "offerPercent": 35,
       "mlUrl": "",
       "description": "Poroto colorado Dark Kidney de piel firme y sabor intenso. Excelente para chili, guisos, burritos y ensaladas proteicas.",
-      "nutrition": "Cada 100 g en seco: 337 kcal · Proteínas 22,5 g · Carbohidratos 61 g · Fibra 15,2 g · Grasas 1,1 g · Fuente de hierro y folato."
+      "nutrition": "Cada 100 g en seco: 337 kcal · Proteínas 22,5 g · Carbohidratos 61 g · Fibra 15,2 g · Grasas 1,1 g · Fuente de hierro y folato.",
+      "tags": "legumbres, frijoles, guiso, locro"
     },
     {
       "id": 15,
@@ -1971,7 +2022,8 @@
       "offerPercent": 35,
       "mlUrl": "",
       "description": "Porotos mung verdes de fácil digestión y cocción rápida. Aptos tanto para cocinar como para germinar brotes frescos en casa.",
-      "nutrition": "Cada 100 g en seco: 347 kcal · Proteínas 24 g · Carbohidratos 63 g · Fibra 16 g · Grasas 1,2 g · Rico en folato, magnesio y potasio."
+      "nutrition": "Cada 100 g en seco: 347 kcal · Proteínas 24 g · Carbohidratos 63 g · Fibra 16 g · Grasas 1,2 g · Rico en folato, magnesio y potasio.",
+      "tags": "legumbres, frijoles, guiso, locro"
     },
     {
       "id": 16,
@@ -2004,7 +2056,8 @@
       "offerPercent": 35,
       "mlUrl": "",
       "description": "Porotos negros seleccionados de grano parejo. Ideales para feijoada, tacos, hamburguesas vegetales, sopas y bowls nutritivos.",
-      "nutrition": "Cada 100 g en seco: 341 kcal · Proteínas 21,6 g · Carbohidratos 62 g · Fibra 15,5 g · Grasas 1,4 g · Rico en antioxidantes y hierro."
+      "nutrition": "Cada 100 g en seco: 341 kcal · Proteínas 21,6 g · Carbohidratos 62 g · Fibra 15,5 g · Grasas 1,4 g · Rico en antioxidantes y hierro.",
+      "tags": "legumbres, frijoles, guiso, locro"
     },
     {
       "id": 17,
@@ -2037,7 +2090,8 @@
       "offerPercent": 25,
       "mlUrl": "",
       "description": "Quinoa blanca real lavada (sin saponina), lista para enjuagar y hervir en 15 minutos. Grano grande, esponjoso y naturalmente libre de gluten.",
-      "nutrition": "Cada 100 g en seco: 368 kcal · Proteínas completas 14 g (todos los aminoácidos esenciales) · Carbohidratos 64 g · Fibra 7 g · Grasas 6 g."
+      "nutrition": "Cada 100 g en seco: 368 kcal · Proteínas completas 14 g (todos los aminoácidos esenciales) · Carbohidratos 64 g · Fibra 7 g · Grasas 6 g.",
+      "tags": "quinua, sin tacc, sin gluten, semillas"
     },
     {
       "id": 47,
@@ -2070,7 +2124,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Hojas enteras de romero desecado de aroma fresco e intenso. Ideal para carnes al horno, focaccias, papas, aceites saborizados e infusiones.",
-      "nutrition": "Cada 100 g: 331 kcal · Fibra 42,6 g · Rico en calcio, hierro y compuestos antioxidantes naturales."
+      "nutrition": "Cada 100 g: 331 kcal · Fibra 42,6 g · Rico en calcio, hierro y compuestos antioxidantes naturales.",
+      "tags": "condimentos, especias, hierbas, infusion"
     },
     {
       "id": 63,
@@ -2102,7 +2157,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Semillas de girasol peladas bañadas en chocolate y confitado crocante. Ideales para meriendas dulces y toppings de postres.",
-      "nutrition": "Cada 100 g aprox.: 510 kcal · Carbohidratos 48 g · Grasas 29 g · Proteínas 11 g."
+      "nutrition": "Cada 100 g aprox.: 510 kcal · Carbohidratos 48 g · Grasas 29 g · Proteínas 11 g.",
+      "tags": "pipas, semillas"
     },
     {
       "id": 57,
@@ -2133,7 +2189,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Semillas de girasol peladas recubiertas con confitado crocante de colores. Snack dulce ideal para decorar tortas, yogures o disfrutar solo.",
-      "nutrition": "Cada 100 g aprox.: 510 kcal · Carbohidratos 48 g · Grasas 29 g · Proteínas 11 g."
+      "nutrition": "Cada 100 g aprox.: 510 kcal · Carbohidratos 48 g · Grasas 29 g · Proteínas 11 g.",
+      "tags": "pipas, semillas"
     },
     {
       "id": 8,
@@ -2164,7 +2221,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Semillas de girasol peladas listas para sumar a ensaladas, panificados, granolas o tostar como snack saludable.",
-      "nutrition": "Cada 100 g: 584 kcal · Proteínas 21 g · Grasas saludables 51 g · Fibra 8,6 g · Excelente fuente de vitamina E y selenio."
+      "nutrition": "Cada 100 g: 584 kcal · Proteínas 21 g · Grasas saludables 51 g · Fibra 8,6 g · Excelente fuente de vitamina E y selenio.",
+      "tags": "pipas, semillas"
     },
     {
       "id": 19,
@@ -2199,7 +2257,8 @@
       "offerPercent": 30,
       "mlUrl": "",
       "description": "Semillas de sésamo negro integral de Paraguay, de sabor tostado más profundo que el blanco. Excelente para panificados, sushi, ensaladas y tahini.",
-      "nutrition": "Cada 100 g: 573 kcal · Proteínas 18 g · Grasas saludables 50 g · Fibra 12 g · Altísimo contenido de calcio (975 mg), hierro y magnesio."
+      "nutrition": "Cada 100 g: 573 kcal · Proteínas 18 g · Grasas saludables 50 g · Fibra 12 g · Altísimo contenido de calcio (975 mg), hierro y magnesio.",
+      "tags": "ajonjoli, tahini, semillas"
     },
     {
       "id": 4,
@@ -2231,7 +2290,8 @@
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Tomates secos deshidratados al sol en Mendoza, primera calidad. Sabor concentrado ideal para hidratar en aceite de oliva, pizzas, pastas, tartas y picadas.",
-      "nutrition": "Cada 100 g: 258 kcal · Proteínas 14 g · Fibra 12,3 g · Carbohidratos 55 g · Grasas 3 g · Altísimo aporte de licopeno y potasio."
+      "nutrition": "Cada 100 g: 258 kcal · Proteínas 14 g · Fibra 12,3 g · Carbohidratos 55 g · Grasas 3 g · Altísimo aporte de licopeno y potasio.",
+      "tags": "tomates secos, deshidratados, mendoza"
     },
     {
       "id": 43,
@@ -2263,7 +2323,8 @@
       "offerPercent": 20,
       "mlUrl": "",
       "description": "Vitamina C pura en polvo (ácido ascórbico), sin saborizantes ni rellenos. Fácil de dosificar en agua, licuados o jugos.",
-      "nutrition": "Ácido ascórbico 100 % puro · Antioxidante esencial que colabora con el sistema inmune y la síntesis de colágeno."
+      "nutrition": "Ácido ascórbico 100 % puro · Antioxidante esencial que colabora con el sistema inmune y la síntesis de colágeno.",
+      "tags": "suplemento, acido ascorbico, defensas"
     },
     {
       "id": 39,
@@ -2295,7 +2356,8 @@
       "offerPercent": 15,
       "mlUrl": "",
       "description": "Yerba mate orgánica certificada Roapipó versión Suave (500 g), con estacionamiento natural y sabor rendidor sin acidez. Libre de agroquímicos.",
-      "nutrition": "Yerba mate elaborada con palo 100 % orgánica · Libre de gluten (Sin TACC) · Fuente natural de polifenoles y mateína."
+      "nutrition": "Yerba mate elaborada con palo 100 % orgánica · Libre de gluten (Sin TACC) · Fuente natural de polifenoles y mateína.",
+      "tags": "mate, organica, sin tacc, roapipo"
     },
     {
       "id": 36,
@@ -2327,14 +2389,15 @@
       "offerPercent": 15,
       "mlUrl": "",
       "description": "Yerba mate orgánica certificada Roapipó Tradicional (500 g), de cuerpo equilibrado, aroma fresco y estacionamiento natural sin químicos.",
-      "nutrition": "Yerba mate elaborada con palo 100 % orgánica · Libre de gluten (Sin TACC) · Rica en antioxidantes naturales."
+      "nutrition": "Yerba mate elaborada con palo 100 % orgánica · Libre de gluten (Sin TACC) · Rica en antioxidantes naturales.",
+      "tags": "mate, organica, sin tacc, roapipo"
     }
   ],
   "config": {
     "freeShippingThreshold": 25000,
     "belowFreeShippingText": "Envío a coordinar por WhatsApp según zona.",
     "pickupEnabled": true,
-    "pickupLabel": "Retiro gratis en Neuquen capital",
+    "pickupLabel": "Retiro gratis en Neuquén Capital",
     "pickupNote": "Retiro sin cargo en Calle Nihuil 655 Barrio Limay (Neuquén Capital, cerca del Paseo de la Costa). Coordinamos horario por WhatsApp.",
     "wholesaleShippingText": "Pedidos mayoristas: envío por transporte o expreso a coordinar por WhatsApp.",
     "storeLocation": "Neuquén Capital, Argentina",

@@ -405,7 +405,7 @@ ${ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}">` : ""}
   .backdrop.open { opacity:1; pointer-events:auto; }
   .sheet {
     position:fixed; left:0; right:0; bottom:0; z-index:210; background:var(--cream);
-    border-radius:22px 22px 0 0; max-height:92vh; display:flex; flex-direction:column;
+    border-radius:22px 22px 0 0; max-height:88vh; max-height:min(88dvh, calc(100% - 24px)); display:flex; flex-direction:column;
     transform:translateY(105%); transition:transform 0.28s ease; overflow:hidden;
   }
   .sheet.open { transform:translateY(0); }
@@ -415,7 +415,7 @@ ${ogImage ? `<meta property="og:image" content="${escapeHtml(ogImage)}">` : ""}
   }
   .sheet-header { padding:14px 18px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); }
   .sheet-header h2 { font-family:'Playfair Display',serif; font-size:1.18rem; }
-  .icon-close { width:34px; height:34px; border-radius:50%; border:none; background:var(--sand); color:var(--bark); font-weight:700; cursor:pointer; }
+  .icon-close { width:36px; height:36px; border-radius:50%; border:none; background:var(--bark); color:var(--sand); font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; }
   .sheet-body { overflow-y:auto; flex:1; padding:14px 16px 24px; }
   .cart-list { display:flex; flex-direction:column; gap:10px; margin-bottom:14px; }
   .cart-row { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px; display:flex; align-items:center; gap:10px; }
@@ -847,18 +847,38 @@ function updateBottomBar(){
   document.getElementById("bottomCartWrap").classList.toggle("visible", count > 0);
 }
 
+let cartHistoryPushed = false;
+let cartClosingViaCode = false;
+function _closeCartDom(){
+  document.getElementById("backdrop").classList.remove("open");
+  document.getElementById("cartSheet").classList.remove("open");
+  document.body.style.overflow = "";
+}
 function openCart(){
   if(SITE_CONFIG.pickupEnabled === false) customer.deliveryMode = "delivery";
   renderCartDrawer();
   document.getElementById("backdrop").classList.add("open");
   document.getElementById("cartSheet").classList.add("open");
   document.body.style.overflow = "hidden";
+  try {
+    if(!cartHistoryPushed){ history.pushState({ ngCart: true }, ""); cartHistoryPushed = true; }
+  } catch(e){}
 }
-function closeCart(){
-  document.getElementById("backdrop").classList.remove("open");
-  document.getElementById("cartSheet").classList.remove("open");
-  document.body.style.overflow = "";
+function closeCart(fromPopstate){
+  _closeCartDom();
+  if(!fromPopstate && cartHistoryPushed){
+    cartHistoryPushed = false;
+    cartClosingViaCode = true;
+    try { history.back(); } catch(e){ cartClosingViaCode = false; }
+  }
 }
+window.addEventListener("popstate", () => {
+  if(cartClosingViaCode){ cartClosingViaCode = false; return; }
+  if(cartHistoryPushed || document.getElementById("cartSheet").classList.contains("open")){
+    cartHistoryPushed = false;
+    _closeCartDom();
+  }
+});
 function changeCartQty(key, d){
   if(!cart[key]) return;
   cart[key].qty += d;

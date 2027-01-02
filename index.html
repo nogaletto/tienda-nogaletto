@@ -582,7 +582,8 @@
     z-index: 210;
     background: var(--cream);
     border-radius: 22px 22px 0 0;
-    max-height: 92vh;
+    max-height: 88vh;
+    max-height: min(88dvh, calc(100% - 24px));
     display: flex;
     flex-direction: column;
     transform: translateY(105%);
@@ -599,7 +600,7 @@
       top: 50%;
       bottom: auto;
       width: 460px;
-      max-height: 88vh;
+      max-height: 88dvh;
       border-radius: 20px;
       transform: translate(-50%, -44%) scale(0.96);
       opacity: 0;
@@ -631,14 +632,54 @@
   }
   .sheet-header h2 { font-family: 'Playfair Display', serif; font-size: 1.18rem; color: var(--bark); }
   .icon-close {
-    width: 34px;
-    height: 34px;
+    width: 36px;
+    height: 36px;
     border-radius: 50%;
+    border: none;
+    background: var(--bark);
+    color: var(--sand);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .icon-close:active { transform: scale(0.92); }
+  .pm-header {
+    padding: 4px 14px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .pm-back-btn {
     border: none;
     background: var(--sand);
     color: var(--bark);
-    font-size: 1.05rem;
+    border-radius: 50px;
+    padding: 7px 13px;
+    font-family: inherit;
+    font-size: 0.82rem;
     font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .pm-header-right { display: flex; align-items: center; gap: 8px; }
+  .pm-share-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    color: var(--bark);
+    font-size: 0.92rem;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -656,7 +697,7 @@
   .pm-gallery {
     position: relative;
     width: 100%;
-    max-width: 320px;
+    max-width: 260px;
     aspect-ratio: 1 / 1;
     background: var(--sand);
     display: flex;
@@ -1056,7 +1097,7 @@
 <div class="backdrop" id="backdrop" onclick="closeAllSheets()"></div>
 
 <div class="sheet modal-center" id="productSheet" role="dialog" aria-modal="true">
-  <div id="productSheetContent" style="display:flex; flex-direction:column; max-height:inherit; overflow:hidden;"></div>
+  <div id="productSheetContent" style="display:flex; flex-direction:column; flex:1; min-height:0; overflow:hidden;"></div>
 </div>
 
 <div class="sheet cart-drawer" id="cartSheet" role="dialog" aria-modal="true">
@@ -1756,10 +1797,6 @@ function renderProductModal() {
 
   const galleryHtml = `
     <div class="pm-gallery-wrap">
-      <div class="pm-top-actions">
-        <button class="pm-float-btn" onclick="shareProduct(${p.id})" title="Copiar link" aria-label="Compartir">🔗</button>
-        <button class="pm-float-btn" onclick="closeAllSheets()" aria-label="Cerrar">✕</button>
-      </div>
       <div class="pm-gallery">
         ${images.length
           ? `<img src="${escapeHtml(images[safeImgIdx])}" alt="${escapeHtml(p.name)}" onerror="this.remove()">`
@@ -1833,6 +1870,14 @@ function renderProductModal() {
       </div>`;
 
   document.getElementById("productSheetContent").innerHTML = `
+    <div class="sheet-handle"></div>
+    <div class="pm-header">
+      <button class="pm-back-btn" onclick="closeAllSheets()" aria-label="Volver al catálogo">← Volver</button>
+      <div class="pm-header-right">
+        <button class="pm-share-btn" onclick="shareProduct(${p.id})" title="Copiar link" aria-label="Compartir">🔗</button>
+        <button class="icon-close" onclick="closeAllSheets()" aria-label="Cerrar">✕</button>
+      </div>
+    </div>
     <div class="sheet-body">
       ${galleryHtml}
       <div class="pm-content">
@@ -2109,18 +2154,70 @@ function sendWhatsApp() {
   window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
 }
 
-function openSheet(id) {
-  closeAllSheets(true);
-  document.getElementById("backdrop").classList.add("open");
-  document.getElementById(id).classList.add("open");
-  document.body.style.overflow = "hidden";
-}
-function closeAllSheets(keepLock) {
+let sheetHistoryPushed = false;
+let closingHistoryViaCode = false;
+
+function _closeSheetsDom(keepLock) {
   document.getElementById("backdrop").classList.remove("open");
   document.getElementById("productSheet").classList.remove("open");
   document.getElementById("cartSheet").classList.remove("open");
   if (!keepLock) document.body.style.overflow = "";
 }
+
+function openSheet(id) {
+  _closeSheetsDom(true);
+  document.getElementById("backdrop").classList.add("open");
+  const sheetEl = document.getElementById(id);
+  sheetEl.classList.add("open");
+  const bodyEl = sheetEl.querySelector(".sheet-body");
+  if (bodyEl) bodyEl.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  try {
+    if (!sheetHistoryPushed) {
+      history.pushState({ ngSheet: id }, "");
+      sheetHistoryPushed = true;
+    } else {
+      history.replaceState({ ngSheet: id }, "");
+    }
+  } catch (e) {}
+}
+
+function closeAllSheets(keepLock, fromPopstate) {
+  _closeSheetsDom(keepLock);
+  if (!keepLock && !fromPopstate && sheetHistoryPushed) {
+    sheetHistoryPushed = false;
+    closingHistoryViaCode = true;
+    try { history.back(); } catch (e) { closingHistoryViaCode = false; }
+  }
+}
+
+window.addEventListener("popstate", () => {
+  if (closingHistoryViaCode) {
+    closingHistoryViaCode = false;
+    return;
+  }
+  if (sheetHistoryPushed || document.querySelector(".sheet.open")) {
+    sheetHistoryPushed = false;
+    _closeSheetsDom(false);
+  }
+});
+
+// Deslizar hacia abajo desde la cabecera del modal para cerrar
+(function initSheetSwipeDown() {
+  let startY = null;
+  document.addEventListener("touchstart", e => {
+    const header = e.target.closest(".pm-header, .sheet-header, .sheet-handle");
+    if (header && e.touches.length === 1) startY = e.touches[0].clientY;
+    else startY = null;
+  }, { passive: true });
+  document.addEventListener("touchend", e => {
+    if (startY === null || !e.changedTouches.length) return;
+    const deltaY = e.changedTouches[0].clientY - startY;
+    startY = null;
+    if (deltaY > 70 && document.querySelector(".sheet.open")) closeAllSheets();
+  }, { passive: true });
+})();
+
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeAllSheets(); });
 
 function onSearchInput() {
@@ -2191,6 +2288,7 @@ function initQueryParams() {
 }
 
 async function init() {
+  try { if (history.state && history.state.ngSheet) history.replaceState({}, ""); } catch (e) {}
   loadCustomer();
 
   try {

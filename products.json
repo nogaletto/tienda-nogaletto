@@ -18,8 +18,8 @@
         },
         {
           "label": "1kg",
-          "ratio": 1.0,
-          "markup": 1.0
+          "ratio": 1,
+          "markup": 1
         }
       ]
     },
@@ -41,8 +41,8 @@
         },
         {
           "label": "1kg",
-          "ratio": 1.0,
-          "markup": 1.0
+          "ratio": 1,
+          "markup": 1
         }
       ]
     },
@@ -64,8 +64,8 @@
         },
         {
           "label": "1kg",
-          "ratio": 1.0,
-          "markup": 1.0
+          "ratio": 1,
+          "markup": 1
         }
       ]
     },
@@ -87,8 +87,8 @@
         },
         {
           "label": "1kg",
-          "ratio": 1.0,
-          "markup": 1.0
+          "ratio": 1,
+          "markup": 1
         }
       ]
     },
@@ -110,8 +110,8 @@
         },
         {
           "label": "1kg",
-          "ratio": 1.0,
-          "markup": 1.0
+          "ratio": 1,
+          "markup": 1
         }
       ]
     },
@@ -133,8 +133,8 @@
         },
         {
           "label": "1kg",
-          "ratio": 1.0,
-          "markup": 1.0
+          "ratio": 1,
+          "markup": 1
         }
       ]
     },
@@ -156,8 +156,8 @@
         },
         {
           "label": "1kg",
-          "ratio": 1.0,
-          "markup": 1.0
+          "ratio": 1,
+          "markup": 1
         }
       ]
     },
@@ -179,8 +179,8 @@
         },
         {
           "label": "1kg",
-          "ratio": 1.0,
-          "markup": 1.0
+          "ratio": 1,
+          "markup": 1
         }
       ]
     },
@@ -225,8 +225,8 @@
         },
         {
           "label": "1kg",
-          "ratio": 1.0,
-          "markup": 1.0
+          "ratio": 1,
+          "markup": 1
         }
       ]
     },
@@ -324,7 +324,7 @@
     {
       "id": 70,
       "slug": "aceite-de-coco-neutro-entrenuts",
-      "name": "Aceite de Coco Neutro Entrenuts",
+      "name": "Aceite de Coco 200cc Neutro Entrenuts",
       "emoji": "🥥",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_711195-MLA97556712655_112025-F.webp",
       "images": [
@@ -338,9 +338,9 @@
       "visible": true,
       "stock": [
         {
-          "qty": 0,
+          "qty": 6,
           "unit": "un",
-          "label": "frascos"
+          "label": "Frascos"
         }
       ],
       "stockIncoming": false,
@@ -354,7 +354,7 @@
     {
       "id": 69,
       "slug": "aceite-de-coco-virgen-entrenuts-360cc",
-      "name": "Aceite de Coco Virgen Entrenuts 360 cc",
+      "name": "Aceite de Coco 360cc Virgen Entrenuts",
       "emoji": "🥥",
       "img": "https://http2.mlstatic.com/D_NQ_NP_2X_840950-MLA109024060377_032026-F.webp",
       "images": [
@@ -368,10 +368,16 @@
       },
       "basePricePerKg": null,
       "visible": true,
-      "stock": [],
-      "stockIncoming": false,
+      "stock": [
+        {
+          "qty": 12,
+          "unit": "un",
+          "label": "Frascos"
+        }
+      ],
+      "stockIncoming": true,
       "trending": false,
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 20,
       "mlUrl": "",
       "description": "Aceite de coco virgen prensado en frío Entrenuts (360 cc), con aroma y sabor natural a coco. Ideal para café, licuados, panqueques y repostería.",
@@ -603,7 +609,7 @@
       ],
       "stockIncoming": false,
       "trending": false,
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Bicarbonato de sodio de grado alimenticio, puro y fino. Ideal como leudante en panadería sin levadura, repostería y remojo de legumbres.",
@@ -639,7 +645,7 @@
       ],
       "stockIncoming": false,
       "trending": false,
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 10,
       "mlUrl": "",
       "description": "Flores enteras de caléndula desecadas, seleccionadas por color y aroma. Ideales para infusiones, blends de té, mate o preparaciones herbales.",
@@ -837,7 +843,7 @@
       ],
       "stockIncoming": false,
       "trending": false,
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 15,
       "mlUrl": "",
       "description": "Cúrcuma molida pura de color dorado intenso. Perfecta para arroces, salteados, sopas, aderezos y leche dorada.",
@@ -901,7 +907,7 @@
       ],
       "stockIncoming": false,
       "trending": false,
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 50,
       "mlUrl": "",
       "description": "Garbanzos seleccionados de grano parejo. Ideales para hummus casero, falafel, guisos, ensaladas y snacks crocantes al horno.",
@@ -1062,7 +1068,7 @@
       ],
       "stockIncoming": false,
       "trending": false,
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 20,
       "mlUrl": "",
       "description": "Semillas de lino marrón enteras, ideales para moler al momento, preparar panes sin gluten, galletas de semillas o sumar a yogures y licuados.",
@@ -1097,7 +1103,7 @@
       ],
       "stockIncoming": false,
       "trending": false,
-      "onOffer": true,
+      "onOffer": false,
       "offerPercent": 50,
       "mlUrl": "",
       "description": "Maní pelado natural sin sal ni aceite agregado. Ideal para hacer pasta de maní casera, tostar a gusto, sumar a mixes o repostería.",
@@ -1489,7 +1495,7 @@
         "1kg": 7000
       },
       "basePricePerKg": 7000,
-      "visible": true,
+      "visible": false,
       "stock": [
         {
           "qty": 10,
@@ -1522,7 +1528,7 @@
         "1kg": 7500
       },
       "basePricePerKg": 7500,
-      "visible": true,
+      "visible": false,
       "stock": [
         {
           "qty": 10,
@@ -1950,7 +1956,7 @@
         "1kg": 6800
       },
       "basePricePerKg": null,
-      "visible": true,
+      "visible": false,
       "stock": [
         {
           "qty": 15,
@@ -1983,7 +1989,7 @@
         "1kg": 4000
       },
       "basePricePerKg": null,
-      "visible": true,
+      "visible": false,
       "stock": [
         {
           "qty": 20,
@@ -2016,7 +2022,7 @@
         "1kg": 4300
       },
       "basePricePerKg": null,
-      "visible": true,
+      "visible": false,
       "stock": [
         {
           "qty": 20,
@@ -2180,7 +2186,7 @@
         "3kg": 25000
       },
       "basePricePerKg": 12000,
-      "visible": true,
+      "visible": false,
       "stock": [
         {
           "qty": 20.8,
@@ -2332,8 +2338,8 @@
     "pickupNote": "Retiro sin cargo en Barrio Limay (Neuquén Capital, cerca del Paseo de la Costa). Coordinamos horario por WhatsApp.",
     "wholesaleShippingText": "Pedidos mayoristas: envío por transporte o expreso a coordinar por WhatsApp.",
     "storeLocation": "Neuquén Capital, Argentina",
-    "transferAlias": "nogaletto",
     "lowStockThresholdKg": 1,
-    "lowStockThresholdUn": 3
+    "lowStockThresholdUn": 3,
+    "transferAlias": "nogaletto"
   }
 }
